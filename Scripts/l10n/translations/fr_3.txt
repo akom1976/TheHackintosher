@@ -1,0 +1,311 @@
+600|Il dis|Le disque de démarrage influe sur la réactivité de tout le système.
+601|Verifi|Vérifiez le lien PCIe du NVMe (largeur x4) et TRIM.
+602|Usa un|Utilisez un SSD NVMe pour le volume système.
+603|Presta|Performances séquentielles
+604|Misura|Mesure non disponible
+605|Test c|Test terminé
+606|Imposs|Impossible de terminer le test sur le fichier temporaire.
+607|Lo SMB|Le SMBIOS détermine le profil de gestion de l'énergie (fréquences, C-states), les pilotes graphiques chargés, la gestion de l'USB et la compatibilité des mises à jour. Un modèle incohérent avec le matériel entraîne une consommation plus élevée et des problèmes de veille et de DRM.
+608|Esegui|Sauvegardez la partition EFI sur une clé USB avant de modifier config.plist.
+609|In con|Dans config.plist ▸ PlatformInfo ▸ Generic, réglez SystemProductName sur l'un des modèles recommandés : %@.
+610|Genera|Générez de nouveaux SystemSerialNumber, MLB et SystemUUID cohérents avec le nouveau modèle (ex. avec GenSMBIOS) et vérifiez que le numéro de série n'est PAS valide sur checkcoverage.apple.com.
+611|Se cam|Si vous changez de modèle après avoir configuré les services Apple, déconnectez-vous d'iCloud/iMessage avant de redémarrer.
+612|Cambia|Changer le SMBIOS modifie l'identité de la machine pour les services Apple : gardez sous la main une EFI de secours fonctionnelle.
+613|Il mod|Le modèle déclaré appartient à Apple Silicon mais le CPU est x86 : mises à jour, pilotes et gestion de l'énergie ne peuvent pas fonctionner correctement.
+614|Il sis|Le système ne montre aucun signe de Hackintosh : le SMBIOS est celui d'origine du Mac.
+615|questa|ce CPU
+616|(porta|(portable)
+617|(deskt|(bureau)
+618|Il mod|Le modèle SMBIOS fait partie de ceux recommandés pour %@ %@.
+619|Lo SMB|Le SMBIOS est celui d'un %@ mais le matériel est un %@ : batterie, rétroéclairage et gestion de l'énergie ne seront pas gérés comme sur un Mac.
+620|Il mod|Le modèle ne fait pas partie de ceux qui correspondent le mieux au matériel détecté (%@). Il fonctionne, mais le profil énergétique et graphique n'est pas idéal.
+621|Suppor|Prise en charge officielle du modèle par macOS
+622|%@ su |%@ sur macOS %@
+623|Modell|Modèle officiellement pris en charge
+624|Tabell|Table de compatibilité non disponible pour cette version de macOS.
+625|Modell|Modèle officiellement pris en charge par macOS %@
+626|Apple |Apple prend officiellement en charge ce modèle sur la version installée : mises à jour OTA régulières.
+627|Questo|Ce modèle n'est pas officiellement pris en charge par macOS %@ : des contournements sont nécessaires (RestrictEvents, -no_compat_check) et les mises à jour peuvent ne pas apparaître ou exiger un installateur complet.
+628|Un Mac|Un vrai Mac reçoit des mises à jour delta via Mise à jour de logiciels. Avec un modèle non pris en charge, les mises à jour peuvent échouer ou arriver sous forme d'installateurs complets.
+629|Valuta|Envisagez un SMBIOS pris en charge et cohérent avec votre CPU (voir le contrôle « Modèle SMBIOS »).
+630|In alt|Vous pouvez aussi utiliser RestrictEvents avec revpatch=sbvm pour recevoir les mises à jour en gardant le modèle actuel.
+631|Coeren|Cohérence SMBIOS ↔ GPU
+632|Contro|Contrôle conçu pour les Hackintosh à CPU Intel.
+633|La com|La combinaison des GPU actives est cohérente avec le modèle %@.
+634|GPU at|GPU actives cohérentes avec le vrai Mac
+635|Solo G|GPU AMD dédiée uniquement (le vrai %@ n'a pas d'iGPU)
+636|%@ ric|%@ nécessite une GPU AMD dédiée fonctionnelle : sans elle, l'accélération graphique n'est pas disponible.
+637|Con %@|Avec %@, l'iGPU Intel ne devrait pas être active : le vrai Mac n'en a pas et elle peut provoquer des conflits de DRM et de veille.
+638|iGPU I|iGPU Intel comme GPU principale
+639|%@ è u|%@ est un modèle à iGPU seule mais une GPU dédiée est présente : la gestion de l'énergie de la dGPU et le décodage vidéo ne sont pas optimaux.
+640|dGPU A|dGPU AMD pour les écrans + iGPU Intel headless (Quick Sync)
+641|%@ non|%@ n'a ni pilote ni Metal dans cette version de macOS : le vrai %@ utilise une dGPU AMD. La carte reste alimentée sans être utilisée et les écrans doivent passer par l'iGPU.
+642|%@ su |Sur un vrai Mac, %@ utilise l'iGPU pour Quick Sync/DRM. Sans iGPU (CPU série F ou iGPU désactivée), envisagez iMacPro1,1 ou MacPro7,1.
+643|Nessun|Aucune GPU détectée
+644| (senz| (sans Metal)
+645|macOS |macOS choisit les pilotes, le décodage vidéo (VideoToolbox), le DRM et la gestion de l'énergie selon le modèle. Une combinaison GPU/SMBIOS incohérente donne des vidéos illisibles (Netflix/Apple TV+), une consommation élevée et une veille instable.
+646|Allinea|Alignez le SMBIOS sur la configuration GPU réelle (voir le SMBIOS recommandé dans le contrôle « Modèle SMBIOS »).
+647|Con dG|Avec une dGPU AMD + iMac19,1/20,x, utilisez un ig-platform-id headless pour l'iGPU (ex. 0x3E980003 pour Coffee Lake).
+648|Con iM|Avec iMacPro1,1/MacPro7,1, désactivez l'iGPU dans le BIOS ou n'injectez pas de framebuffer.
+649|GPU NV|Les GPU NVIDIA Pascal ou plus récentes n'ont pas de pilotes : remplacez-la par une carte AMD prise en charge ou désactivez-la (boot-arg -wegnoegpu ou disable-gpu dans DeviceProperties) et utilisez l'iGPU avec un framebuffer à connecteurs.
+650|Un ig-|Un ig-platform-id incorrect peut laisser l'écran noir : gardez une EFI de secours.
+651|Numero|Numéro de série
+652|Assent|Absent
+653|12 car|12 caractères alphanumériques majuscules, cohérents avec le modèle
+654|Il ser|Le numéro de série est vide ou fictif : iCloud, iMessage, FaceTime et App Store ne fonctionneront pas de façon fiable.
+655|Il for|Le format du numéro de série est valide (contrôle formel, non vérifié auprès d'Apple).
+656|Il for|Le format du numéro de série ne correspond pas à celui d'un vrai Mac.
+657|I serv|Les services Apple (iCloud, iMessage, FaceTime, App Store) identifient la machine par le numéro de série, MLB, ROM et UUID.
+658|Genera|Générez un jeu SMBIOS complet avec GenSMBIOS pour le modèle utilisé.
+659|Inseri|Saisissez SystemSerialNumber, MLB et SystemUUID dans PlatformInfo ▸ Generic.
+660|Verifi|Vérifiez sur checkcoverage.apple.com que le numéro de série n'est PAS valide (pour ne pas utiliser celui d'un vrai Mac).
+661|Non us|N'utilisez jamais le numéro de série d'un Mac existant : cela peut faire bloquer l'identifiant Apple.
+662|MLB (M|=
+663|Non es|Non exposé dans la NVRAM
+664|13 o 1|13 ou 17 caractères, cohérent avec le numéro de série
+665|La var|La variable MLB ne peut pas être lue dans la NVRAM : iMessage/FaceTime peuvent ne pas s'activer.
+666|La MLB|Le MLB a une longueur valide.
+667|La MLB|Le MLB a une longueur inhabituelle.
+668|La MLB|Le MLB est l'un des identifiants qu'Apple utilise pour activer iMessage et FaceTime.
+669|Impost|Réglez PlatformInfo ▸ Generic ▸ MLB sur la valeur générée avec le numéro de série (GenSMBIOS).
+670|Assicu|Vérifiez que PlatformInfo ▸ UpdateNVRAM est activé.
+671|La ROM|La ROM ne peut pas être lue dans la NVRAM.
+672|La ROM|La ROM est nulle ou d'une longueur inhabituelle (6 octets attendus).
+673|La ROM|La ROM est valide mais ne correspond pas à l'adresse MAC de en0, comme ce serait le cas sur un vrai Mac.
+674|La ROM|La ROM correspond à l'adresse MAC de l'interface en0, comme sur un vrai Mac.
+675|ROM ↔ |ROM ↔ adresse MAC de en0
+676|6 byte|6 octets, égaux à l'adresse MAC de en0
+677|ROM (N|ROM (NVRAM) et ifconfig en0
+678|Apple |Apple utilise la ROM pour identifier le Mac. Une ROM cohérente avec la MAC de la carte réseau intégrée réduit les problèmes d'activation des services.
+679|Impost|Réglez PlatformInfo ▸ Generic ▸ ROM sur les 6 octets de l'adresse MAC de en0 (sans deux-points).
+680|UUID d|UUID système
+681|UUID u|UUID unique généré
+682|L'UUID|L'UUID est une valeur par défaut du firmware : plusieurs machines pourraient le partager.
+683|UUID u|UUID unique présent.
+684|Un UUI|Un UUID dupliqué ou fictif peut perturber iCloud et les services de synchronisation.
+685|Genera|Générez un SystemUUID avec `uuidgen` et saisissez-le dans PlatformInfo ▸ Generic ▸ SystemUUID.
+686|System|=
+687|%@ (cs|=
+688|attivo|activé (csr-active-config 00000000)
+689|SIP è |SIP est activé comme sur un Mac d'origine.
+690|SIP è |SIP est désactivé ou partiel : le système est plus exposé et certaines mises à jour peuvent échouer ou être proposées en installateur complet.
+691|Su un |Sur un vrai Mac, SIP protège les fichiers système et les kexts. Le désactiver n'est nécessaire que pour des patchs spécifiques (ex. OCLP pour les anciennes GPU).
+692|Se non|Si vous n'utilisez pas de root patches (OCLP), réglez csr-active-config sur 00000000 dans NVRAM ▸ Add ▸ 7C436110-…
+693|Aggiun|Ajoutez aussi csr-active-config à NVRAM ▸ Delete pour forcer la nouvelle valeur, puis redémarrez.
+694|Se usi|Si vous utilisez les root patches d'OpenCore Legacy Patcher, réactiver SIP peut les désactiver.
+695|AppleM|=
+696|Disatt|Désactivé/contourné via boot-args
+697|Attiva|Activé
+698|AMFI è|AMFI est désactivé : certaines apps (ex. avec entitlements, Caméra/Micro) peuvent se comporter anormalement.
+699|AMFI a|AMFI activé comme sur un vrai Mac.
+700|(vuoto|(vide)
+701|AMFI v|AMFI vérifie les signatures du code ; le désactiver réduit la sécurité et casse les autorisations de certaines apps.
+702|Rimuov|Retirez amfi_get_out_of_my_way / amfi=0x80 des boot-args, sauf si des root patches (OCLP) en ont besoin.
+703|Apple |Apple Secure Boot (indicatif)
+704|Secure|SecureBootModel Default ou un modèle cohérent
+705|Lo sta|L'état d'Apple Secure Boot n'est pas exposé de façon fiable sur un Hackintosh : vérifiez config.plist ▸ Misc ▸ Security ▸ SecureBootModel (Default recommandé).
+706|Variab|Variables Secure Boot
+707|(nessu|(aucune variable publiée)
+708|Attivo|Activé
+709|Disatt|Désactivé
+710|Il dis|Le disque système est chiffré comme sur un Mac moderne.
+711|FileVa|FileVault n'est pas activé : les données ne sont pas chiffrées au repos.
+712|Su un |Sur un vrai Mac, FileVault est recommandé et entièrement pris en charge. Sur un Hackintosh, il nécessite quelques pilotes/quirks dans OpenCore.
+713|Verifi|Vérifiez dans OpenCore : UEFI ▸ ProtocolOverrides ▸ FirmwareVolume = true, UEFI ▸ Output ▸ ProvideConsoleGop = true.
+714|Attiva|Activez FileVault dans Réglages Système ▸ Confidentialité et sécurité.
+715|Prima |Avant d'activer FileVault, assurez-vous de pouvoir démarrer avec une EFI de secours et conservez la clé de secours.
+716|nessun|aucune
+717|%@ var|%@ variables ; persistantes typiques : %@
+718|Non le|Illisible
+719|NVRAM |NVRAM native avec variables système persistantes
+720|La NVR|La NVRAM est lisible et contient des variables que macOS écrit pendant l'utilisation : signe d'une NVRAM fonctionnelle.
+721|La NVR|La NVRAM ne contient pas les variables que macOS enregistre normalement : elle est peut-être émulée ou non persistante (volume audio, disque de démarrage et langue ne sont pas mémorisés).
+722|Chiavi|Clés typiques présentes :
+723|Su un |Sur un Mac, la NVRAM conserve le disque de démarrage, le volume, la langue et les réglages de sécurité. Sans NVRAM persistante, le démarrage devient imprévisible.
+724|Verifi|Faites le test NVRAM du guide Dortania : définissez `sudo nvram myvar=test`, redémarrez et vérifiez avec `nvram myvar`.
+725|Su chi|Les chipsets série 300 nécessitent souvent SSDT-PMC ; sinon, envisagez une NVRAM émulée.
+726|USB 2 |USB 2 (Type-A)
+727|USB 3 |USB 3 (Type-A)
+728|Type-C|Type-C USB2 uniquement
+729|Type-C|Type-C avec switch
+730|Type-C|Type-C sans switch
+731|Intern|Interne
+732|Tipo %|Type %@
+733|Non di|Non déclaré
+734|ioreg |=
+735|Contro|Contrôleurs et ports XHCI
+736|(nessu|(aucun contrôleur XHCI)
+737|Contro|Contrôleurs USB
+738|Nessun|Aucun contrôleur XHCI détecté
+739|Almeno|Au moins un contrôleur XHCI
+740|Imposs|Impossible de lire les contrôleurs USB dans l'IORegistry.
+741|Contro|Contrôleurs et ports USB
+742|%@ con|%@ contrôleurs, %@ ports exposés, %@ utilisés
+743|Solo l|Uniquement les ports physiquement présents
+744|Invent|Inventaire des ports exposés à macOS pour chaque contrôleur.
+745|Limite|Limite de 15 ports par contrôleur
+746|≤ 15 p|≤ 15 ports par contrôleur
+747|Nessun|Aucun contrôleur ne dépasse la limite de 15 ports imposée par macOS.
+748|Uno o |Un ou plusieurs contrôleurs exposent plus de 15 ports : un patch de limite de ports (XhciPortLimit) est actif, instable sur macOS 11.3+, qui provoque des ports perdus ainsi qu'une veille et des réveils anormaux.
+749|USBInj|USBInjectAll injecte tous les ports possibles au lieu des ports réels : pas de carte dédiée.
+750|%@ por|%@ ports sans UsbConnector déclaré : probablement pas de carte USB (ou une carte ACPI incomplète).
+751|Tutte |Tous les ports ont un type de connecteur déclaré
+752| (mapp| (carte %@).
+753| (mapp| (carte sans code ou ACPI : les kexts d'injection seule n'apparaissent pas dans la liste des kexts chargés).
+754|USBInj|USBInjectAll chargé
+755|Porte |Ports déclarés
+756|Porte |Ports non déclarés :
+757|Mappa |Carte USB dédiée (USBToolBox + UTBMap ou USBMap)
+758|Tipi d|Types de connecteur
+759|Coeren|Cohérents
+760|Porte |Ports SuperSpeed marqués USB2 :
+761|SSxx =|SSxx = USB3 (3) ou Type-C (9/10) ; HSxx associé = même type que SS
+762|Il tip|Le type de connecteur déclaré est cohérent avec les vitesses des ports.
+763|Alcune|Certains ports USB3 sont déclarés USB2 : vitesses réduites et alimentation incorrecte.
+764|macOS |macOS utilise le type de connecteur pour la vitesse du port, l'alimentation et la gestion de la veille.
+765|Rigene|Régénérez la carte avec USBToolBox en attribuant le bon type à chaque port.
+766|Le por|Les ports HSxx et SSxx d'un même connecteur physique doivent avoir le même type.
+767|Alimen|Alimentation USB (USBX)
+768|USBX p|USBX présent
+769|USBX a|USBX absent
+770|Dispos|Périphérique USBX avec limites de courant
+771|Le pro|Les propriétés d'alimentation USB sont définies comme sur un Mac.
+772|Senza |Sans USBX, la charge rapide des iPhone/iPad et de certains appareils gourmands peut ne pas fonctionner.
+773|USBX t|USBX trouvé
+774|USBX n|USBX introuvable
+775|USBX f|USBX fournit à macOS les limites de courant par port utilisées pour la charge et la veille.
+776|Genera|Générez SSDT-EC-USBX avec SSDTTime et ajoutez-la à ACPI ▸ Add.
+777|Un Mac|Un vrai Mac n'expose que les ports physiques avec le bon type. Les ports non mappés ou au-delà de la limite provoquent des réveils immédiats après la veille, des ports qui cessent de fonctionner et des problèmes avec le Bluetooth interne.
+778|Avvia |Démarrez Windows ou macOS avec USBToolBox.kext et l'utilitaire USBToolBox pour identifier les ports physiques.
+779|Selezi|Sélectionnez uniquement les ports utilisés (15 max par contrôleur) et attribuez le bon type, en marquant le port Bluetooth comme Internal.
+780|Genera|Générez UTBMap.kext et ajoutez-le avec USBToolBox.kext dans EFI/OC/Kexts.
+781|Disatt|Désactivez Kernel ▸ Quirks ▸ XhciPortLimit et retirez USBInjectAll.
+782|Se esc|Si vous excluez par erreur le port du clavier/de la souris, vous risquez de ne plus pouvoir interagir avec le système : gardez une EFI de secours.
+783|Intel |Intel gén. %@
+784|Piatta|Plateforme de patch pour les plugins acidanthera
+785|Emulaz|Émulation du SMC Apple
+786|Patch |Patchs graphiques (iGPU/AMD, DRM, framebuffer)
+787|Audio |Audio natif via AppleHDA
+788|Sensor|Capteurs CPU pour VirtualSMC
+789|Sensor|Capteurs des ventilateurs pour VirtualSMC
+790|Correz|Corrections d'événements/services système
+791|Profil|Profils énergétiques CPU personnalisés
+792|Power |Gestion de l'énergie et compatibilité NVMe
+793|Wi-Fi |Wi-Fi Intel comme AirPort natif
+794|Wi-Fi |Wi-Fi Intel comme Ethernet (nécessite HeliPort)
+795|Firmwa|Firmware Bluetooth Intel
+796|Blueto|Bluetooth tiers sur macOS 12+
+797|Ethern|Ethernet Intel
+798|Ethern|Ethernet Realtek 1 GbE
+799|Ethern|Ethernet Realtek 2,5 GbE
+800|Iniezi|Injection des ports USB (obsolète)
+801|Emulaz|Émulation SMC héritée
+802|Audio |Audio non natif (alternative à AppleALC)
+803|Power |Gestion de l'énergie des CPU AMD
+804|Sblocc|Déblocage de fonctions (Sidecar, AirPlay vers Mac…)
+805|Suppor|Prise en charge de Cryptex sur les CPU sans AVX2
+806|4D1EDE|=
+807|Coffee|Coffee Lake bien configuré
+808|i9-990|i9-9900K, RX 580 + UHD 630 headless, iMac19,1, OpenCore récent, USB mappé, Wi-Fi Broadcom.
+809|AMD Ry|=
+810|Ryzen |Ryzen 9 5900X avec patchs AMD Vanilla, SMBIOS MacPro7,1, sans iGPU.
+811|Config|Configuration problématique
+812|i7-970|i7-9700K avec GTX 1080, FakeSMC + VirtualSMC, USBInjectAll avec 26 ports, en0 non intégrée, numéro de série fictif.
+813|Portat|Portable Whiskey Lake
+814|i7-856|i7-8565U, UHD 620, MacBookPro15,4, Wi-Fi et Bluetooth Intel, macOS 14.
+815|iMac 2|iMac 2019 d'origine
+816|iMac19|Vrai iMac19,1 avec Radeon Pro 580X : référence pour vérifier qu'un Mac authentique n'est pas pénalisé.
+817|Nessun|Aucune donnée disponible
+818|Tutti |Toutes les commandes échouent et les API natives ne répondent pas : l'app doit rester utilisable.
+819|Scenar|Scénario de démo inconnu. Choisissez un scénario dans le menu Diagnostic.
+820|Esport|Échec de l'exportation : %@
+821|Nessun|Aucun problème dans ce module.
+822|Nessun|Aucun contrôle effectué.
+823|Questo|Ce module n'a pas encore été exécuté.
+824|Esegui|Exécuter ce module
+825|Solo p|Problèmes uniquement
+826|Rieseg|Relancer le module
+827|Impatt|Impact %@
+828|Atteso|Attendu sur un Mac
+829|Come r|Comment corriger
+830|Dettag|Détails techniques
+831|Perché|Pourquoi c'est important sur un Mac
+832|Come r|Comment le corriger
+833|Log gr|Journaux bruts du module (%@)
+834|Apple |=
+835|non di|non disponible
+836|Apple |Apple Parity Index %@ sur 100
+837|Copiat|Copié
+838|Copia|Copier
+839|Copia |Copier dans le presse-papiers
+840|Scansi|Analyse en cours
+841|Esegui|Lancer l'analyse complète (⌘R)
+842|Esport|Exporter le rapport
+843|Esport|Exporter le rapport de diagnostic
+844|Demo ·|Démo ·
+845|Proble|Problèmes et optimisations
+846|macOS |=
+847|Modali|Mode démo : %@
+848| I ris| Les résultats sont simulés et ne concernent pas cet ordinateur.
+849|Torna |Revenir au système réel
+850|The Ha|=
+851|Misura|Mesure à quel point votre système se comporte comme un vrai Mac.
+852|La sca|L'analyse lit SMBIOS, gestion de l'énergie, GPU, kexts, ACPI, USB, réseau, audio, veille et stockage. Elle est en lecture seule : aucune modification n'est apportée au système ni à la partition EFI.
+853|Includ|Inclure le benchmark disque (256 Mo)
+854|Scansi|Analyse…
+855|Apple |=
+856|Mostra|Afficher uniquement : %@
+857|Ultima|Dernière analyse : %@
+858|Dimens|Dimensions du score
+859|Media |Moyenne pondérée des contrôles de chaque domaine (OK = 100, Avertissement = 50, Critique = 0).
+860|Fasi d|Phases de l'analyse
+861|Raccol|Collecte du profil matériel…
+862|Ogni m|Chaque module peut être relancé séparément.
+863|Priori|Priorités principales
+864|Vedi t|Tout voir (%@)
+865|Sistem|Système détecté
+866|%@ · %|%@ · %@ cœurs / %@ threads%@
+867|Form f|Format
+868|Portat|Portable
+869|Deskto|Ordinateur de bureau
+870|Rieseg|Relancer uniquement ce module
+871|Apri d|Ouvrir les détails
+872|Esport|Exporter le rapport de diagnostic
+873|Masche|Masquer les données sensibles (numéro de série, MLB, ROM, UUID, MAC)
+874|Includ|Inclure les preuves techniques des contrôles
+875|Log gr|Journaux bruts exclus. Les preuves peuvent contenir des noms et des réseaux Wi-Fi.
+876|Includ|Inclure les journaux bruts des commandes
+877|Il rep|Le rapport contiendra des identifiants uniques de la machine : ne le partagez pas publiquement.
+878|Ordina|Triés par gravité (Critique d'abord), puis par impact, en priorité les problèmes qui recoupent plusieurs signaux.
+879|Esegui|Lancez une analyse pour voir les problèmes détectés.
+880|Dati i|Données insuffisantes pour un diagnostic.
+881|Nessun|Aucun problème détecté : le système se comporte comme un Mac.
+882|Nessun|Aucun problème avec les filtres actuels.
+883|Cerca |Rechercher des problèmes
+884|Mostra|Tout afficher
+885|Correl|Corrélation de plusieurs signaux
+886|Apri i|Ouvrir le module
+887|Cosa n|Ce qui ne va pas
+888|Nascon|Masquer l'explication
+889|Perché|Pourquoi c'est important et comment corriger
+890|Rileva|Détecté
+891|Esempi|Exemple
+892|Panora|Vue d'ensemble
+893|Moduli|Modules
+894|Interr|Arrêter
+895|Antepr|Aperçu
+896|Annull|Annuler
+897|Esport|Exporter…
+898|Bootlo|Bootloader
+899|person|personnalisé
+900|Diagno|Diagnostic
+901|Dashbo|Tableau de bord
+902|Format|Format
+903|connes|connexion n/d
+904|condiv|partagée/n/d
+905|Errore|Erreur
+906|Proces|Processeur
+907|Dischi|Disques
+908|Carica|Chargé
+909|No|Non
+910|Misura|Aucune mesure disponible pour ce contrôle.

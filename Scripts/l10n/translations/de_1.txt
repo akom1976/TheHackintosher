@@ -1,0 +1,300 @@
+0|Esegui|Vollständige Analyse starten
+1|Interr|Analyse stoppen
+2|Scenar|Simuliertes Szenario
+3|Sistem|Echtes System (keine Simulation)
+4|Dati n|Daten nicht verfügbar
+5|Nessun|Keine Antwort
+6|Dati d|Diagnosedaten
+7|Imposs|Das Modul kann ohne Messungen nicht bewertet werden.
+8|Nessun|Keine Metal-Beschleunigung
+9|Power |Natives Energiemanagement nicht aktiv
+10|Contro|USB-Controller über dem 15-Port-Limit
+11|en0 no|en0 nicht integriert: Apple-Dienste beeinträchtigt
+12|SMBIOS|SMBIOS passt nicht zur Hardware
+13|Kext i|Kexts im Konflikt
+14|Disco |Laufwerk mit SMART-Fehlern
+15|%@: pu|%@: Wertung begrenzt auf %@
+16|JSON (|=
+17|Testo |Text (.txt)
+18|Genera|Erstellt
+19|Versio|App-Version
+20|Modell|SMBIOS-Modell
+21|Memori|Arbeitsspeicher
+22|Hackin|=
+23|Sì|Ja
+24|No (ne|Nein (kein Hinweis)
+25|Serial|Seriennummer
+26|UUID h|Hardware-UUID
+27|# The |# The Hackintosher — Diagnosebericht\n\n
+28|> **SI|> **SIMULATION** — Szenario %@\n\n
+29||| Bereich | Wertung | OK | Warnung | Kritisch |\n|---|---|---|---|---|\n
+30|n/d|k. A.
+31|\n## S|\n## System\n\n| Feld | Wert |\n|---|---|\n
+32|\n## P|\n## Probleme und Optimierungen (%@)\n\n
+33|**Cosa|**Was nicht stimmt:** %@\n\n**Warum es auf einem Mac wichtig ist:** %@\n\n**So behebst du es:**\n
+34|\n> Ri|\n> Risiko: %@\n
+35|## Det|## Prüfdetails\n\n
+36|### %@|### %@\n\n| Status | Prüfung | Erkannt | Erwartet | Auswirkung |\n|---|---|---|---|---|\n
+37|<detai|<details><summary>Technische Nachweise — %@</summary>\n\n
+38|## Log|## Rohprotokolle\n\n
+39|THE HA|THE HACKINTOSHER — DIAGNOSEBERICHT\n%@\n
+40|SIMULA|SIMULATION — Szenario %@\n
+41|\nSIST|\nSYSTEM\n%@\n
+42|\nPROB|\nPROBLEME UND OPTIMIERUNGEN\n%@\n
+43|   Cos|   Was nicht stimmt: %@\n   Warum es wichtig ist: %@\n   So behebst du es:\n
+44|   Ese|   Beispiel:\n
+45|   Ris|   Risiko: %@\n
+46|\nCONT|\nPRÜFUNGEN\n%@\n
+47|      |      erkannt: %@\n
+48|      |      erwartet: %@\n
+49|      |      Nachweis (%@) %@:\n
+50|\nLOG |\nROHPROTOKOLLE\n%@\n
+51|SMBIOS|SMBIOS passt nicht zur GPU-Konfiguration
+52|Il mod|Das Modell %@ passt nicht zu den aktiven GPUs und die Hardware-Videodekodierung funktioniert nicht: Beide Probleme haben dieselbe Ursache.
+53|macOS |macOS wählt die Video-Engine (Quick Sync auf der iGPU oder UVD/VCN auf der AMD-GPU) anhand des SMBIOS. Bei falscher Kombination dekodiert die CPU die Videos, der Stromverbrauch steigt und geschützte Inhalte (Apple TV+, Netflix in Safari) werden nicht abgespielt.
+54|Scegli|Wähle das SMBIOS passend zu deinen GPUs: iMac19,1/20,x mit headless iGPU + AMD-dGPU; iMacPro1,1/MacPro7,1, wenn keine iGPU vorhanden ist.
+55|Impost|Richte für die iGPU einen headless Framebuffer ein, wenn die Bildschirme an der dGPU hängen.
+56|Riavvi|Starte neu und prüfe die Dekodierung im Bereich Grafik dieser App.
+57|Cambia|Eine SMBIOS-Änderung ändert die Identität des Rechners für iCloud: Halte eine Backup-EFI bereit.
+58| In pi| Außerdem ist das CPU-Energiemanagement nicht nativ, daher läuft die CPU zum Zeichnen der Oberfläche mit hohen Taktraten.
+59|Nessun|Keine Metal-Beschleunigung: ruckelnde Oberfläche und hoher Verbrauch
+60|La GPU|Die GPU bietet keine Metal-Beschleunigung, daher zeichnet WindowServer alles mit der CPU.
+61|Su un |Auf einem Mac läuft jede Animation, jedes Video und jedes Fenster über Metal. Ohne Metal ist die Oberfläche langsam, die Lüfter drehen höher und viele Apps (Final Cut, Logic, Safari mit WebGL) funktionieren nicht oder stürzen ab.
+62|Verifi|Prüfe im Bereich Grafik, welche GPU verwendet wird und ob sie unterstützt ist.
+63|iGPU I|Intel-iGPU: Setze die richtige AAPL,ig-platform-id in DeviceProperties und stelle sicher, dass WhateverGreen geladen ist.
+64|GPU AM|AMD-GPU: Stelle sicher, dass sie nicht per -wegnoegpu deaktiviert ist und dass im BIOS Above 4G Decoding und CSM laut Anleitung eingestellt sind.
+65|GPU NV|Aktuelle NVIDIA-GPUs haben keine Treiber: Du brauchst eine unterstützte AMD-GPU.
+66|Un fra|Ein falscher Framebuffer kann einen schwarzen Bildschirm verursachen: Teste vom USB-Stick.
+67|Lo sle|Ruhezustand blockiert oder instabil
+68|Ci son|Einige Prozesse verhindern den Ruhezustand und das Protokoll zeigt Aufwachvorgänge oder ungewöhnliche Einstellungen: Im Ruhezustand verhält sich das System kaum wie ein Mac.
+69|Uno sl|Ein zuverlässiger Ruhezustand senkt Verbrauch und Verschleiß; dauerhafte Assertions und spontanes Aufwachen halten das System ständig an.
+70|Esamin|Prüfe die in der Prüfung «Assertions, die den Ruhezustand verhindern» aufgeführten Assertions und beende die verantwortlichen Apps.
+71|Contro|Prüfe die Aufwachgründe und die USB-Map.
+72|Applic|Wende die empfohlenen pmset-Einstellungen für einen Desktop an.
+73|Porte |Nicht gemappte USB-Ports verursachen sofortiges Aufwachen
+74|La map|Die USB-Map ist unvollständig oder überschreitet das 15-Port-Limit, und das Protokoll zeigt Aufwachvorgänge durch den USB-Controller (XHC).
+75|Su un |Auf einem Mac kennt der USB-Controller nur die echten Ports. Phantom- oder nicht deklarierte Ports erzeugen Ereignisse, die das System direkt nach dem Ruhezustand wecken.
+76|Crea u|Erstelle eine USB-Map mit USBToolBox (max. 15 Ports pro Controller, korrekte Typen, Bluetooth als Internal).
+77|Disatt|Deaktiviere XhciPortLimit und entferne USBInjectAll.
+78|Dopo i|Versetze das System nach dem Neustart in den Ruhezustand und prüfe mit `pmset -g log`, dass «due to XHC» nicht mehr erscheint.
+79|Esclud|Wird der Tastatur-/Maus-Port versehentlich ausgeschlossen, kann das System unbedienbar werden: Halte eine Backup-EFI bereit.
+80|Power |CPU-Energiemanagement nicht nativ und SMBIOS ungeeignet
+81|XCPM n|XCPM ist nicht aktiv und das SMBIOS passt nicht zur CPU: macOS hat kein korrektes Energieprofil für den Prozessor.
+82|XCPM u|XCPM nutzt die Taktprofile des SMBIOS-Modells. Bei beiden Problemen bleibt die CPU auf hohen Taktraten oder boostet nicht: Verbrauch, Temperaturen und Leistung verschlechtern sich.
+83|Impost|Setze ein für deine Generation empfohlenes SMBIOS (siehe «SMBIOS-Modell»).
+84|Abilit|Aktiviere XCPM: bei Bedarf SSDT-PLUG, CFG Lock im BIOS deaktiviert oder AppleXcpmCfgLock.
+85|Rieseg|Führe die Analyse erneut aus und prüfe, dass machdep.xcpm.mode 1 ist.
+86|Modifi|Eine SMBIOS-Änderung ändert die Identität des Rechners für iCloud.
+87|Identi|Identität für iCloud, iMessage und FaceTime unvollständig
+88|Più id|Mehrere von Apple-Diensten genutzte Kennungen fehlen oder sind inkonsistent: %@.
+89|Apple |Apple prüft Seriennummer, MLB, ROM, UUID und integriertes en0 gemeinsam. Inkonsistente Werte führen zu Aktivierungsfehlern oder einer Sperre von iMessage.
+90|Genera|Erzeuge einen vollständigen SMBIOS-Satz (Seriennummer, MLB, UUID) für das verwendete Modell.
+91|Impost|Setze ROM = MAC-Adresse von en0 und stelle sicher, dass en0 integriert ist.
+92|Esegui|Melde dich vor iMessage/FaceTime bei iCloud an und wende dich an den Apple Support, wenn ein Kundencode erscheint.
+93|Non us|Verwende keine Seriennummern echter Macs.
+94|Temper|Hohe Temperaturen durch das Energiemanagement
+95|La CPU|Die CPU ist heiß und das Energiemanagement ist nicht nativ oder es gibt Throttling: Die CPU erreicht vermutlich keine Energiesparzustände.
+96|Su un |Auf einem Mac bleibt die CPU im Leerlauf dank der von XCPM verwalteten P-States und C-States kühl.
+97|Risolv|Behebe zuerst die XCPM-Prüfung.
+98|Abilit|Aktiviere die C-States im BIOS.
+99|Verifi|Prüfe Kühler und Lüfterkurven.
+100|Dati i|Zu wenige Daten für die Berechnung
+101|Eccell|Ausgezeichnet — praktisch nicht von einem Mac zu unterscheiden
+102|Buono |Gut — kleine Abweichungen von einem echten Mac
+103|Discre|Befriedigend — einige Bereiche brauchen Arbeit
+104|Scarso|Schwach — deutliche Paritätsprobleme
+105|Critic|Kritisch — Konfiguration weit von einem echten Mac entfernt
+106|Attenz|Warnung
+107|Critic|Kritisch
+108|Non ap|Nicht zutreffend
+109|Basso|Niedrig
+110|Medio|Mittel
+111|Alto|Hoch
+112|Identi|Identität und SMBIOS
+113|CPU e |CPU und Energiemanagement
+114|Grafic|Grafik und Beschleunigung
+115|Kext, |Kexts, Bootloader und ACPI
+116|Porte |USB-Ports und Mapping
+117|Rete, |Netzwerk, Audio und Ruhezustand
+118|Storag|Speicher und E/A
+119|Lettur|SMBIOS, SIP, FileVault und NVRAM werden gelesen
+120|Analis|CPU, XCPM, Temperaturen und Throttling werden analysiert
+121|Verifi|GPU, Metal, VideoToolbox und Bildschirme werden geprüft
+122|Elenco|Kexts, Bootloader und ACPI-Tabellen werden aufgelistet
+123|Ispezi|USB-Controller und -Ports werden untersucht (IORegistry)
+124|Wi-Fi,|WLAN, Bluetooth, Audio, Ruhezustand und Aufwachen
+125|Dischi|Laufwerke, TRIM und SMART-Status
+126|Coeren|SMBIOS-Konsistenz
+127|Accele|Grafikbeschleunigung
+128|Power |Energiemanagement
+129|Mappat|USB-Mapping
+130|Stabil|Stabilität
+131|Serviz|Systemdienste
+132|Comand|Befehl
+133|API di|System-API
+134|Nota|Hinweis
+135|Sugger|Vorschlag
+136|Sconos|Unbekannt
+137|Profil|Energieprofil (CPUFriend)
+138|Non in|Nicht verwendet: SMBIOS-Profil %@
+139| senza| ohne CPUFriendDataProvider
+140|Profil|SMBIOS-Profil oder CPUFriend mit einem für deine CPU erzeugten DataProvider
+141|CPUFri|CPUFriend ist geladen, aber ohne DataProvider: Das Kext wendet kein Profil an und kann entfernt oder ergänzt werden.
+142|dallo |aus dem SMBIOS (Standardverhalten eines Mac)
+143|da CPU|aus CPUFriend mit eigenem DataProvider
+144|Il pro|Das Energieprofil stammt %@.
+145|(nessu|(keins)
+146|CPUFri|Mit CPUFriend lassen sich Mindesttakt und Energy Performance Preference anpassen: Ein falsches Profil erhöht den Leerlaufverbrauch oder senkt die Leistung.
+147|Genera|Erzeuge CPUFriendDataProvider.kext mit dem Tool one-key-cpufriend oder CPUFriendFriend.
+148|Aggiun|Füge es nach CPUFriend in EFI/OC/Kexts hinzu und aktiviere es in config.plist ▸ Kernel ▸ Add.
+149|Consum|CPU-Verbrauch (momentan)
+150|%.1f W|%.1f W (SMC-Schlüssel %@)
+151|≤ 6 W |≤ 6 W im Leerlauf
+152|≤ 15 W|≤ 15 W im Leerlauf
+153|Il con|Der Verbrauch des CPU-Package passt zum Erreichen tiefer C-States.
+154|Il con|Hoher Verbrauch für ein System im Leerlauf. Wenn der Rechner während der Analyse ruhte, werden tiefe C-States möglicherweise nicht erreicht.
+155|Un Mac|Ein echter Mac im Leerlauf versetzt das Package in tiefe C-States (C8/C10): geringer Verbrauch, niedrigere Temperaturen und weniger Lärm.
+156|Ripeti|Wiederhole die Analyse, nachdem das System einige Minuten geruht hat.
+157|Verifi|Prüfe XCPM und SMBIOS (siehe zugehörige Prüfungen).
+158|Abilit|Aktiviere die C-States im BIOS (C-States, Package C-State Limit auf Auto/C10) und deaktiviere automatische Übertaktungsoptionen.
+159|Per un|Für eine genaue Messung: `sudo powermetrics --samplers cpu_power -i 1000 -n 5`.
+160|Consum|CPU-Verbrauch im Leerlauf
+161|Non mi|Ohne Berechtigungen nicht messbar
+162|Packag|CPU-Package im Leerlauf in tiefen C-States
+163|La pot|Die Package-Leistung wird nicht über SMC bereitgestellt (SMCProcessor ist nötig) und powermetrics erfordert Administratorrechte. Du kannst sie mit dem angezeigten Befehl manuell messen.
+164|Misura|Manuelle Messung
+165|sudo p|=
+166|CPU In|Intel-CPU (wie in echten x86-Macs)
+167|Le CPU|AMD-CPUs funktionieren über Kernel-Patches (AMD Vanilla): kein natives Energiemanagement, und Hypervisor.framework sowie einige Apps (z. B. Adobe, Docker) brauchen Workarounds.
+168|Nessun|Kein x86-Mac hat je eine AMD-CPU verwendet: Einige Funktionen hängen von Intel-spezifischen Befehlen oder Treibern ab.
+169|Mantie|Halte die AMD-Vanilla-Patches für die richtige Kernanzahl aktuell.
+170|Usa AM|Verwende AMDRyzenCPUPowerManagement für Sensoren und Energiemanagement.
+171|Intel |Intel Core einer in Macs verwendeten Generation (4.–10.)
+172|I proc|Core-Ultra-Prozessoren werden von macOS nicht unterstützt.
+173|Archit|Hybride Architektur (P-Kerne + E-Kerne): macOS kennt sie nicht, Quirks wie ProvideCurrentCpuInfo sind nötig und das Scheduling kann weniger effizient sein.
+174|CPU de|CPU aus derselben Familie wie in Intel-Macs.
+175|Lo sch|Der macOS-Scheduler ist für homogene CPUs optimiert: Mit hybriden Kernen kann die Leistung pro Watt geringer sein.
+176|Verifi|Stelle sicher, dass Kernel ▸ Quirks ▸ ProvideCurrentCpuInfo aktiviert ist.
+177|Valuta|Erwäge, die E-Kerne im BIOS zu deaktivieren, wenn Instabilität auftritt.
+178|Apple |Apple Silicon: originales Apple-System.
+179|Produt|CPU-Hersteller nicht erkannt.
+180|La fre|Der vom Kernel gemeldete Basistakt entspricht den Prozessorspezifikationen.
+181|Il ker|Der Kernel meldet %.2f GHz, laut Spezifikation sind es %.2f GHz: möglicherweise nicht synchronisierter TSC/FSB oder falsches SMBIOS.
+182|hw.cpu|hw.cpufrequency wird nicht bereitgestellt (normal bei einigen neueren CPUs und bei AMD).
+183|Freque|Basis- und Boost-Takt
+184|Base %|Basis %@ · Max. %@
+185|Base %|Basis %@ (laut Spezifikation)
+186| La fr| Der momentane Takt erfordert `sudo powermetrics` und wird nicht automatisch gelesen.
+187|Un TSC|Ein nicht synchronisierter TSC verursacht Verlangsamungen, knackendes Audio und Hänger beim Aufwachen.
+188|Se usi|Wenn du eine HEDT/X99/X299-CPU nutzt, füge CpuTscSync oder TSCAdjustReset hinzu.
+189|Verifi|Stelle sicher, dass das SMBIOS zur CPU passt.
+190|Power |CPU-Energiemanagement
+191|Nessun|Kein AMD-Energiemanagement-Treiber
+192|AMDRyz|AMDRyzenCPUPowerManagement geladen
+193|Senza |Ohne Energiemanagement-Treiber bleibt die AMD-CPU auf festen Taktraten oder wird nur von der Firmware gesteuert.
+194|Power |AMD-Energiemanagement über ein Drittanbieter-Kext.
+195|(assen|(fehlt)
+196|Il pow|Das Energiemanagement bestimmt Verbrauch, Temperaturen und Boost.
+197|Aggiun|Füge AMDRyzenCPUPowerManagement.kext und SMCAMDProcessor.kext zu EFI/OC/Kexts hinzu.
+198|XCPM (|XCPM (natives Energiemanagement)
+199|Non ap|Für diese CPU nicht zutreffend.
+200|XCPM a|XCPM aktiv (machdep.xcpm.mode=1, X86PlatformPlugin geladen)
+201|Power |Altes Energiemanagement (ACPI_SMC_PlatformPlugin)
+202|presen|vorhanden
+203|assent|fehlt
+204|XCPM n|XCPM nicht aktiv (mode=%@, X86PlatformPlugin %@)
+205|XCPM a|XCPM aktiv mit X86PlatformPlugin
+206|La CPU|Die CPU wird wie auf einem echten Intel-Mac von XCPM verwaltet: native P-States und C-States.
+207|La CPU|Die CPU nutzt nicht das native Energiemanagement von Apple: träge Taktraten, höherer Verbrauch und höhere Temperaturen, weniger zuverlässiger Ruhezustand.
+208|(non e|(nicht bereitgestellt)
+209|XCPM r|XCPM passt Takt und Energiesparzustände dynamisch anhand des SMBIOS-Profils an: Es ist die Grundlage für Verbrauch und Leistung eines echten Mac.
+210|Aggiun|Füge SSDT-PLUG hinzu (plugin-type = 1 am ersten CPU-Objekt), wenn du macOS 11 oder älter oder eine CPU ohne automatisches X86PlatformPlugin nutzt.
+211|Per Ha|Für Haswell-E/Broadwell-E/Ivy Bridge-E aktiviere die XCPM-Patches aus der Dortania-Anleitung.
+212|Nel BI|Deaktiviere CFG Lock im BIOS oder aktiviere Kernel ▸ Quirks ▸ AppleXcpmCfgLock.
+213|Verifi|Stelle sicher, dass das SMBIOS zur CPU-Generation passt.
+214|Il per|Der Prozessorpfad (PR00, CPU0, SCK0…) hängt vom Mainboard ab: Prüfe ihn in der DSDT.
+215|Temper|CPU-Temperatur
+216|%.0f °|%.0f °C (Schlüssel %@)
+217| · ven| · Lüfter:
+218|< 85 °|< 85 °C (ideal < 50 °C im Leerlauf)
+219|Temper|Temperatur im Normalbereich.
+220|Temper|Hohe Temperatur: Gefahr von thermischem Throttling und Instabilität.
+221|Su un |Auf einem Mac bleiben die Temperaturen dank Energiemanagement und Lüfterkurven niedrig; hohe Temperaturen senken die Leistung und die Lebensdauer der Komponenten.
+222|Verifi|Prüfe XCPM und C-States (siehe zugehörige Prüfungen).
+223|Contro|Prüfe Kühler, Wärmeleitpaste und Lüfterkurven im BIOS.
+224|Disatt|Deaktiviere instabiles Übertakten/Undervolting.
+225|Nessun|Kein CPU-Sensor über SMC bereitgestellt
+226|Serviz|AppleSMC-Dienst nicht verfügbar
+227|Sensor|Lesbare CPU-Sensoren (SMCProcessor)
+228|Per le|Um Temperaturen zu lesen, füge SMCProcessor.kext hinzu (VirtualSMC-Plugin).
+229|Chiavi|Schlüssel TC0P/TC0D/TC0E/TC0F/TCXC nicht lesbar
+230|IOServ|IOServiceOpen(AppleSMC) fehlgeschlagen
+231|Thrott|Thermisches Throttling
+232|Nessun|Keine Begrenzung aufgezeichnet
+233|Nessun|Keine Begrenzung (100%)
+234|macOS |macOS begrenzt die CPU-Geschwindigkeit nicht.
+235|macOS |macOS begrenzt die CPU-Geschwindigkeit aus thermischen oder energetischen Gründen.
+236|Il thr|Throttling senkt die Leistung und weist auf außer Kontrolle geratene Temperaturen oder Leistungsgrenzen hin.
+237|Contro|Prüfe Temperaturen und Kühlung.
+238|Verifi|Stelle sicher, dass die Leistungsgrenzen (PL1/PL2) im BIOS zum Kühler passen.
+239|pmset |pmset -g log (letzte Zeilen)
+240|(nessu|(keine Schnittstelle)
+241|Interf|Integrierte Schnittstelle en0 (Apple-Dienste)
+242|en0 pr|en0 vorhanden, IOBuiltin = %@
+243|en0 as|en0 fehlt
+244|en0 pr|en0 vorhanden und als integriert markiert (IOBuiltin = Yes)
+245|en0 è |en0 ist eine integrierte Schnittstelle: Voraussetzung für App Store, iCloud und iMessage erfüllt.
+246|en0 ma|en0 fehlt oder ist nicht als integriert markiert: App Store, iCloud, iMessage und FaceTime können die Anmeldung verweigern.
+247|I serv|Apple-Dienste prüfen, ob en0 wie bei jedem Mac eine integrierte Netzwerkkarte ist.
+248|Assicu|Stelle sicher, dass die Haupt-Ethernet- oder WLAN-Karte ein eigenes Kext hat und en0 ist.
+249|Se en0|Ist en0 nicht integriert, füge der Karte in DeviceProperties die Eigenschaft built-in hinzu oder nutze als letzte Möglichkeit SSDT-RMNE.
+250|Se le |Wenn die Schnittstellen falsch nummeriert sind: Lösche /Library/Preferences/SystemConfiguration/NetworkInterfaces.plist und starte neu.
+251|Elimin|Das Löschen von NetworkInterfaces.plist setzt die Netzwerkkonfiguration zurück: Notiere vorher manuelle Einstellungen.
+252|Wi-Fi |Intel-WLAN über itlwm (als Ethernet erkannt)
+253|Nessun|Keine WLAN-Karte
+254|Scheda|Native WLAN-Karte (Broadcom/Apple)
+255|itlwm |itlwm funktioniert über HeliPort: kein System-WLAN, kein AirDrop, kein Handoff.
+256|Nessun|Keine WLAN-Karte erkannt.
+257|Le fun|Die Integrationsfunktionen brauchen eine WLAN-Karte, die macOS als AirPort verwaltet.
+258|Passa |Wechsle zu AirportItlwm (grundlegende native Unterstützung) oder zu einer kompatiblen Broadcom-Karte (z. B. BCM94360NG).
+259|Sconos|Unbekannt
+260|%@ · f|%@ · Firmware %@ · %@
+261|Scheda|Native Broadcom/Apple-Karte
+262|Scheda|Native WLAN-Karte: Funktionen wie bei einem echten Mac.
+263|Scheda|Nicht native Karte: WLAN funktioniert über ein Kext, aber AirDrop, Handoff und kabelloses Sidecar sind eingeschränkt oder fehlen.
+264|Su un |Auf einem Mac ermöglichen Broadcom-WLAN und -Bluetooth AirDrop, Handoff, die universelle Zwischenablage, Sidecar und das Entsperren mit der Apple Watch.
+265|Valuta|Erwäge eine unterstützte Broadcom-Karte (z. B. BCM94360NG M.2 oder BCM94360CD mit PCIe-Adapter).
+266|Con sc|Verwende bei Intel-Karten einen zu deiner macOS-Version passenden AirportItlwm-Build.
+267|Nessun|Kein Bluetooth-Controller
+268|Contro|Bluetooth-Controller aktiv
+269|Nessun|Kein Bluetooth-Controller erkannt.
+270|%@ · v|%@ · Hersteller %@ · %@ · %@
+271|Contro|Broadcom/Apple-Controller aktiv
+272|Il con|Der Bluetooth-Controller ist aus oder nicht initialisiert.
+273|Contro|Nativer Bluetooth-Controller aktiv.
+274|Contro|Nicht nativer Bluetooth-Controller: funktioniert für Peripheriegeräte, aber die Integration ist eingeschränkt.
+275|Il Blu|Natives Bluetooth ist für Handoff, AirDrop und das Entsperren mit der Apple Watch erforderlich.
+276|Con Bl|Verwende bei Intel-Bluetooth aktuelle Versionen von IntelBluetoothFirmware + BlueToolFixup.
+277|Verifi|Stelle sicher, dass der interne Bluetooth-USB-Port in der USB-Map enthalten und als Internal markiert ist.
+278|Contin|Integration (AirDrop, Handoff, universelle Zwischenablage)
+279|Wi-Fi:|WLAN: %@ · Bluetooth: %@
+280|Wi-Fi |Broadcom/Apple-WLAN und -Bluetooth
+281|L'hard|Die Hardware unterstützt die Integrationsfunktionen wie ein echter Mac (Schätzung anhand der Chips).
+282|Con qu|Mit dieser Hardware sind AirDrop, Handoff und die universelle Zwischenablage eingeschränkt oder nicht verfügbar (Schätzung anhand der Chips).
+283|Contin|Die Integrationsfunktionen erfordern nativ verwaltetes Broadcom/Apple-WLAN und -Bluetooth.
+284|Contin|Die Integration (Continuity) ist eines der prägenden Erlebnisse des Mac-Ökosystems.
+285|Usa un|Verwende eine nativ unterstützte Broadcom-Kombikarte (WLAN + Bluetooth).
+286|Audio |Integriertes Audio
+287|nessun|kein Audio-Kext
+288|Uscite|Integrierte Ausgänge: %@ · Integrierte Eingänge: %@ · Treiber: %@
+289|Uscite|Integrierte Ein- und Ausgänge über AppleHDA + AppleALC
+290|L'audi|Das integrierte Audio funktioniert wie auf einem echten Mac über AppleHDA.
+291|Nessun|Kein integrierter Audioausgang: AppleALC ist nicht geladen oder die layout-id ist falsch.
+292|VoodooH|VoodooHDA ist ein nicht nativer Treiber: geringere Qualität und höherer Verbrauch als AppleHDA.
+293|Dispos|Audiogeräte
+294|Con Ap|Mit AppleHDA verhält sich Audio wie auf einem Mac: Klinkenerkennung, Energiemanagement, geringe Latenz.
+295|Aggiun|Füge AppleALC.kext hinzu (nach Lilu).
+296|Trova |Suche auf der Seite Supported Codecs von AppleALC die von deinem Codec unterstützten layout-ids und probiere sie einzeln mit alcid=N aus.
+297|Quando|Hast du die richtige gefunden, setze layout-id in DeviceProperties und entferne alcid aus den boot-args.
+298|non im|nicht gesetzt
+299|Layout|Audio-layout-id

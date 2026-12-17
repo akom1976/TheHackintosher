@@ -1,0 +1,300 @@
+300| (da | (del boot-arg alcid)
+301|layout|=
+302|layout|layout-id configurado en DeviceProperties
+303|Nessun|Sin layout-id: AppleALC usa el valor predeterminado, que a menudo no corresponde al códec.
+304|Layout|Layout-id configurado.
+305|Il lay|El layout-id describe cómo están conectados los pines del códec (salidas, micrófono, conector).
+306|Impost|Configura layout-id en DeviceProperties para el controlador HDEF.
+307|Asserz|Aserciones que bloquean el reposo
+308|1 asse|1 aserción activa
+309|%@ ass|%@ aserciones activas
+310|Nessun|Ninguna aserción de bloqueo
+311|Nessun|Ninguna aserción persistente con el sistema inactivo
+312|Al mom|En el momento del análisis hay procesos que impiden el reposo:
+313|Nessun|Ningún proceso impide el reposo.
+314|Un Mac|Un Mac entra en reposo tras el tiempo configurado. Las aserciones persistentes (servicios de audio, compartir, apps) mantienen el sistema despierto y aumentan el consumo.
+315|Identi|Identifica el proceso por su PID con `ps -p <pid>` y cierra o configura la app.
+316|Se il |Si el bloqueo es de coreaudiod sin audio en reproducción, revisa AppleALC y las salidas HDMI/DisplayPort de la GPU.
+317|Disatt|Desactiva Compartir pantalla/archivos y «Activar para acceso a la red» si no los necesitas.
+318|Cause |Causas de activación
+319|Nessun|Ninguna activación registrada
+320|Risveg|Activaciones por teclado/ratón/botón de encendido (UserActivity, PWRB, EC.LidOpen)
+321|I risv|Las activaciones registradas tienen causas normales.
+322|%@ ris|%@ de %@ activaciones tienen causas anómalas (USB/XHC, GPE, desconocidas): típico de un mapa USB incompleto o de dispositivos que generan eventos ACPI.
+323|pmset |pmset -g log (líneas Wake/DarkWake)
+324|(nessu|(ninguna línea)
+325|Un Mac|Un Mac permanece en reposo hasta que el usuario lo despierta. Las activaciones espontáneas gastan energía y pueden causar kernel panic al reanudar.
+326|Comple|Completa el mapa USB (consulta la sección Puertos USB) y marca como Interno el puerto del Bluetooth.
+327|Disatt|En la BIOS desactiva Wake on LAN y Wake on USB/PS2, y pasa ErP de desactivado a activado si es necesario.
+328|Se il |Si el motivo es GPRW/UPRW (activación instantánea), aplica SSDT-GPRW o el parche _PRW→XPRW.
+329|Esegui|Ejecuta `pmset -g log | grep -i \"wake reason\"` después de cada cambio.
+330|hibern|hibernatemode %@ (en los Mac de sobremesa el valor predeterminado es 0)
+331|proxim|proximitywake 1 (puede causar activaciones por dispositivos Apple cercanos)
+332|standb|standby 1 (el standby profundo a menudo no funciona en un Hackintosh)
+333|tcpkee|tcpkeepalive 1 (DarkWake periódicos)
+334|Impost|Ajustes de reposo (pmset)
+335|hibern|hibernatemode 3 (portátiles)
+336|hibern|hibernatemode 0, standby 0 (sobremesa)
+337|portat|portátil
+338|deskto|de sobremesa
+339|Impost|Ajustes de reposo coherentes con un Mac %@.
+340|Ibern|La hibernación y el standby requieren un soporte de RTC/NVRAM que en muchos Hackintosh no es fiable: pueden causar reinicios en lugar de despertar.
+341|Impost|Configura valores típicos de un Mac de sobremesa con los comandos indicados (requieren contraseña de administrador).
+342|L'app |La app no aplica cambios: copia y pega los comandos en Terminal solo si los consideras adecuados.
+343|Con tc|Con tcpkeepalive 0, «Buscar mi Mac» y algunas notificaciones no funcionan durante el reposo.
+344|Scansi|Análisis cancelado
+345|ioreg |ioreg -l -r -c IOPCIDevice (dispositivos PCI)
+346|(nessu|(ningún dispositivo Metal)
+347|Accele|Aceleración Metal
+348|Dispos|Dispositivo predeterminado: %@
+349|Nessun|Ningún dispositivo Metal
+350|GPU co|GPU compatible con Metal
+351|La GPU|La GPU ofrece aceleración Metal: interfaz fluida, efectos y apps profesionales acelerados.
+352|Nessun|Sin aceleración gráfica: la interfaz la dibuja la CPU, va a saltos y el consumo aumenta. Muchas apps no se abren.
+353|Ogni M|Todo Mac moderno depende de Metal para WindowServer, Safari, vídeo y apps creativas. Sin Metal la experiencia está muy lejos de la de un Mac real.
+354|Verifi|Comprueba que la GPU sea compatible con tu versión de macOS (consulta la comprobación «GPU detectadas»).
+355|Per iG|Para una iGPU Intel configura un AAPL,ig-platform-id correcto en DeviceProperties y carga WhateverGreen.
+356|Per GP|Para una GPU AMD comprueba que no esté desactivada por -wegnoegpu o por una SSDT y que la BIOS no fuerce por error la iGPU como principal.
+357|Le GPU|Las GPU NVIDIA modernas no tienen controladores: necesitas una GPU AMD compatible.
+358|Un fra|Un framebuffer incorrecto puede dejar la pantalla en negro: prueba los cambios desde una memoria USB con una EFI de prueba.
+359|Memori|Memoria de vídeo (VRAM)
+360|≥ 1536|≥ 1536 MB (iGPU) o la VRAM real de la tarjeta
+361|Quanti|Cantidad de VRAM plausible.
+362|VRAM d|Solo unos MB de VRAM: típico de un framebuffer no inicializado (sin aceleración).
+363|Una VR|Una VRAM de 3–7 MB indica que macOS usa un controlador de reserva sin aceleración.
+364|Config|Configura el framebuffer (ig-platform-id) o los parámetros de la dGPU como se indica en la comprobación de Metal.
+365|Per iG|Para una iGPU con poca DVMT en la BIOS usa framebuffer-stolenmem/fbmem o configura DVMT Pre-Allocated en 64 MB.
+366|nessun|ninguno
+367|Decodi|Decodificación de vídeo por hardware (H.264 / HEVC)
+368|H.264 |H.264 y HEVC acelerados
+369|La rip|La reproducción de vídeo está acelerada por hardware, como en un Mac real.
+370|La dec|La decodificación de vídeo no está (completamente) acelerada: reproducción a saltos, CPU alta, DRM (Apple TV+, Netflix en Safari) no disponible.
+371|Su un |En un Mac la decodificación de vídeo se hace por hardware: bajo consumo y reproducción fluida incluso en 4K HDR.
+372|Con iM|Con iMac19,1/20,x mantén activa la iGPU en modo headless (Quick Sync).
+373|Con iM|Con iMacPro1,1/MacPro7,1 la decodificación corre a cargo de la GPU AMD: comprueba que esté activa y sea compatible.
+374|Contro|Compruébalo con VideoProc o `VDADecoderChecker` después de los cambios.
+375|Codifi|Codificación de vídeo por hardware
+376|Encode|Codificadores por hardware H.264 y HEVC
+377|Encode|Codificadores por hardware disponibles (exportación de vídeo, AirPlay, Sidecar, FaceTime).
+378|Encode|Faltan codificadores por hardware: las exportaciones de vídeo son lentas y funciones como Sidecar/AirPlay al Mac pueden no funcionar.
+379|Sideca|Sidecar, AirPlay y la exportación en Final Cut/iMovie usan el codificador por hardware de la GPU.
+380|Assicu|Asegúrate de que la iGPU (Quick Sync) o la GPU AMD estén activas con el SMBIOS correcto.
+381|Verifi|Comprueba que el SMBIOS no sea un modelo sin iGPU si dependes de Quick Sync.
+382|Carica|Cargado (%@)
+383|Non ca|No cargado
+384|Whatev|WhateverGreen no está cargado: no se aplican los parches de framebuffer, DRM y conectores.
+385|Whatev|WhateverGreen gestiona framebuffer, conectores y DRM.
+386|Whatev|WhateverGreen corrige pantallas negras, conectores, DRM y el arranque con GPU Intel/AMD.
+387|Aggiun|Añade WhateverGreen.kext (después de Lilu) a EFI/OC/Kexts y a config.plist ▸ Kernel ▸ Add.
+388|GPU ri|GPU detectadas
+389|Nessun|Ninguna GPU
+390|Dati G|Datos de GPU no disponibles
+391|Almeno|Al menos una GPU compatible
+392|Nessun|system_profiler e IORegistry no detectan ninguna GPU.
+393|%@: ne|%@: no hay controlador NVIDIA para macOS %@ (el soporte terminó con High Sierra/Big Sur).
+394|%@: %@|%@: %@ no tiene controlador en macOS.
+395|%@: ne|%@: no se indica compatibilidad con Metal.
+396|%@: le|%@: las iGPU de 11.ª generación en adelante no son compatibles (hay que desactivarla o ignorarla).
+397|%@: Sk|%@: Skylake no es compatible con macOS 13+; hay que hacerla pasar por Kaby Lake (device-id 0x591B).
+398|%@: ne|%@: sin compatibilidad con Metal (¿framebuffer no configurado?).
+399|GPU ri|GPU detectadas y compatibilidad con macOS
+400|GPU In|GPU Intel/AMD compatibles de forma nativa con macOS %@
+401|Tutte |Todas las GPU detectadas tienen controladores nativos y compatibilidad con Metal.
+402|Una GP|Una GPU sin controlador no acelera nada y puede impedir el reposo o causar kernel panic si no se desactiva.
+403|Disatt|Desactiva las GPU no compatibles: boot-arg -wegnoegpu (todas las dGPU) o SSDT/DeviceProperties disable-gpu-control para una concreta.
+404|Per Sk|Para Skylake en macOS 13+: DeviceProperties ▸ IGPU ▸ device-id = <1B590000> y un AAPL,ig-platform-id de Kaby Lake.
+405|Valuta|Plantéate una GPU AMD Polaris, Vega, Navi 10 o Navi 21/22/23 para una compatibilidad total.
+406|Frameb|Framebuffer de la iGPU Intel
+407|Nessun|Ninguna iGPU Intel
+408|Nessun|Ninguna iGPU Intel activa en el bus PCI.
+409| (head| (headless: iGPU usada para cálculo y Quick Sync)
+410| (con | (con conectores)
+411|Frameb|Framebuffer Intel cargado con ig-platform-id %@%@.
+412| I dis| Las pantallas están conectadas a la iGPU, así que un framebuffer con conectores es la opción correcta.
+413|iGPU n|iGPU no compatible con macOS en esta generación.
+414|Nessun|Ningún kext de framebuffer Intel cargado: la iGPU no está acelerada.
+415|ig-pla|ig-platform-id no configurado: macOS usa el framebuffer predeterminado, a menudo poco adecuado para conectores y VRAM.
+416|Frameb|Framebuffer headless pero hay pantallas conectadas a la iGPU: las salidas de vídeo de la placa base no funcionarán correctamente.
+417|Con un|Con una dGPU que controla las pantallas, en un iMac la iGPU debería usar un framebuffer headless (sin conectores) para evitar conflictos y consumo innecesario.
+418|ig-pla|=
+419|Frameb|Framebuffer headless (dGPU para las pantallas)
+420|Frameb|Framebuffer con conectores (pantallas en la iGPU)
+421|Il fra|El framebuffer define los conectores, la VRAM y el papel de la iGPU. En un iMac real la iGPU está activa pero sin pantallas (headless) y ofrece Quick Sync.
+422|Scegli|Elige el ig-platform-id en la guía de Dortania para tu generación: headless si las pantallas están en la dGPU, con conectores si usas las salidas de la placa base.
+423|Impost|Configura el valor en DeviceProperties ▸ Add ▸ PciRoot(0x0)/Pci(0x2,0x0).
+424|Se un |Si un conector no funciona, usa el parcheo de conectores de WhateverGreen (framebuffer-conX-*).
+425|Un ig-|Un ig-platform-id incorrecto puede causar pantalla negra: guarda una EFI de respaldo.
+426|Displa|Pantallas y conectores
+427|Nessun|Ninguna pantalla indicada
+428|Nessun|Ninguna pantalla asociada a las GPU (sistema headless o acceso remoto).
+429|Risolu|Resolución nativa y refresco ≥ 60 Hz
+430|I disp|Las pantallas funcionan con la resolución y la frecuencia esperadas.
+431|Un dis|Una pantalla 4K/5K funciona a 30 Hz: típico de un conector HDMI 1.4 sin parchear o de un cable/puerto inadecuado.
+432|Un Mac|Un Mac real controla pantallas 4K/5K a 60 Hz; 30 Hz hace que la interfaz sea poco fluida.
+433|Usa Di|Usa DisplayPort siempre que sea posible.
+434|Per HD|Para HDMI 2.0 en la iGPU: enable-hdmi20 = <01000000> y un conector de tipo HDMI (00080000).
+435|Verifi|Revisa el cable y el puerto (algunas salidas de la placa base son HDMI 1.4).
+436|GPU sc|GPU desconocida
+437|%@ GPU|%@ GPU %@ (sin controlador)
+438|Kext d|Kexts de terceros (índice · bundle id · versión)
+439|Firmwa|Firmware de Apple
+440|Nessun|No se ha detectado ningún bootloader de terceros.
+441|Non id|No identificado
+442|OpenCo|OpenCore reciente
+443|Il boo|El bootloader no publica su versión en la NVRAM (en OpenCore activa Misc ▸ Boot ▸ ExposeSensitiveData con el bit 0x2).
+444|Clover|Clover todavía se puede usar, pero OpenCore es el estándar actual: inyección más limpia, Apple Secure Boot y compatibilidad con las nuevas versiones de macOS.
+445|Firma |Firma de Clover detectada
+446|Le nuo|Las nuevas versiones de macOS se prueban y documentan casi exclusivamente con OpenCore.
+447|Pianif|Planifica la migración a OpenCore siguiendo la guía de Dortania, empezando por una memoria USB de prueba.
+448|La mig|La migración exige recrear la configuración: no sobrescribas la EFI que funciona hasta haber probado la nueva.
+449|OpenCo|OpenCore expone su versión en la NVRAM.
+450|La bui|La compilación de OpenCore tiene %@ meses: las versiones recientes de macOS pueden requerir actualizar OpenCore y los kexts.
+451|Build |Compilación de OpenCore relativamente reciente (%@ meses).
+452| Stai | Estás usando una compilación DEBUG: útil para diagnosticar, pero más lenta y detallada para el uso diario.
+453|OpenCo|OpenCore RELEASE actualizado
+454|OpenCo|OpenCore y los kexts de acidanthera se actualizan cada mes para admitir nuevas versiones de macOS y corregir errores.
+455|Scaric|Descarga la última versión de OpenCore y de los kexts (Lilu, VirtualSMC, WhateverGreen, AppleALC).
+456|Sostit|Sustituye BOOTx64.efi, OpenCore.efi, los controladores y los kexts; después ejecuta `ocvalidate` sobre config.plist.
+457|Prova |Prueba primero la nueva EFI desde una memoria USB.
+458|Aggior|Actualizar OpenCore puede requerir claves nuevas en config.plist: usa siempre ocvalidate y conserva la EFI anterior.
+459|(vuoti|(vacíos)
+460|Nessun|Ningún boot-arg configurado, como en un Mac estándar.
+461|aggira|omite la comprobación de compatibilidad: puede que no aparezcan las actualizaciones OTA
+462|forza |fuerza los plugins de Lilu en versiones de macOS aún no compatibles
+463|forza |fuerza Lilu en versiones no compatibles
+464|forza |fuerza WhateverGreen en versiones no compatibles
+465|forza |fuerza AppleALC en versiones no compatibles
+466|disatt|desactiva el firmware GuC de la iGPU (solución alternativa)
+467|disatt|desactiva los controladores NVIDIA
+468|disatt|desactiva las GPU dedicadas
+469|-v: av|-v: arranque detallado (solo útil para diagnosticar)
+470|debug=|debug=…: opciones de depuración del kernel activas
+471|Solo a|Solo los argumentos que necesita el hardware (p. ej. alcid=, agdpmod=)
+472|Nessun|Ningún boot-arg arriesgado o de depuración.
+473|I flag|Los flags beta y de compatibilidad ocultan incompatibilidades reales y pueden causar kernel panic tras una actualización.
+474|Aggior|Actualiza Lilu y sus plugins en lugar de usar -lilubetaall.
+475|Rimuov|Elimina -v y debug= cuando el sistema sea estable.
+476|Modifi|Modifica los boot-args en NVRAM ▸ Add ▸ 7C436110-AB2A-4BBB-A880-FE41995C9F82 ▸ boot-args.
+477|Kext c|Kexts cargados
+478|Elenco|Lista no disponible
+479|Imposs|No se puede leer la lista de kexts (kmutil/kextstat no disponibles).
+480|%@ %@ |%@ %@ (recomendada ≥ %@)
+481|Kext d|Kexts de terceros
+482|%@ kex|%@ kexts cargados, %@ de terceros
+483|Kext e|Kexts esenciales y actualizados
+484|Nessun|Ningún kext de terceros conocido.
+485|Kext n|Kexts conocidos:
+486|Kext d|Kexts desactualizados:
+487|Kext v|Los kexts antiguos son la causa más común de kernel panic tras una actualización de macOS.
+488|Aggior|Actualiza los kexts desde las versiones oficiales de acidanthera en GitHub.
+489|Mantie|Mantén Lilu siempre actualizado junto con sus plugins.
+490|Kext e|Kexts esenciales
+491|Lilu e|Lilu y VirtualSMC presentes
+492|Mancan|Faltan: %@
+493|Lilu +|=
+494|La bas|La base de acidanthera (Lilu + VirtualSMC) está cargada.
+495|Mancan|Faltan kexts fundamentales para un Hackintosh moderno.
+496|Virtua|VirtualSMC emula el controlador SMC de Apple (sensores, gestión de energía, claves del sistema); Lilu es la base de los plugins de parcheo.
+497|Aggiun|Añade Lilu.kext y VirtualSMC.kext como primeros kexts en config.plist ▸ Kernel ▸ Add.
+498|FakeSM|FakeSMC y VirtualSMC cargados a la vez: dos emuladores SMC en conflicto.
+499|Airpor|AirportItlwm e itlwm cargados a la vez: usa solo uno.
+500|VoodooH|VoodooHDA y AppleALC cargados a la vez: conflicto en el controlador de audio.
+501|USBInj|USBInjectAll está obsoleto: sustitúyelo por un mapa USB dedicado (USBToolBox/USBMap).
+502|NullCP|NullCPUPowerManagement desactiva la gestión de energía de la CPU.
+503|%@ ris|%@ está cargado varias veces.
+504|Confli|Conflictos y duplicados
+505|Nessun|Ningún conflicto conocido
+506|Nessun|Sin conflictos
+507|Non so|No se han encontrado kexts en conflicto entre sí.
+508|Sono p|Hay kexts en conflicto: riesgo de kernel panic o de funciones que no operan.
+509|Due dr|Dos controladores para el mismo hardware compiten por los recursos: kernel panic, sin audio, Wi-Fi inestable.
+510|Rimuov|Elimina el kext redundante de EFI/OC/Kexts y de la sección Kernel ▸ Add de config.plist.
+511|Contro|Comprueba que no haya copias en /Library/Extensions.
+512|Esegui|Ejecuta ocvalidate después del cambio.
+513|Rimuov|Eliminar el kext equivocado puede impedir el arranque: haz una copia de seguridad de la EFI.
+514|Ordine|Orden de carga (Lilu)
+515|Lilu n|Lilu no cargado
+516|Contro|Comprobación aplicable solo con Lilu.
+517|Lilu i|Lilu índice %@
+518|; prim|; antes de Lilu:
+519|Lilu c|Lilu cargado antes que sus plugins
+520|Lilu è|Lilu se carga antes que los plugins, como se requiere.
+521|Alcuni|Algunos plugins se cargan antes que Lilu: puede que los parches no se apliquen.
+522|I plug|Los plugins de Lilu registran sus parches cuando Lilu arranca: si se cargan antes pueden no funcionar.
+523|In con|En config.plist ▸ Kernel ▸ Add pon Lilu.kext en primer lugar, luego VirtualSMC y los demás plugins.
+524|(tabel|(tablas no expuestas)
+525|Tabell|Tablas: %@\nOEM Table ID de las SSDT: %@
+526|Tabell|Tablas ACPI cargadas
+527|Non di|No disponibles
+528|%@ tab|%@ tablas, %@ SSDT
+529|SSDT n|SSDT necesarias, sin duplicados
+530|Nessun|Ninguna SSDT duplicada (análisis básico de los OEM Table ID).
+531|SSDT c|SSDT con el mismo OEM Table ID cargadas varias veces: %@.
+532|Una SS|Una SSDT inyectada dos veces define los mismos objetos ACPI: puede causar errores ACPI, kernel panic o reposo inestable.
+533|Contro|Revisa config.plist ▸ ACPI ▸ Add: cada SSDT debe aparecer una sola vez.
+534|Rimuov|Elimina las SSDT genéricas (p. ej. de otras guías) no pensadas para tu placa base.
+535|Dispos|Dispositivos ACPI clave
+536|Piano |Plano IOACPIPlane no legible
+537|Sistem|No es un Hackintosh
+538|Analis|Análisis de dispositivos ACPI no aplicable.
+539|EC (em|EC (embedded controller ficticio que macOS 10.15+ requiere en sobremesa)
+540|EC/EC0|EC/EC0 (controlador integrado)
+541|USBX (|USBX (propiedades de alimentación USB)
+542|PMCR (|PMCR (NVRAM en chipsets de la serie 300; se puede ignorar en Z390/serie 400)
+543|RTC (p|RTC (solo hay AWAC: hace falta SSDT-AWAC/RTC0)
+544|PNLF (|PNLF (control del brillo)
+545|EC, US|EC, USBX y dispositivos requeridos presentes
+546|Mancan|Faltan:
+547|I disp|Los dispositivos ACPI que macOS espera están presentes.
+548|Alcuni|Faltan algunos dispositivos ACPI típicos de un Mac: posibles problemas de USB, reposo, reloj o NVRAM.
+549|ioreg |ioreg -p IOACPIPlane (nombres de dispositivos)
+550|macOS |macOS espera ciertos dispositivos ACPI presentes en los Mac: sin ellos el USB, el reposo o el reloj del sistema pueden no funcionar.
+551|Genera|Genera las SSDT con SSDTTime (SSDT-EC-USBX, SSDT-AWAC, SSDT-PMC, SSDT-PNLF).
+552|Copial|Cópialas en EFI/OC/ACPI y añádelas en config.plist ▸ ACPI ▸ Add.
+553|Le SSD|Las SSDT deben generarse para tu DSDT: las SSDT copiadas de otros sistemas pueden causar errores ACPI.
+554|Samsun|Samsung PM981/PM981a: kernel panic frecuentes en macOS, hay que sustituirlo o desactivarlo
+555|Samsun|Samsung PM991: macOS no lo admite de forma fiable
+556|Micron|Micron 2200S: problemas de compatibilidad conocidos
+557|Samsun|Samsung 970 EVO Plus: actualiza el firmware (2B2QEXM7 o posterior) para evitar arranques lentos
+558|(nessu|(ningún disco)
+559|Nessun|Ningún disco NVMe/SATA indicado
+560|system|system_profiler no ha devuelto discos NVMe ni SATA (posibles discos USB/Thunderbolt).
+561|Stato |Estado de salud (SMART)
+562|Verifi|Verified en todos los discos
+563|Stato |No se puede verificar el estado SMART de todos los discos.
+564|SMART |SMART verificado en todos los discos.
+565|Uno o |Uno o más discos indican un fallo inminente: haz una copia de seguridad de inmediato.
+566|Un dis|Un disco con error SMART puede perder datos en cualquier momento.
+567|Esegui|Haz de inmediato una copia de seguridad completa (Time Machine).
+568|Sostit|Sustituye el disco indicado.
+569|attivo|activo
+570|non at|no activo
+571|Nessun|Ningún SSD
+572|TRIM a|TRIM activo en todos los SSD
+573|Nessun|Ningún SSD o datos de TRIM incompletos.
+574|TRIM a|TRIM activo en todos los SSD.
+575|TRIM d|TRIM desactivado en al menos un SSD.
+576|Su un |En un Mac los SSD de Apple siempre tienen TRIM activo; sin TRIM las escrituras se ralentizan y el desgaste aumenta.
+577|Per SS|Para SSD SATA de terceros ejecuta `sudo trimforce enable` y reinicia.
+578|Per NV|En NVMe el TRIM es nativo; si falta, revisa el firmware del disco.
+579|Apple |Apple advierte que algunos SSD no gestionan bien el TRIM: actívalo solo con una copia de seguridad reciente.
+580|Compat|Compatibilidad de los modelos
+581|Nessun|Ningún modelo problemático
+582|SSD co|SSD compatibles con macOS
+583|Nessun|Ningún SSD con problemas conocidos en macOS.
+584|Sono p|Hay SSD con problemas conocidos en macOS.
+585|Alcuni|Algunos controladores SSD causan kernel panic, bloqueos o arranques muy lentos en macOS.
+586|Sostit|Sustituye los modelos no compatibles o desactívalos (SSDT/DeviceProperties) si macOS no los usa.
+587|Aggior|Actualiza el firmware de los SSD Samsung con Samsung Magician.
+588|Power |Gestión de energía NVMe (NVMeFix)
+589|NVMeFi|NVMeFix no cargado
+590|NVMeFi|NVMeFix con SSD NVMe de terceros
+591|Gestio|Gestión de energía NVMe optimizada.
+592|Gli SS|Los SSD NVMe de terceros sin NVMeFix no usan los estados de bajo consumo (APST): más consumo y temperatura.
+593|Gli SS|Los SSD de Apple gestionan los estados de ahorro de energía de forma nativa; NVMeFix aporta un comportamiento similar a los SSD de terceros.
+594|Aggiun|Añade NVMeFix.kext (después de Lilu) a EFI/OC/Kexts y a Kernel ▸ Add.
+595|Presta|Rendimiento secuencial (disco del sistema)
+596|Scritt|Escritura %.0f MB/s · Lectura %.0f MB/s · latencia 4K %.2f ms
+597|Presta|Rendimiento propio de un SSD.
+598|Presta|Rendimiento bajo: posible disco mecánico, TRIM ausente o enlace PCIe reducido.
+599|Benchm|Benchmark interno (archivo temporal de 256 MB, caché desactivada)

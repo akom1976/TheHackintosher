@@ -1,0 +1,311 @@
+600|Il dis|起動ディスクはシステム全体の応答性に影響します。
+601|Verifi|NVMe の PCIe リンク（x4 幅）と TRIM を確認してください。
+602|Usa un|システムボリュームには NVMe SSD を使用してください。
+603|Presta|シーケンシャル性能
+604|Misura|測定できません
+605|Test c|テスト完了
+606|Imposs|一時ファイルでのテストを完了できませんでした。
+607|Lo SMB|SMBIOS は電源管理プロファイル（クロック、C ステート）、読み込まれるグラフィックスドライバ、USB の扱い、アップデートの互換性を決めます。ハードウェアと合わないモデルは、消費電力の増加やスリープ、DRM の問題を引き起こします。
+608|Esegui|config.plist を編集する前に EFI パーティションを USB メモリにバックアップしてください。
+609|In con|config.plist ▸ PlatformInfo ▸ Generic で SystemProductName を推奨モデルのいずれかに設定してください：%@。
+610|Genera|新しいモデルに合った SystemSerialNumber、MLB、SystemUUID を新たに生成し（例：GenSMBIOS）、そのシリアル番号が checkcoverage.apple.com で有効で「ない」ことを確認してください。
+611|Se cam|Apple のサービスを設定した後でモデルを変更する場合は、再起動の前に iCloud/iMessage からサインアウトしてください。
+612|Cambia|SMBIOS を変更すると Apple のサービス上のマシンの識別情報が変わります：動作するバックアップ EFI を手元に用意してください。
+613|Il mod|宣言されたモデルは Apple シリコンのものですが、CPU は x86 です：アップデート、ドライバ、電源管理が正しく動作しません。
+614|Il sis|Hackintosh の兆候はありません：SMBIOS は Mac 本来のものです。
+615|questa|この CPU
+616|(porta|（ノートブック）
+617|(deskt|（デスクトップ）
+618|Il mod|SMBIOS モデルは %@ %@ の推奨モデルに含まれています。
+619|Lo SMB|SMBIOS は %@ のものですが、ハードウェアは %@ です：バッテリー、バックライト、電源管理が Mac と同じようには扱われません。
+620|Il mod|このモデルは検出されたハードウェアに最も合うモデル（%@）に含まれていません。動作はしますが、電源とグラフィックスのプロファイルは最適ではありません。
+621|Suppor|モデルに対する macOS の公式サポート
+622|%@ su |%@（macOS %@）
+623|Modell|公式にサポートされているモデル
+624|Tabell|この macOS バージョンの互換性表は利用できません。
+625|Modell|macOS %@ で公式にサポートされているモデル
+626|Apple |Apple はインストール済みのバージョンでこのモデルを公式にサポートしています：定期的な OTA アップデート。
+627|Questo|このモデルは macOS %@ で公式にサポートされていません：回避策（RestrictEvents、-no_compat_check）が必要で、アップデートが表示されないかフルインストーラが必要になる場合があります。
+628|Un Mac|本物の Mac はソフトウェアアップデートで差分アップデートを受け取ります。サポートされていないモデルではアップデートが失敗するか、フルインストーラとして配信されることがあります。
+629|Valuta|お使いの CPU に合った、サポートされている SMBIOS を検討してください（「SMBIOS モデル」チェックを参照）。
+630|In alt|または、RestrictEvents の revpatch=sbvm を使えば、現在のモデルのままアップデートを受け取れます。
+631|Coeren|SMBIOS ↔ GPU の整合性
+632|Contro|Intel CPU の Hackintosh 向けのチェックです。
+633|La com|有効な GPU の組み合わせはモデル %@ と整合しています。
+634|GPU at|有効な GPU が本物の Mac と整合
+635|Solo G|AMD ディスクリート GPU のみ（本物の %@ には iGPU がありません）
+636|%@ ric|%@ には動作する AMD ディスクリート GPU が必要です：ないとグラフィックスアクセラレーションを利用できません。
+637|Con %@|%@ では Intel iGPU を有効にすべきではありません：本物の Mac には iGPU がなく、DRM やスリープの競合を起こすことがあります。
+638|iGPU I|メイン GPU として Intel iGPU
+639|%@ è u|%@ は iGPU のみのモデルですが、ディスクリート GPU があります：dGPU の電源管理とビデオデコードが最適ではありません。
+640|dGPU A|ディスプレイ用の AMD dGPU + ヘッドレス Intel iGPU（Quick Sync）
+641|%@ non|%@ にはこの macOS バージョンのドライバも Metal もありません：本物の %@ は AMD dGPU を使用します。カードは使われないまま電源が入り続け、ディスプレイは iGPU 経由にする必要があります。
+642|%@ su |本物の Mac では %@ は Quick Sync/DRM に iGPU を使います。iGPU がない場合（F シリーズ CPU または iGPU 無効）は iMacPro1,1 または MacPro7,1 を検討してください。
+643|Nessun|GPU が検出されません
+644| (senz| （Metal なし）
+645|macOS |macOS はモデルに基づいてドライバ、ビデオデコード（VideoToolbox）、DRM、電源管理を選びます。GPU と SMBIOS の組み合わせが整合していないと、ビデオが再生できない（Netflix/Apple TV+）、消費電力が高い、スリープが不安定といった問題が起こります。
+646|Allinea|SMBIOS を実際の GPU 構成に合わせてください（「SMBIOS モデル」チェックの推奨 SMBIOS を参照）。
+647|Con dG|AMD dGPU + iMac19,1/20,x では、iGPU にヘッドレスの ig-platform-id を使用してください（例：Coffee Lake なら 0x3E980003）。
+648|Con iM|iMacPro1,1/MacPro7,1 では BIOS で iGPU を無効にするか、フレームバッファを挿入しないでください。
+649|GPU NV|Pascal 以降の NVIDIA GPU にはドライバがありません：対応する AMD カードに交換するか無効にし（boot-arg -wegnoegpu または DeviceProperties の disable-gpu）、コネクタ付きのフレームバッファで iGPU を使用してください。
+650|Un ig-|誤った ig-platform-id は画面が真っ暗なままになる原因になります：バックアップ EFI を用意してください。
+651|Numero|シリアル番号
+652|Assent|なし
+653|12 car|英大文字と数字 12 文字、モデルと整合
+654|Il ser|シリアル番号が空かプレースホルダです：iCloud、iMessage、FaceTime、App Store が安定して動作しません。
+655|Il for|シリアル番号の形式は有効です（形式上の確認のみで、Apple への照会はしていません）。
+656|Il for|シリアル番号の形式が本物の Mac のものと一致しません。
+657|I serv|Apple のサービス（iCloud、iMessage、FaceTime、App Store）は、シリアル番号、MLB、ROM、UUID でマシンを識別します。
+658|Genera|使用中のモデル用に GenSMBIOS で完全な SMBIOS 一式を生成してください。
+659|Inseri|PlatformInfo ▸ Generic に SystemSerialNumber、MLB、SystemUUID を入力してください。
+660|Verifi|checkcoverage.apple.com でシリアル番号が有効で「ない」ことを確認してください（本物の Mac のシリアル番号を使わないため）。
+661|Non us|実在する Mac のシリアル番号は絶対に使用しないでください：Apple ID がロックされる可能性があります。
+662|MLB (M|=
+663|Non es|NVRAM で公開されていません
+664|13 o 1|13 または 17 文字、シリアル番号と整合
+665|La var|MLB 変数を NVRAM から読み取れません：iMessage/FaceTime がアクティベートされない場合があります。
+666|La MLB|MLB の長さは有効です。
+667|La MLB|MLB の長さが通常と異なります。
+668|La MLB|MLB は Apple が iMessage と FaceTime のアクティベーションに使う識別子のひとつです。
+669|Impost|PlatformInfo ▸ Generic ▸ MLB に、シリアル番号と一緒に生成した値（GenSMBIOS）を設定してください。
+670|Assicu|PlatformInfo ▸ UpdateNVRAM が有効になっていることを確認してください。
+671|La ROM|ROM を NVRAM から読み取れません。
+672|La ROM|ROM が空か、長さが通常と異なります（6 バイトが想定値）。
+673|La ROM|ROM は有効ですが、本物の Mac とは異なり en0 の MAC アドレスと一致しません。
+674|La ROM|本物の Mac と同様に、ROM は en0 インターフェイスの MAC アドレスと一致しています。
+675|ROM ↔ |ROM ↔ en0 の MAC アドレス
+676|6 byte|6 バイト、en0 の MAC アドレスと同じ
+677|ROM (N|ROM（NVRAM）と ifconfig en0
+678|Apple |Apple は ROM を使って Mac を識別します。内蔵ネットワークカードの MAC と整合した ROM は、サービスのアクティベーションの問題を減らします。
+679|Impost|PlatformInfo ▸ Generic ▸ ROM に en0 の MAC アドレスの 6 バイト（コロンなし）を設定してください。
+680|UUID d|システム UUID
+681|UUID u|一意の UUID を生成済み
+682|L'UUID|UUID はファームウェアの既定値です：複数のマシンで共有されている可能性があります。
+683|UUID u|一意の UUID があります。
+684|Un UUI|重複した UUID やプレースホルダの UUID は、iCloud や同期サービスを混乱させることがあります。
+685|Genera|`uuidgen` で SystemUUID を生成し、PlatformInfo ▸ Generic ▸ SystemUUID に入力してください。
+686|System|システム整合性保護（SIP）
+687|%@ (cs|=
+688|attivo|有効（csr-active-config 00000000）
+689|SIP è |本来の Mac と同様に SIP は有効です。
+690|SIP è |SIP が無効または部分的に無効です：システムの安全性が下がり、一部のアップデートが失敗するかフルインストーラとして提供されることがあります。
+691|Su un |本物の Mac では SIP がシステムファイルと kext を保護します。無効化が必要なのは特定のパッチ（例：古い GPU 向けの OCLP）の場合だけです。
+692|Se non|ルートパッチ（OCLP）を使わない場合は、NVRAM ▸ Add ▸ 7C436110-… で csr-active-config を 00000000 に設定してください
+693|Aggiun|新しい値を強制するため csr-active-config を NVRAM ▸ Delete にも追加し、再起動してください。
+694|Se usi|OpenCore Legacy Patcher のルートパッチを使っている場合、SIP を再度有効にするとそれらが無効になることがあります。
+695|AppleM|=
+696|Disatt|boot-args で無効化／回避
+697|Attiva|有効
+698|AMFI è|AMFI が無効です：一部の App（例：entitlements を持つもの、カメラ／マイク）が異常な動作をすることがあります。
+699|AMFI a|本物の Mac と同様に AMFI は有効です。
+700|(vuoto|（空）
+701|AMFI v|AMFI はコード署名を検証します。無効にするとセキュリティが下がり、一部の App の権限が壊れます。
+702|Rimuov|ルートパッチ（OCLP）で必要な場合を除き、boot-args から amfi_get_out_of_my_way / amfi=0x80 を削除してください。
+703|Apple |Apple Secure Boot（参考）
+704|Secure|SecureBootModel Default または整合するモデル
+705|Lo sta|Hackintosh では Apple Secure Boot の状態は確実には公開されません：config.plist ▸ Misc ▸ Security ▸ SecureBootModel を確認してください（Default を推奨）。
+706|Variab|Secure Boot 変数
+707|(nessu|（公開された変数なし）
+708|Attivo|オン
+709|Disatt|オフ
+710|Il dis|最新の Mac と同様に、システムディスクは暗号化されています。
+711|FileVa|FileVault が有効ではありません：保存データは暗号化されていません。
+712|Su un |本物の Mac では FileVault が推奨され、完全にサポートされています。Hackintosh では OpenCore にいくつかのドライバや quirk が必要です。
+713|Verifi|OpenCore で確認してください：UEFI ▸ ProtocolOverrides ▸ FirmwareVolume = true、UEFI ▸ Output ▸ ProvideConsoleGop = true。
+714|Attiva|システム設定 ▸ プライバシーとセキュリティで FileVault をオンにしてください。
+715|Prima |FileVault をオンにする前に、バックアップ EFI で起動できることを確認し、復旧キーを保管してください。
+716|nessun|なし
+717|%@ var|変数 %@ 個。代表的な永続変数：%@
+718|Non le|読み取れません
+719|NVRAM |永続的なシステム変数を持つネイティブ NVRAM
+720|La NVR|NVRAM は読み取り可能で、macOS が使用中に書き込む変数が含まれています：NVRAM が機能している証拠です。
+721|La NVR|NVRAM に macOS が通常保存する変数がありません：エミュレートされているか永続的でない可能性があります（音量、起動ディスク、言語が記憶されません）。
+722|Chiavi|存在する代表的なキー：
+723|Su un |Mac の NVRAM には起動ディスク、音量、言語、セキュリティ設定が保存されます。永続的な NVRAM がないと起動時の動作が予測できなくなります。
+724|Verifi|Dortania ガイドの NVRAM テストを行ってください：`sudo nvram myvar=test` を設定して再起動し、`nvram myvar` で確認します。
+725|Su chi|300 シリーズのチップセットでは SSDT-PMC が必要なことが多いです。または NVRAM のエミュレーションを検討してください。
+726|USB 2 |USB 2（Type-A）
+727|USB 3 |USB 3（Type-A）
+728|Type-C|Type-C（USB2 のみ）
+729|Type-C|Type-C（スイッチあり）
+730|Type-C|Type-C（スイッチなし）
+731|Intern|内部
+732|Tipo %|タイプ %@
+733|Non di|未宣言
+734|ioreg |=
+735|Contro|XHCI コントローラとポート
+736|(nessu|（XHCI コントローラなし）
+737|Contro|USB コントローラ
+738|Nessun|XHCI コントローラが検出されません
+739|Almeno|XHCI コントローラが 1 つ以上
+740|Imposs|IORegistry から USB コントローラを読み取れません。
+741|Contro|USB コントローラとポート
+742|%@ con|コントローラ %@ 個、公開ポート %@ 個、使用中 %@ 個
+743|Solo l|物理的に存在するポートのみ
+744|Invent|コントローラごとに macOS に公開されているポートの一覧です。
+745|Limite|コントローラあたり 15 ポートの制限
+746|≤ 15 p|コントローラあたり ≤ 15 ポート
+747|Nessun|macOS が課す 15 ポート制限を超えるコントローラはありません。
+748|Uno o |1 つ以上のコントローラが 15 を超えるポートを公開しています：ポート制限パッチ（XhciPortLimit）が有効です。これは macOS 11.3 以降で不安定で、ポートの消失や異常なスリープと復帰を引き起こします。
+749|USBInj|USBInjectAll は実際のポートではなく可能なすべてのポートを挿入します：専用マップがありません。
+750|%@ por|UsbConnector が宣言されていないポートが %@ 個あります：USB マップがない（または ACPI マップが不完全な）可能性があります。
+751|Tutte |すべてのポートにコネクタタイプが宣言されています
+752| (mapp| （マップ %@）。
+753| (mapp| （コードレスまたは ACPI マップ：挿入専用の kext は読み込み済み kext の一覧に表示されません）。
+754|USBInj|USBInjectAll 読み込み済み
+755|Porte |宣言済みのポート
+756|Porte |未宣言のポート：
+757|Mappa |専用の USB マップ（USBToolBox + UTBMap または USBMap）
+758|Tipi d|コネクタタイプ
+759|Coeren|整合
+760|Porte |USB2 としてマークされた SuperSpeed ポート：
+761|SSxx =|SSxx = USB3（3）または Type-C（9/10）。対応する HSxx = SS と同じタイプ
+762|Il tip|宣言されたコネクタタイプはポートの速度と整合しています。
+763|Alcune|一部の USB3 ポートが USB2 として宣言されています：速度が低下し、給電も正しくありません。
+764|macOS |macOS はポートの速度、給電、スリープの扱いにコネクタタイプを使用します。
+765|Rigene|USBToolBox でマップを作り直し、各ポートに正しいタイプを割り当ててください。
+766|Le por|同じ物理コネクタの HSxx と SSxx のポートは同じタイプにする必要があります。
+767|Alimen|USB 給電（USBX）
+768|USBX p|USBX あり
+769|USBX a|USBX なし
+770|Dispos|電流制限付きの USBX デバイス
+771|Le pro|USB 給電プロパティは Mac と同様に定義されています。
+772|Senza |USBX がないと、iPhone/iPad や消費電力の大きい一部のデバイスの急速充電が機能しない場合があります。
+773|USBX t|USBX が見つかりました
+774|USBX n|USBX が見つかりません
+775|USBX f|USBX は充電とスリープに使うポートごとの電流制限を macOS に提供します。
+776|Genera|SSDTTime で SSDT-EC-USBX を生成し、ACPI ▸ Add に追加してください。
+777|Un Mac|本物の Mac は物理ポートだけを正しいタイプで公開します。マップされていないポートや制限を超えたポートは、スリープ直後の復帰、ポートの停止、内部 Bluetooth の問題を引き起こします。
+778|Avvia |USBToolBox.kext と USBToolBox ユーティリティを使って Windows または macOS を起動し、物理ポートを特定してください。
+779|Selezi|使用するポートのみを選び（コントローラあたり最大 15）、正しいタイプを割り当て、Bluetooth ポートを Internal としてマークしてください。
+780|Genera|UTBMap.kext を生成し、USBToolBox.kext と一緒に EFI/OC/Kexts に追加してください。
+781|Disatt|Kernel ▸ Quirks ▸ XhciPortLimit を無効にし、USBInjectAll を削除してください。
+782|Se esc|キーボード／マウスのポートを誤って除外すると、システムを操作できなくなる場合があります：バックアップ EFI を用意してください。
+783|Intel |Intel 第 %@ 世代
+784|Piatta|acidanthera プラグイン用パッチプラットフォーム
+785|Emulaz|Apple SMC のエミュレーション
+786|Patch |グラフィックスパッチ（iGPU/AMD、DRM、フレームバッファ）
+787|Audio |AppleHDA によるネイティブオーディオ
+788|Sensor|VirtualSMC 用 CPU センサー
+789|Sensor|VirtualSMC 用ファンセンサー
+790|Correz|システムイベント／サービスの修正
+791|Profil|カスタム CPU 電源プロファイル
+792|Power |NVMe の電源管理と互換性
+793|Wi-Fi |ネイティブ AirPort としての Intel Wi-Fi
+794|Wi-Fi |Ethernet としての Intel Wi-Fi（HeliPort が必要）
+795|Firmwa|Intel Bluetooth ファームウェア
+796|Blueto|macOS 12 以降のサードパーティ Bluetooth
+797|Ethern|Intel Ethernet
+798|Ethern|Realtek 1 GbE Ethernet
+799|Ethern|Realtek 2.5 GbE Ethernet
+800|Iniezi|USB ポートの挿入（廃止）
+801|Emulaz|旧式の SMC エミュレーション
+802|Audio |非ネイティブオーディオ（AppleALC の代替）
+803|Power |AMD CPU の電源管理
+804|Sblocc|機能のロック解除（Sidecar、Mac への AirPlay…）
+805|Suppor|AVX2 非対応 CPU での Cryptex サポート
+806|4D1EDE|=
+807|Coffee|適切に構成された Coffee Lake
+808|i9-990|i9-9900K、RX 580 + ヘッドレス UHD 630、iMac19,1、最新の OpenCore、USB マップ済み、Broadcom Wi-Fi。
+809|AMD Ry|=
+810|Ryzen |AMD Vanilla パッチ適用の Ryzen 9 5900X、SMBIOS MacPro7,1、iGPU なし。
+811|Config|問題のある構成
+812|i7-970|i7-9700K と GTX 1080、FakeSMC + VirtualSMC、26 ポートの USBInjectAll、内蔵でない en0、プレースホルダのシリアル番号。
+813|Portat|Whiskey Lake ノートブック
+814|i7-856|i7-8565U、UHD 620、MacBookPro15,4、Intel Wi-Fi と Bluetooth、macOS 14。
+815|iMac 2|純正の iMac 2019
+816|iMac19|Radeon Pro 580X 搭載の本物の iMac19,1：本物の Mac が不利に評価されないことを確認するための基準です。
+817|Nessun|利用できるデータがありません
+818|Tutti |すべてのコマンドが失敗し、ネイティブ API も応答しません：App は使用可能なままである必要があります。
+819|Scenar|不明なデモシナリオです。診断メニューからシナリオを選択してください。
+820|Esport|書き出しに失敗しました：%@
+821|Nessun|このモジュールに問題はありません。
+822|Nessun|実行されたチェックはありません。
+823|Questo|このモジュールはまだ実行されていません。
+824|Esegui|このモジュールを実行
+825|Solo p|問題のみ
+826|Rieseg|モジュールを再実行
+827|Impatt|影響：%@
+828|Atteso|Mac での期待値
+829|Come r|解決方法
+830|Dettag|技術的な詳細
+831|Perché|Mac で重要な理由
+832|Come r|解決するには
+833|Log gr|モジュールの生ログ（%@）
+834|Apple |=
+835|non di|利用不可
+836|Apple |Apple Parity Index：100 点中 %@ 点
+837|Copiat|コピーしました
+838|Copia|コピー
+839|Copia |クリップボードにコピー
+840|Scansi|スキャン中
+841|Esegui|フルスキャンを実行（⌘R）
+842|Esport|レポートを書き出す
+843|Esport|診断レポートを書き出す
+844|Demo ·|デモ ·
+845|Proble|問題と最適化
+846|macOS |=
+847|Modali|デモモード：%@
+848| I ris| 結果はシミュレーションであり、このコンピュータのものではありません。
+849|Torna |実システムに戻る
+850|The Ha|=
+851|Misura|お使いのシステムがどれだけ本物の Mac に近い動作をするかを測定します。
+852|La sca|スキャンでは SMBIOS、電源管理、GPU、kext、ACPI、USB、ネットワーク、オーディオ、スリープ、ストレージを読み取ります。読み取り専用で、システムや EFI パーティションには一切変更を加えません。
+853|Includ|ディスクベンチマークを含める（256 MB）
+854|Scansi|スキャン中…
+855|Apple |=
+856|Mostra|表示のみ：%@
+857|Ultima|前回のスキャン：%@
+858|Dimens|スコアの項目
+859|Media |各領域のチェックの加重平均（OK = 100、警告 = 50、重大 = 0）。
+860|Fasi d|スキャンの段階
+861|Raccol|ハードウェアプロファイルを収集中…
+862|Ogni m|各モジュールは個別に再実行できます。
+863|Priori|最優先事項
+864|Vedi t|すべて表示（%@）
+865|Sistem|検出されたシステム
+866|%@ · %|%@ · %@ コア / %@ スレッド%@
+867|Form f|フォームファクタ
+868|Portat|ノートブック
+869|Deskto|デスクトップ
+870|Rieseg|このモジュールだけを再実行
+871|Apri d|詳細を開く
+872|Esport|診断レポートを書き出す
+873|Masche|機密データをマスク（シリアル番号、MLB、ROM、UUID、MAC）
+874|Includ|チェックの技術的な根拠を含める
+875|Log gr|生ログは除外されます。根拠には名前や Wi-Fi ネットワークが含まれることがあります。
+876|Includ|コマンドの生ログを含める
+877|Il rep|レポートにはマシン固有の識別子が含まれます：公開の場で共有しないでください。
+878|Ordina|重大度（重大が先）、次に影響の大きさで並べ、複数のシグナルが関連する問題を優先しています。
+879|Esegui|スキャンを実行すると、検出された問題が表示されます。
+880|Dati i|診断に必要なデータが不足しています。
+881|Nessun|問題は検出されませんでした：システムは Mac と同様に動作しています。
+882|Nessun|現在のフィルタに一致する問題はありません。
+883|Cerca |問題を検索
+884|Mostra|すべて表示
+885|Correl|複数のシグナルの相関
+886|Apri i|モジュールを開く
+887|Cosa n|問題点
+888|Nascon|説明を隠す
+889|Perché|重要な理由と解決方法
+890|Rileva|検出値
+891|Esempi|例
+892|Panora|概要
+893|Moduli|モジュール
+894|Interr|停止
+895|Antepr|プレビュー
+896|Annull|キャンセル
+897|Esport|書き出す…
+898|Bootlo|ブートローダ
+899|person|カスタム
+900|Diagno|診断
+901|Dashbo|ダッシュボード
+902|Format|フォーマット
+903|connes|接続 不明
+904|condiv|共有/不明
+905|Errore|エラー
+906|Proces|プロセッサ
+907|Dischi|ディスク
+908|Carica|読み込み済み
+909|No|いいえ
+910|Misura|この項目の測定値はありません。

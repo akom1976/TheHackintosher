@@ -1,0 +1,300 @@
+0|Esegui|运行完整扫描
+1|Interr|停止扫描
+2|Scenar|模拟场景
+3|Sistem|真实系统（无模拟）
+4|Dati n|数据不可用
+5|Nessun|无响应
+6|Dati d|诊断数据
+7|Imposs|没有测量数据，无法评估此模块。
+8|Nessun|无 Metal 加速
+9|Power |原生电源管理未启用
+10|Contro|USB 控制器超出 15 个端口的限制
+11|en0 no|en0 不是内置网卡：Apple 服务受影响
+12|SMBIOS|SMBIOS 与硬件不匹配
+13|Kext i|冲突的 kext
+14|Disco |存在 SMART 错误的磁盘
+15|%@: pu|%@：分数上限为 %@
+16|JSON (|=
+17|Testo |文本（.txt）
+18|Genera|生成时间
+19|Versio|App 版本
+20|Modell|SMBIOS 机型
+21|Memori|内存
+22|Hackin|=
+23|Sì|是
+24|No (ne|否（无迹象）
+25|Serial|序列号
+26|UUID h|硬件 UUID
+27|# The |# The Hackintosher — 诊断报告\n\n
+28|> **SI|> **模拟** — 场景 %@\n\n
+29||| 维度 | 分数 | 正常 | 警告 | 严重 |\n|---|---|---|---|---|\n
+30|n/d|不适用
+31|\n## S|\n## 系统\n\n| 字段 | 值 |\n|---|---|\n
+32|\n## P|\n## 问题与优化（%@）\n\n
+33|**Cosa|**问题所在：** %@\n\n**为何在 Mac 上很重要：** %@\n\n**如何修复：**\n
+34|\n> Ri|\n> 风险：%@\n
+35|## Det|## 检查详情\n\n
+36|### %@|### %@\n\n| 状态 | 检查项 | 检测值 | 预期值 | 影响 |\n|---|---|---|---|---|\n
+37|<detai|<details><summary>技术依据 — %@</summary>\n\n
+38|## Log|## 原始日志\n\n
+39|THE HA|THE HACKINTOSHER — 诊断报告\n%@\n
+40|SIMULA|模拟 — 场景 %@\n
+41|\nSIST|\n系统\n%@\n
+42|\nPROB|\n问题与优化\n%@\n
+43|   Cos|   问题所在：%@\n   为何重要：%@\n   如何修复：\n
+44|   Ese|   示例：\n
+45|   Ris|   风险：%@\n
+46|\nCONT|\n检查项\n%@\n
+47|      |      检测值：%@\n
+48|      |      预期值：%@\n
+49|      |      依据（%@）%@：\n
+50|\nLOG |\n原始日志\n%@\n
+51|SMBIOS|SMBIOS 与 GPU 配置不匹配
+52|Il mod|机型 %@ 与当前启用的 GPU 不匹配，且硬件视频解码不起作用：两个问题的原因相同。
+53|macOS |macOS 根据 SMBIOS 选择视频引擎（iGPU 上的 Quick Sync 或 AMD GPU 上的 UVD/VCN）。组合错误时视频由 CPU 解码，功耗上升，受保护内容（Apple TV+、Safari 中的 Netflix）无法播放。
+54|Scegli|根据你的 GPU 选择 SMBIOS：无头 iGPU + AMD dGPU 用 iMac19,1/20,x；没有 iGPU 则用 iMacPro1,1/MacPro7,1。
+55|Impost|如果显示器连接在 dGPU 上，请为 iGPU 设置无头（headless）帧缓冲。
+56|Riavvi|重新启动，并在本 App 的图形部分检查解码情况。
+57|Cambia|更改 SMBIOS 会改变本机在 iCloud 中的身份：请保留一份备份 EFI。
+58| In pi| 此外，CPU 电源管理不是原生的，因此 CPU 会以高频率运行来绘制界面。
+59|Nessun|无 Metal 加速：界面卡顿且功耗高
+60|La GPU|GPU 未提供 Metal 加速，因此 WindowServer 全部使用 CPU 绘制。
+61|Su un |在 Mac 上，所有动画、视频和窗口都经由 Metal。没有 Metal，界面会变慢，风扇转得更快，许多 App（Final Cut、Logic、启用 WebGL 的 Safari）无法运行或崩溃。
+62|Verifi|在图形部分检查正在使用的 GPU 以及它是否受支持。
+63|iGPU I|Intel iGPU：在 DeviceProperties 中设置正确的 AAPL,ig-platform-id，并确认已加载 WhateverGreen。
+64|GPU AM|AMD GPU：确认它未被 -wegnoegpu 禁用，并且 BIOS 中的 Above 4G Decoding 和 CSM 已按指南设置。
+65|GPU NV|较新的 NVIDIA GPU 没有驱动：你需要一块受支持的 AMD GPU。
+66|Un fra|错误的帧缓冲可能导致黑屏：请从 U 盘测试。
+67|Lo sle|睡眠被阻止或不稳定
+68|Ci son|有进程阻止睡眠，且日志显示有唤醒记录或异常设置：系统在睡眠时很难表现得像一台 Mac。
+69|Uno sl|可靠的睡眠可降低功耗和损耗；持续的断言和自发唤醒会让系统一直处于开启状态。
+70|Esamin|查看“阻止睡眠的断言”检查中列出的断言，并关闭相关的 App。
+71|Contro|检查唤醒原因和 USB 映射。
+72|Applic|应用为台式机推荐的 pmset 设置。
+73|Porte |未映射的 USB 端口导致立即唤醒
+74|La map|USB 映射不完整或超出 15 个端口的限制，且日志显示有由 USB 控制器（XHC）引起的唤醒。
+75|Su un |在 Mac 上，USB 控制器只识别真实存在的端口。虚假或未声明的端口会产生事件，在刚进入睡眠后就唤醒系统。
+76|Crea u|使用 USBToolBox 创建 USB 映射（每个控制器最多 15 个端口，类型正确，蓝牙设为 Internal）。
+77|Disatt|停用 XhciPortLimit 并移除 USBInjectAll。
+78|Dopo i|重新启动后让系统进入睡眠，并用 `pmset -g log` 确认不再出现“due to XHC”。
+79|Esclud|误排除键盘/鼠标端口可能导致系统无法操作：请保留一份备份 EFI。
+80|Power |CPU 电源管理非原生且 SMBIOS 不合适
+81|XCPM n|XCPM 未启用且 SMBIOS 与 CPU 不匹配：macOS 没有适合该处理器的电源配置。
+82|XCPM u|XCPM 使用 SMBIOS 机型的频率配置。两个问题同时存在时，CPU 会一直保持高频或无法睿频：功耗、温度和性能都会变差。
+83|Impost|设置一个为你这一代 CPU 推荐的 SMBIOS（参见“SMBIOS 机型”）。
+84|Abilit|启用 XCPM：必要时使用 SSDT-PLUG，在 BIOS 中关闭 CFG Lock 或使用 AppleXcpmCfgLock。
+85|Rieseg|重新运行扫描，确认 machdep.xcpm.mode 为 1。
+86|Modifi|更改 SMBIOS 会改变本机在 iCloud 中的身份。
+87|Identi|iCloud、iMessage 和 FaceTime 的身份信息不完整
+88|Più id|Apple 服务使用的多个标识符缺失或不一致：%@。
+89|Apple |Apple 会同时检查序列号、MLB、ROM、UUID 和内置 en0。值不一致会导致激活错误或 iMessage 被封锁。
+90|Genera|为所用机型生成一套完整的 SMBIOS（序列号、MLB、UUID）。
+91|Impost|设置 ROM = en0 的 MAC 地址，并确认 en0 是内置网卡。
+92|Esegui|先登录 iCloud 再使用 iMessage/FaceTime；如果出现客户代码，请联系 Apple 支持。
+93|Non us|不要使用真实 Mac 的序列号。
+94|Temper|与电源管理相关的高温
+95|La CPU|CPU 温度高，且电源管理非原生或存在降频：CPU 可能没有进入节能状态。
+96|Su un |在 Mac 上，空闲的 CPU 依靠 XCPM 管理的 P 状态和 C 状态保持低温。
+97|Risolv|请先解决 XCPM 检查项。
+98|Abilit|在 BIOS 中启用 C 状态。
+99|Verifi|检查散热器和风扇曲线。
+100|Dati i|数据不足，无法计算
+101|Eccell|优秀 — 几乎与 Mac 无异
+102|Buono |良好 — 与真实 Mac 略有差异
+103|Discre|一般 — 部分方面需要改进
+104|Scarso|较差 — 存在明显的一致性问题
+105|Critic|严重 — 配置与真实 Mac 相差甚远
+106|Attenz|警告
+107|Critic|严重
+108|Non ap|不适用
+109|Basso|低
+110|Medio|中
+111|Alto|高
+112|Identi|身份与 SMBIOS
+113|CPU e |CPU 与电源管理
+114|Grafic|图形与加速
+115|Kext, |Kext、引导器与 ACPI
+116|Porte |USB 端口与映射
+117|Rete, |网络、音频与睡眠
+118|Storag|存储与 I/O
+119|Lettur|正在读取 SMBIOS、SIP、文件保险箱和 NVRAM
+120|Analis|正在分析 CPU、XCPM、温度和降频
+121|Verifi|正在检查 GPU、Metal、VideoToolbox 和显示器
+122|Elenco|正在列出 kext、引导器和 ACPI 表
+123|Ispezi|正在检查 USB 控制器和端口（IORegistry）
+124|Wi-Fi,|Wi-Fi、蓝牙、音频、睡眠与唤醒
+125|Dischi|磁盘、TRIM 和 SMART 状态
+126|Coeren|SMBIOS 一致性
+127|Accele|图形加速
+128|Power |电源管理
+129|Mappat|USB 映射
+130|Stabil|稳定性
+131|Serviz|系统服务
+132|Comand|命令
+133|API di|系统 API
+134|Nota|备注
+135|Sugger|建议
+136|Sconos|未知
+137|Profil|电源配置（CPUFriend）
+138|Non in|未使用：SMBIOS 配置 %@
+139| senza| 未配 CPUFriendDataProvider
+140|Profil|SMBIOS 配置，或带有为你的 CPU 生成的 DataProvider 的 CPUFriend
+141|CPUFri|CPUFriend 已加载但没有 DataProvider：该 kext 不会应用任何配置，可以移除或补全。
+142|dallo |来自 SMBIOS（Mac 的标准行为）
+143|da CPU|来自带专用 DataProvider 的 CPUFriend
+144|Il pro|电源配置%@。
+145|(nessu|（无）
+146|CPUFri|CPUFriend 可调整最低频率和 Energy Performance Preference：错误的配置会增加空闲功耗或降低性能。
+147|Genera|使用 one-key-cpufriend 或 CPUFriendFriend 工具生成 CPUFriendDataProvider.kext。
+148|Aggiun|将其添加到 EFI/OC/Kexts 中 CPUFriend 之后，并在 config.plist ▸ Kernel ▸ Add 中启用。
+149|Consum|CPU 功耗（瞬时）
+150|%.1f W|%.1f W（SMC 键 %@）
+151|≤ 6 W |空闲时 ≤ 6 W
+152|≤ 15 W|空闲时 ≤ 15 W
+153|Il con|CPU 封装功耗与进入深度 C 状态相符。
+154|Il con|对于空闲系统而言功耗偏高。如果扫描期间电脑处于空闲状态，可能未能进入深度 C 状态。
+155|Un Mac|空闲时的真实 Mac 会让封装进入深度 C 状态（C8/C10）：功耗低、温度低、噪音小。
+156|Ripeti|让系统空闲几分钟后再重新扫描。
+157|Verifi|检查 XCPM 和 SMBIOS（参见相关检查项）。
+158|Abilit|在 BIOS 中启用 C 状态（C-States，Package C-State Limit 设为 Auto/C10），并关闭自动超频选项。
+159|Per un|如需精确测量：`sudo powermetrics --samplers cpu_power -i 1000 -n 5`。
+160|Consum|空闲时 CPU 功耗
+161|Non mi|无权限，无法测量
+162|Packag|空闲时 CPU 封装处于深度 C 状态
+163|La pot|封装功耗未通过 SMC 公开（需要 SMCProcessor），而 powermetrics 需要管理员权限。你可以用显示的命令手动测量。
+164|Misura|手动测量
+165|sudo p|=
+166|CPU In|Intel CPU（与真实 x86 Mac 相同）
+167|Le CPU|AMD CPU 通过内核补丁（AMD Vanilla）运行：没有原生电源管理，Hypervisor.framework 和部分 App（如 Adobe、Docker）需要变通方法。
+168|Nessun|从来没有 x86 Mac 使用 AMD CPU：部分功能依赖 Intel 特有的指令或驱动。
+169|Mantie|保持 AMD Vanilla 补丁为最新，以获得正确的核心数。
+170|Usa AM|使用 AMDRyzenCPUPowerManagement 获取传感器数据并进行电源管理。
+171|Intel |Mac 采用过的 Intel Core 代际（第 4–10 代）
+172|I proc|macOS 不支持 Core Ultra 处理器。
+173|Archit|混合架构（P 核 + E 核）：macOS 无法识别，需要 ProvideCurrentCpuInfo 等 quirk，调度效率也可能较低。
+174|CPU de|与 Intel Mac 同系列的 CPU。
+175|Lo sch|macOS 调度器针对同构 CPU 优化：使用混合核心时，每瓦性能可能较低。
+176|Verifi|确认已启用 Kernel ▸ Quirks ▸ ProvideCurrentCpuInfo。
+177|Valuta|如出现不稳定，可考虑在 BIOS 中禁用 E 核。
+178|Apple |Apple 芯片：原装 Apple 系统。
+179|Produt|无法识别 CPU 厂商。
+180|La fre|内核报告的基础频率与处理器规格一致。
+181|Il ker|内核报告 %.2f GHz，但规格为 %.2f GHz：可能是 TSC/FSB 未同步或 SMBIOS 错误。
+182|hw.cpu|未公开 hw.cpufrequency（在部分较新 CPU 和 AMD 上属正常）。
+183|Freque|基础频率与睿频
+184|Base %|基础 %@ · 最高 %@
+185|Base %|基础 %@（来自规格）
+186| La fr| 瞬时频率需要 `sudo powermetrics`，不会自动读取。
+187|Un TSC|TSC 未同步会导致卡顿、音频爆音以及唤醒时卡死。
+188|Se usi|如果你使用 HEDT/X99/X299 CPU，请添加 CpuTscSync 或 TSCAdjustReset。
+189|Verifi|确认 SMBIOS 与 CPU 一致。
+190|Power |CPU 电源管理
+191|Nessun|无 AMD 电源管理驱动
+192|AMDRyz|已加载 AMDRyzenCPUPowerManagement
+193|Senza |没有电源管理驱动时，AMD CPU 会保持固定频率，或仅由固件管理。
+194|Power |通过第三方 kext 实现的 AMD 电源管理。
+195|(assen|（缺失）
+196|Il pow|电源管理决定功耗、温度和睿频。
+197|Aggiun|将 AMDRyzenCPUPowerManagement.kext 和 SMCAMDProcessor.kext 添加到 EFI/OC/Kexts。
+198|XCPM (|XCPM（原生电源管理）
+199|Non ap|不适用于此 CPU。
+200|XCPM a|XCPM 已启用（machdep.xcpm.mode=1，已加载 X86PlatformPlugin）
+201|Power |旧式电源管理（ACPI_SMC_PlatformPlugin）
+202|presen|存在
+203|assent|缺失
+204|XCPM n|XCPM 未启用（mode=%@，X86PlatformPlugin %@）
+205|XCPM a|XCPM 已通过 X86PlatformPlugin 启用
+206|La CPU|CPU 与真实 Intel Mac 一样由 XCPM 管理：原生 P 状态和 C 状态。
+207|La CPU|CPU 未使用 Apple 的原生电源管理：频率响应迟缓，功耗和温度更高，睡眠也不够可靠。
+208|(non e|（未公开）
+209|XCPM r|XCPM 根据 SMBIOS 配置动态调整频率和节能状态：这是真实 Mac 功耗与性能表现的基础。
+210|Aggiun|如果你使用 macOS 11 或更早版本，或 CPU 无法自动加载 X86PlatformPlugin，请添加 SSDT-PLUG（在第一个 CPU 对象上设置 plugin-type = 1）。
+211|Per Ha|对于 Haswell-E/Broadwell-E/Ivy Bridge-E，请启用 Dortania 指南中的 XCPM 补丁。
+212|Nel BI|在 BIOS 中关闭 CFG Lock，或启用 Kernel ▸ Quirks ▸ AppleXcpmCfgLock。
+213|Verifi|确认 SMBIOS 与 CPU 代际一致。
+214|Il per|处理器路径（PR00、CPU0、SCK0…）取决于主板：请在 DSDT 中确认。
+215|Temper|CPU 温度
+216|%.0f °|%.0f °C（键 %@）
+217| · ven| · 风扇：
+218|< 85 °|< 85 °C（空闲时最好 < 50 °C）
+219|Temper|温度在正常范围内。
+220|Temper|温度过高：有热降频和不稳定的风险。
+221|Su un |在 Mac 上，依靠电源管理和风扇曲线，温度保持在较低水平；高温会降低性能并缩短元件寿命。
+222|Verifi|检查 XCPM 和 C 状态（参见相关检查项）。
+223|Contro|检查散热器、导热硅脂以及 BIOS 中的风扇曲线。
+224|Disatt|关闭不稳定的超频/降压设置。
+225|Nessun|SMC 未公开任何 CPU 传感器
+226|Serviz|AppleSMC 服务不可用
+227|Sensor|可读取的 CPU 传感器（SMCProcessor）
+228|Per le|要读取温度，请添加 SMCProcessor.kext（VirtualSMC 插件）。
+229|Chiavi|无法读取键 TC0P/TC0D/TC0E/TC0F/TCXC
+230|IOServ|IOServiceOpen(AppleSMC) 失败
+231|Thrott|热降频
+232|Nessun|未记录任何限制
+233|Nessun|无限制（100%）
+234|macOS |macOS 没有限制 CPU 速度。
+235|macOS |macOS 正因温度或功耗原因限制 CPU 速度。
+236|Il thr|降频会降低性能，说明温度或功耗限制失控。
+237|Contro|检查温度和散热。
+238|Verifi|确认 BIOS 中的功耗限制（PL1/PL2）与散热器相匹配。
+239|pmset |pmset -g log（最后几行）
+240|(nessu|（无接口）
+241|Interf|内置 en0 接口（Apple 服务）
+242|en0 pr|en0 存在，IOBuiltin = %@
+243|en0 as|缺少 en0
+244|en0 pr|en0 存在且标记为内置（IOBuiltin = Yes）
+245|en0 è |en0 是内置接口：满足 App Store、iCloud 和 iMessage 的要求。
+246|en0 ma|en0 缺失或未标记为内置：App Store、iCloud、iMessage 和 FaceTime 可能拒绝登录。
+247|I serv|Apple 服务会像在每台 Mac 上一样，检查 en0 是否为内置网卡。
+248|Assicu|确认主以太网或 Wi-Fi 网卡有自己的 kext，并且它是 en0。
+249|Se en0|如果 en0 不是内置的，请在 DeviceProperties 中为网卡添加 built-in 属性，或作为最后手段使用 SSDT-RMNE。
+250|Se le |如果接口编号错误：删除 /Library/Preferences/SystemConfiguration/NetworkInterfaces.plist 并重新启动。
+251|Elimin|删除 NetworkInterfaces.plist 会重置网络配置：请先记下手动设置。
+252|Wi-Fi |通过 itlwm 的 Intel Wi-Fi（识别为以太网）
+253|Nessun|无 Wi-Fi 网卡
+254|Scheda|原生 Wi-Fi 网卡（Broadcom/Apple）
+255|itlwm |itlwm 通过 HeliPort 工作：没有系统 Wi-Fi、隔空投送和接力。
+256|Nessun|未检测到 Wi-Fi 网卡。
+257|Le fun|连续互通功能需要 macOS 作为 AirPort 管理的 Wi-Fi 网卡。
+258|Passa |改用 AirportItlwm（基本原生支持）或兼容的 Broadcom 网卡（如 BCM94360NG）。
+259|Sconos|未知
+260|%@ · f|%@ · 固件 %@ · %@
+261|Scheda|原生 Broadcom/Apple 网卡
+262|Scheda|原生 Wi-Fi 网卡：功能与真实 Mac 相同。
+263|Scheda|非原生网卡：Wi-Fi 通过 kext 工作，但隔空投送、接力和无线随航受限或不可用。
+264|Su un |在 Mac 上，Broadcom Wi-Fi 和蓝牙支持隔空投送、接力、通用剪贴板、随航和 Apple Watch 解锁。
+265|Valuta|考虑使用受支持的 Broadcom 网卡（如 BCM94360NG M.2，或带 PCIe 转接卡的 BCM94360CD）。
+266|Con sc|使用 Intel 网卡时，请使用与你的 macOS 版本匹配的 AirportItlwm 版本。
+267|Nessun|无蓝牙控制器
+268|Contro|蓝牙控制器已启用
+269|Nessun|未检测到蓝牙控制器。
+270|%@ · v|%@ · 厂商 %@ · %@ · %@
+271|Contro|Broadcom/Apple 控制器已启用
+272|Il con|蓝牙控制器已关闭或未初始化。
+273|Contro|原生蓝牙控制器已启用。
+274|Contro|非原生蓝牙控制器：可用于外设，但连续互通功能受限。
+275|Il Blu|接力、隔空投送和 Apple Watch 解锁需要原生蓝牙。
+276|Con Bl|使用 Intel 蓝牙时，请使用最新的 IntelBluetoothFirmware + BlueToolFixup。
+277|Verifi|确认内部蓝牙的 USB 端口已包含在 USB 映射中并标记为 Internal。
+278|Contin|连续互通（隔空投送、接力、通用剪贴板）
+279|Wi-Fi:|Wi-Fi：%@ · 蓝牙：%@
+280|Wi-Fi |Broadcom/Apple Wi-Fi 和蓝牙
+281|L'hard|该硬件像真实 Mac 一样支持连续互通（根据芯片估计）。
+282|Con qu|在此硬件上，隔空投送、接力和通用剪贴板受限或不可用（根据芯片估计）。
+283|Contin|连续互通需要由系统原生管理的 Broadcom/Apple Wi-Fi 和蓝牙。
+284|Contin|连续互通是 Mac 生态系统最具代表性的体验之一。
+285|Usa un|使用原生支持的 Broadcom 二合一网卡（Wi-Fi + 蓝牙）。
+286|Audio |内置音频
+287|nessun|无音频 kext
+288|Uscite|内置输出：%@ · 内置输入：%@ · 驱动：%@
+289|Uscite|通过 AppleHDA + AppleALC 的内置输出和输入
+290|L'audi|内置音频与真实 Mac 一样通过 AppleHDA 工作。
+291|Nessun|没有内置音频输出：AppleALC 未加载或 layout-id 错误。
+292|VoodooH|VoodooHDA 是非原生驱动：音质低于 AppleHDA，功耗更高。
+293|Dispos|音频设备
+294|Con Ap|使用 AppleHDA 时，音频表现与 Mac 一致：耳机插孔检测、电源管理、低延迟。
+295|Aggiun|添加 AppleALC.kext（在 Lilu 之后）。
+296|Trova |在 AppleALC 的 Supported Codecs 页面查找你的声卡芯片支持的 layout-id，并用 alcid=N 逐个尝试。
+297|Quando|找到正确的值后，在 DeviceProperties 中设置 layout-id，并从 boot-args 中删除 alcid。
+298|non im|未设置
+299|Layout|音频 layout-id

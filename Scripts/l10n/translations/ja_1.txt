@@ -1,0 +1,300 @@
+0|Esegui|フルスキャンを実行
+1|Interr|スキャンを停止
+2|Scenar|シミュレーションシナリオ
+3|Sistem|実システム（シミュレーションなし）
+4|Dati n|データがありません
+5|Nessun|応答なし
+6|Dati d|診断データ
+7|Imposs|測定値がないため、このモジュールは評価できません。
+8|Nessun|Metal アクセラレーションなし
+9|Power |ネイティブの電源管理が無効
+10|Contro|USB コントローラが 15 ポート制限を超えています
+11|en0 no|en0 が内蔵扱いではありません：Apple のサービスに影響
+12|SMBIOS|SMBIOS がハードウェアと合っていません
+13|Kext i|競合する kext
+14|Disco |SMART エラーのあるディスク
+15|%@: pu|%@：スコアの上限 %@
+16|JSON (|=
+17|Testo |テキスト（.txt）
+18|Genera|作成日時
+19|Versio|App のバージョン
+20|Modell|SMBIOS モデル
+21|Memori|メモリ
+22|Hackin|=
+23|Sì|はい
+24|No (ne|いいえ（兆候なし）
+25|Serial|シリアル番号
+26|UUID h|ハードウェア UUID
+27|# The |# The Hackintosher — 診断レポート\n\n
+28|> **SI|> **シミュレーション** — シナリオ %@\n\n
+29||| 項目 | スコア | OK | 警告 | 重大 |\n|---|---|---|---|---|\n
+30|n/d|N/A
+31|\n## S|\n## システム\n\n| 項目 | 値 |\n|---|---|\n
+32|\n## P|\n## 問題と最適化（%@）\n\n
+33|**Cosa|**問題点：** %@\n\n**Mac で重要な理由：** %@\n\n**解決方法：**\n
+34|\n> Ri|\n> リスク：%@\n
+35|## Det|## チェックの詳細\n\n
+36|### %@|### %@\n\n| 状態 | チェック | 検出値 | 期待値 | 影響 |\n|---|---|---|---|---|\n
+37|<detai|<details><summary>技術的な根拠 — %@</summary>\n\n
+38|## Log|## 生ログ\n\n
+39|THE HA|THE HACKINTOSHER — 診断レポート\n%@\n
+40|SIMULA|シミュレーション — シナリオ %@\n
+41|\nSIST|\nシステム\n%@\n
+42|\nPROB|\n問題と最適化\n%@\n
+43|   Cos|   問題点：%@\n   重要な理由：%@\n   解決方法：\n
+44|   Ese|   例：\n
+45|   Ris|   リスク：%@\n
+46|\nCONT|\nチェック\n%@\n
+47|      |      検出値：%@\n
+48|      |      期待値：%@\n
+49|      |      根拠（%@）%@：\n
+50|\nLOG |\n生ログ\n%@\n
+51|SMBIOS|SMBIOS が GPU 構成と合っていません
+52|Il mod|モデル %@ が有効な GPU と一致せず、ハードウェアによるビデオデコードも機能していません。どちらも原因は同じです。
+53|macOS |macOS は SMBIOS に基づいてビデオエンジン（iGPU の Quick Sync または AMD GPU の UVD/VCN）を選びます。組み合わせが誤っているとビデオは CPU でデコードされ、消費電力が増え、保護されたコンテンツ（Apple TV+、Safari の Netflix）が再生されません。
+54|Scegli|GPU に合わせて SMBIOS を選んでください：ヘッドレス iGPU + AMD dGPU なら iMac19,1/20,x、iGPU がなければ iMacPro1,1/MacPro7,1。
+55|Impost|ディスプレイが dGPU に接続されている場合は、iGPU にヘッドレスのフレームバッファを設定してください。
+56|Riavvi|再起動し、この App のグラフィックスセクションでデコードを確認してください。
+57|Cambia|SMBIOS を変更すると iCloud 上のマシンの識別情報が変わります：バックアップ EFI を用意してください。
+58| In pi| さらに CPU の電源管理がネイティブではないため、画面の描画のために CPU が高いクロックで動作しています。
+59|Nessun|Metal アクセラレーションなし：画面がカクつき消費電力が高い
+60|La GPU|GPU が Metal アクセラレーションを提供していないため、WindowServer はすべてを CPU で描画しています。
+61|Su un |Mac ではアニメーション、ビデオ、ウインドウのすべてが Metal を通ります。Metal がないと画面は遅く、ファンの回転が増え、多くの App（Final Cut、Logic、WebGL を使う Safari）が動作しないかクラッシュします。
+62|Verifi|グラフィックスセクションで使用中の GPU とその対応状況を確認してください。
+63|iGPU I|Intel iGPU：DeviceProperties に正しい AAPL,ig-platform-id を設定し、WhateverGreen が読み込まれていることを確認してください。
+64|GPU AM|AMD GPU：-wegnoegpu で無効化されていないこと、BIOS の Above 4G Decoding と CSM がガイドどおりに設定されていることを確認してください。
+65|GPU NV|最近の NVIDIA GPU にはドライバがありません：対応する AMD GPU が必要です。
+66|Un fra|誤ったフレームバッファは画面が真っ暗になる原因になります：USB メモリからテストしてください。
+67|Lo sle|スリープがブロックされているか不安定です
+68|Ci son|スリープを妨げるプロセスがあり、ログには復帰や通常とは異なる設定が記録されています：スリープ中に Mac と同じように振る舞う可能性は低いです。
+69|Uno sl|安定したスリープは消費電力と消耗を減らします。持続的なアサーションや自然な復帰はシステムを常に起動状態にします。
+70|Esamin|「スリープを妨げるアサーション」チェックに表示されたアサーションを確認し、原因の App を終了してください。
+71|Contro|復帰の理由と USB マップを確認してください。
+72|Applic|デスクトップ向けの推奨 pmset 設定を適用してください。
+73|Porte |マップされていない USB ポートが即時復帰を引き起こしています
+74|La map|USB マップが不完全か 15 ポート制限を超えており、ログには USB コントローラ（XHC）による復帰が記録されています。
+75|Su un |Mac の USB コントローラは実在するポートだけを認識します。存在しないポートや未宣言のポートはイベントを発生させ、スリープ直後にシステムを復帰させます。
+76|Crea u|USBToolBox で USB マップを作成してください（コントローラあたり最大 15 ポート、正しいタイプ、Bluetooth は Internal）。
+77|Disatt|XhciPortLimit を無効にし、USBInjectAll を削除してください。
+78|Dopo i|再起動後にシステムをスリープさせ、`pmset -g log` で「due to XHC」が表示されなくなったことを確認してください。
+79|Esclud|キーボード／マウスのポートを誤って除外するとシステムを操作できなくなる場合があります：バックアップ EFI を用意してください。
+80|Power |CPU の電源管理がネイティブでなく SMBIOS も不適切
+81|XCPM n|XCPM が有効でなく、SMBIOS も CPU と一致していません：macOS はプロセッサに適した電源プロファイルを持っていません。
+82|XCPM u|XCPM は SMBIOS モデルのクロックプロファイルを使います。両方の問題があると CPU は高クロックのままになるかブーストしません：消費電力、温度、性能が悪化します。
+83|Impost|お使いの世代に推奨される SMBIOS を設定してください（「SMBIOS モデル」を参照）。
+84|Abilit|XCPM を有効にしてください：必要に応じて SSDT-PLUG、BIOS で CFG Lock を無効化、または AppleXcpmCfgLock。
+85|Rieseg|スキャンを再実行し、machdep.xcpm.mode が 1 であることを確認してください。
+86|Modifi|SMBIOS を変更すると iCloud 上のマシンの識別情報が変わります。
+87|Identi|iCloud、iMessage、FaceTime 用の識別情報が不完全です
+88|Più id|Apple のサービスが使う識別子のうち、複数が欠けているか整合していません：%@。
+89|Apple |Apple はシリアル番号、MLB、ROM、UUID、内蔵 en0 をまとめて確認します。値が整合していないとアクティベーションエラーや iMessage のブロックが起こります。
+90|Genera|使用中のモデル用に完全な SMBIOS 一式（シリアル、MLB、UUID）を生成してください。
+91|Impost|ROM = en0 の MAC アドレスに設定し、en0 が内蔵扱いであることを確認してください。
+92|Esegui|iMessage/FaceTime の前に iCloud にサインインし、カスタマーコードが表示された場合は Apple サポートに連絡してください。
+93|Non us|実在する Mac のシリアル番号は使用しないでください。
+94|Temper|電源管理に起因する高温
+95|La CPU|CPU が高温で、電源管理がネイティブでないかスロットリングが発生しています：CPU が省電力状態に入っていない可能性があります。
+96|Su un |Mac では、XCPM が管理する P ステートと C ステートによりアイドル時の CPU は低温に保たれます。
+97|Risolv|まず XCPM のチェックを解決してください。
+98|Abilit|BIOS で C ステートを有効にしてください。
+99|Verifi|ヒートシンクとファンカーブを確認してください。
+100|Dati i|計算に必要なデータが不足しています
+101|Eccell|優秀 — Mac とほぼ区別できません
+102|Buono |良好 — 本物の Mac とのわずかな差
+103|Discre|普通 — いくつかの領域に改善が必要
+104|Scarso|不十分 — 明らかなパリティの問題
+105|Critic|重大 — 本物の Mac から大きく離れた構成
+106|Attenz|警告
+107|Critic|重大
+108|Non ap|該当なし
+109|Basso|低
+110|Medio|中
+111|Alto|高
+112|Identi|識別情報と SMBIOS
+113|CPU e |CPU と電源管理
+114|Grafic|グラフィックスとアクセラレーション
+115|Kext, |kext、ブートローダ、ACPI
+116|Porte |USB ポートとマッピング
+117|Rete, |ネットワーク、オーディオ、スリープ
+118|Storag|ストレージと I/O
+119|Lettur|SMBIOS、SIP、FileVault、NVRAM を読み取り中
+120|Analis|CPU、XCPM、温度、スロットリングを分析中
+121|Verifi|GPU、Metal、VideoToolbox、ディスプレイを確認中
+122|Elenco|kext、ブートローダ、ACPI テーブルを一覧表示中
+123|Ispezi|USB コントローラとポートを調査中（IORegistry）
+124|Wi-Fi,|Wi-Fi、Bluetooth、オーディオ、スリープと復帰
+125|Dischi|ディスク、TRIM、SMART 状態
+126|Coeren|SMBIOS の整合性
+127|Accele|グラフィックスアクセラレーション
+128|Power |電源管理
+129|Mappat|USB マッピング
+130|Stabil|安定性
+131|Serviz|システムサービス
+132|Comand|コマンド
+133|API di|システム API
+134|Nota|メモ
+135|Sugger|提案
+136|Sconos|不明
+137|Profil|電源プロファイル（CPUFriend）
+138|Non in|未使用：SMBIOS プロファイル %@
+139| senza| CPUFriendDataProvider なし
+140|Profil|SMBIOS プロファイル、またはお使いの CPU 用に生成した DataProvider 付きの CPUFriend
+141|CPUFri|CPUFriend は読み込まれていますが DataProvider がありません：この kext はプロファイルを適用しないため、削除するか補完してください。
+142|dallo |SMBIOS（Mac の標準動作）
+143|da CPU|専用 DataProvider 付きの CPUFriend
+144|Il pro|電源プロファイルの取得元：%@。
+145|(nessu|（なし）
+146|CPUFri|CPUFriend では最低クロックと Energy Performance Preference を調整できます：誤ったプロファイルはアイドル時の消費電力を増やすか性能を下げます。
+147|Genera|one-key-cpufriend または CPUFriendFriend ツールで CPUFriendDataProvider.kext を生成してください。
+148|Aggiun|CPUFriend の後に EFI/OC/Kexts へ追加し、config.plist ▸ Kernel ▸ Add で有効にしてください。
+149|Consum|CPU の消費電力（瞬間値）
+150|%.1f W|%.1f W（SMC キー %@）
+151|≤ 6 W |アイドル時 ≤ 6 W
+152|≤ 15 W|アイドル時 ≤ 15 W
+153|Il con|CPU パッケージの消費電力は深い C ステートに到達していることと整合しています。
+154|Il con|アイドル状態のシステムとしては消費電力が高いです。スキャン中にコンピュータが操作されていなかった場合、深い C ステートに到達していない可能性があります。
+155|Un Mac|アイドル時の本物の Mac はパッケージを深い C ステート（C8/C10）にします：低消費電力、低温、低騒音。
+156|Ripeti|システムを数分間アイドル状態にしてからスキャンを再実行してください。
+157|Verifi|XCPM と SMBIOS を確認してください（関連するチェックを参照）。
+158|Abilit|BIOS で C ステートを有効にし（C-States、Package C-State Limit を Auto/C10）、自動オーバークロックのオプションを無効にしてください。
+159|Per un|正確に測定するには：`sudo powermetrics --samplers cpu_power -i 1000 -n 5`。
+160|Consum|アイドル時の CPU 消費電力
+161|Non mi|権限がないため測定できません
+162|Packag|アイドル時に CPU パッケージが深い C ステート
+163|La pot|パッケージ電力は SMC で公開されておらず（SMCProcessor が必要）、powermetrics には管理者権限が必要です。表示されたコマンドで手動で測定できます。
+164|Misura|手動測定
+165|sudo p|=
+166|CPU In|Intel CPU（本物の x86 Mac と同様）
+167|Le CPU|AMD CPU はカーネルパッチ（AMD Vanilla）で動作します：ネイティブの電源管理はなく、Hypervisor.framework や一部の App（例：Adobe、Docker）には回避策が必要です。
+168|Nessun|AMD CPU を採用した x86 Mac は存在しません：一部の機能は Intel 固有の命令やドライバに依存します。
+169|Mantie|正しいコア数のために AMD Vanilla パッチを最新に保ってください。
+170|Usa AM|センサーと電源管理には AMDRyzenCPUPowerManagement を使用してください。
+171|Intel |Mac で採用された世代の Intel Core（第 4〜10 世代）
+172|I proc|Core Ultra プロセッサは macOS でサポートされていません。
+173|Archit|ハイブリッドアーキテクチャ（P コア + E コア）：macOS は認識できず、ProvideCurrentCpuInfo などの quirk が必要で、スケジューリングの効率が下がることがあります。
+174|CPU de|Intel Mac と同じファミリーの CPU です。
+175|Lo sch|macOS のスケジューラは均質な CPU 向けに最適化されています：ハイブリッドコアではワットあたりの性能が下がることがあります。
+176|Verifi|Kernel ▸ Quirks ▸ ProvideCurrentCpuInfo が有効になっていることを確認してください。
+177|Valuta|不安定な場合は BIOS で E コアを無効にすることを検討してください。
+178|Apple |Apple シリコン：Apple 純正のシステムです。
+179|Produt|CPU メーカーを認識できません。
+180|La fre|カーネルが報告するベースクロックはプロセッサの仕様と一致しています。
+181|Il ker|カーネルは %.2f GHz と報告していますが、仕様は %.2f GHz です：TSC/FSB が同期していないか SMBIOS が誤っている可能性があります。
+182|hw.cpu|hw.cpufrequency は公開されていません（一部の新しい CPU や AMD では正常）。
+183|Freque|ベースクロックとブーストクロック
+184|Base %|ベース %@ · 最大 %@
+185|Base %|ベース %@（仕様値）
+186| La fr| 瞬間クロックには `sudo powermetrics` が必要で、自動では読み取りません。
+187|Un TSC|TSC が同期していないと、動作の遅延、音声のノイズ、復帰時のフリーズが起こります。
+188|Se usi|HEDT/X99/X299 の CPU を使用している場合は CpuTscSync または TSCAdjustReset を追加してください。
+189|Verifi|SMBIOS が CPU と整合していることを確認してください。
+190|Power |CPU の電源管理
+191|Nessun|AMD 電源管理ドライバなし
+192|AMDRyz|AMDRyzenCPUPowerManagement 読み込み済み
+193|Senza |電源管理ドライバがないと、AMD CPU は固定クロックのままか、ファームウェアだけで管理されます。
+194|Power |サードパーティ kext による AMD 電源管理です。
+195|(assen|（なし）
+196|Il pow|電源管理は消費電力、温度、ブーストを左右します。
+197|Aggiun|AMDRyzenCPUPowerManagement.kext と SMCAMDProcessor.kext を EFI/OC/Kexts に追加してください。
+198|XCPM (|XCPM（ネイティブの電源管理）
+199|Non ap|この CPU には該当しません。
+200|XCPM a|XCPM 有効（machdep.xcpm.mode=1、X86PlatformPlugin 読み込み済み）
+201|Power |旧式の電源管理（ACPI_SMC_PlatformPlugin）
+202|presen|あり
+203|assent|なし
+204|XCPM n|XCPM 無効（mode=%@、X86PlatformPlugin %@）
+205|XCPM a|X86PlatformPlugin で XCPM 有効
+206|La CPU|CPU は本物の Intel Mac と同様に XCPM で管理されています：ネイティブの P ステートと C ステート。
+207|La CPU|CPU は Apple のネイティブ電源管理を使用していません：クロックの反応が鈍く、消費電力と温度が高く、スリープの信頼性も下がります。
+208|(non e|（公開されていません）
+209|XCPM r|XCPM は SMBIOS プロファイルに基づいてクロックと省電力状態を動的に調整します：本物の Mac の消費電力と性能の基盤です。
+210|Aggiun|macOS 11 以前、または X86PlatformPlugin が自動で読み込まれない CPU の場合は SSDT-PLUG（最初の CPU オブジェクトに plugin-type = 1）を追加してください。
+211|Per Ha|Haswell-E/Broadwell-E/Ivy Bridge-E では Dortania ガイドの XCPM パッチを有効にしてください。
+212|Nel BI|BIOS で CFG Lock を無効にするか、Kernel ▸ Quirks ▸ AppleXcpmCfgLock を有効にしてください。
+213|Verifi|SMBIOS が CPU の世代と一致していることを確認してください。
+214|Il per|プロセッサのパス（PR00、CPU0、SCK0…）はマザーボードによって異なります：DSDT で確認してください。
+215|Temper|CPU 温度
+216|%.0f °|%.0f °C（キー %@）
+217| · ven| · ファン：
+218|< 85 °|< 85 °C（アイドル時は < 50 °C が理想）
+219|Temper|温度は正常範囲内です。
+220|Temper|高温：サーマルスロットリングと不安定化のリスクがあります。
+221|Su un |Mac では電源管理とファンカーブにより温度が低く保たれます。高温は性能を下げ、部品の寿命を縮めます。
+222|Verifi|XCPM と C ステートを確認してください（関連するチェックを参照）。
+223|Contro|ヒートシンク、サーマルペースト、BIOS のファンカーブを確認してください。
+224|Disatt|不安定なオーバークロック／アンダーボルトを無効にしてください。
+225|Nessun|SMC で公開されている CPU センサーがありません
+226|Serviz|AppleSMC サービスを利用できません
+227|Sensor|読み取り可能な CPU センサー（SMCProcessor）
+228|Per le|温度を読み取るには SMCProcessor.kext（VirtualSMC のプラグイン）を追加してください。
+229|Chiavi|キー TC0P/TC0D/TC0E/TC0F/TCXC を読み取れません
+230|IOServ|IOServiceOpen(AppleSMC) に失敗しました
+231|Thrott|サーマルスロットリング
+232|Nessun|制限は記録されていません
+233|Nessun|制限なし（100%）
+234|macOS |macOS は CPU の速度を制限していません。
+235|macOS |macOS は温度または電力の理由で CPU の速度を制限しています。
+236|Il thr|スロットリングは性能を下げ、温度や電力制限が制御できていないことを示します。
+237|Contro|温度と冷却を確認してください。
+238|Verifi|BIOS の電力制限（PL1/PL2）がヒートシンクに見合っていることを確認してください。
+239|pmset |pmset -g log（最後の行）
+240|(nessu|（インターフェイスなし）
+241|Interf|内蔵 en0 インターフェイス（Apple のサービス）
+242|en0 pr|en0 あり、IOBuiltin = %@
+243|en0 as|en0 なし
+244|en0 pr|en0 があり、内蔵としてマーク済み（IOBuiltin = Yes）
+245|en0 è |en0 は内蔵インターフェイスです：App Store、iCloud、iMessage の要件を満たしています。
+246|en0 ma|en0 がないか内蔵としてマークされていません：App Store、iCloud、iMessage、FaceTime でサインインが拒否される場合があります。
+247|I serv|Apple のサービスは、すべての Mac と同様に en0 が内蔵ネットワークカードであることを確認します。
+248|Assicu|メインの Ethernet または Wi-Fi カードに専用の kext があり、それが en0 であることを確認してください。
+249|Se en0|en0 が内蔵でない場合は、DeviceProperties でカードに built-in プロパティを追加するか、最終手段として SSDT-RMNE を使用してください。
+250|Se le |インターフェイスの番号が誤っている場合：/Library/Preferences/SystemConfiguration/NetworkInterfaces.plist を削除して再起動してください。
+251|Elimin|NetworkInterfaces.plist を削除するとネットワーク設定がリセットされます：手動設定は事前に控えてください。
+252|Wi-Fi |itlwm による Intel Wi-Fi（Ethernet として認識）
+253|Nessun|Wi-Fi カードなし
+254|Scheda|ネイティブ Wi-Fi カード（Broadcom/Apple）
+255|itlwm |itlwm は HeliPort 経由で動作します：システムの Wi-Fi、AirDrop、Handoff は使えません。
+256|Nessun|Wi-Fi カードが検出されません。
+257|Le fun|連係機能には macOS が AirPort として管理する Wi-Fi カードが必要です。
+258|Passa |AirportItlwm（基本的なネイティブ対応）または互換性のある Broadcom カード（例：BCM94360NG）に切り替えてください。
+259|Sconos|不明
+260|%@ · f|%@ · ファームウェア %@ · %@
+261|Scheda|ネイティブの Broadcom/Apple カード
+262|Scheda|ネイティブ Wi-Fi カード：本物の Mac と同等の機能です。
+263|Scheda|非ネイティブのカード：Wi-Fi は kext で動作しますが、AirDrop、Handoff、ワイヤレスの Sidecar は制限されるか使えません。
+264|Su un |Mac では Broadcom の Wi-Fi と Bluetooth により、AirDrop、Handoff、ユニバーサルクリップボード、Sidecar、Apple Watch によるロック解除が利用できます。
+265|Valuta|対応する Broadcom カード（例：BCM94360NG M.2、または PCIe アダプタ付き BCM94360CD）を検討してください。
+266|Con sc|Intel カードでは、お使いの macOS バージョンに合った AirportItlwm のビルドを使用してください。
+267|Nessun|Bluetooth コントローラなし
+268|Contro|Bluetooth コントローラ有効
+269|Nessun|Bluetooth コントローラが検出されません。
+270|%@ · v|%@ · ベンダー %@ · %@ · %@
+271|Contro|Broadcom/Apple コントローラ有効
+272|Il con|Bluetooth コントローラがオフか初期化されていません。
+273|Contro|ネイティブの Bluetooth コントローラが有効です。
+274|Contro|非ネイティブの Bluetooth コントローラ：周辺機器には使えますが、連係機能は制限されます。
+275|Il Blu|Handoff、AirDrop、Apple Watch によるロック解除にはネイティブの Bluetooth が必要です。
+276|Con Bl|Intel Bluetooth では最新の IntelBluetoothFirmware + BlueToolFixup を使用してください。
+277|Verifi|内部 Bluetooth の USB ポートが USB マップに含まれ、Internal としてマークされていることを確認してください。
+278|Contin|連係機能（AirDrop、Handoff、ユニバーサルクリップボード）
+279|Wi-Fi:|Wi-Fi：%@ · Bluetooth：%@
+280|Wi-Fi |Broadcom/Apple の Wi-Fi と Bluetooth
+281|L'hard|ハードウェアは本物の Mac と同様に連係機能に対応しています（チップに基づく推定）。
+282|Con qu|このハードウェアでは AirDrop、Handoff、ユニバーサルクリップボードが制限されるか利用できません（チップに基づく推定）。
+283|Contin|連係機能には、ネイティブに管理される Broadcom/Apple の Wi-Fi と Bluetooth が必要です。
+284|Contin|連係機能は Mac エコシステムを代表する体験のひとつです。
+285|Usa un|ネイティブ対応の Broadcom コンボカード（Wi-Fi + Bluetooth）を使用してください。
+286|Audio |内蔵オーディオ
+287|nessun|オーディオ kext なし
+288|Uscite|内蔵出力：%@ · 内蔵入力：%@ · ドライバ：%@
+289|Uscite|AppleHDA + AppleALC による内蔵の出力と入力
+290|L'audi|内蔵オーディオは本物の Mac と同様に AppleHDA で動作しています。
+291|Nessun|内蔵オーディオ出力がありません：AppleALC が読み込まれていないか layout-id が誤っています。
+292|VoodooH|VoodooHDA は非ネイティブのドライバです：AppleHDA より品質が低く消費電力が高くなります。
+293|Dispos|オーディオデバイス
+294|Con Ap|AppleHDA ではオーディオが Mac と同様に動作します：ジャック検出、電源管理、低レイテンシ。
+295|Aggiun|AppleALC.kext を追加してください（Lilu の後）。
+296|Trova |AppleALC の Supported Codecs ページでお使いのコーデックが対応する layout-id を調べ、alcid=N でひとつずつ試してください。
+297|Quando|正しい値が見つかったら DeviceProperties に layout-id を設定し、boot-args から alcid を削除してください。
+298|non im|未設定
+299|Layout|オーディオ layout-id

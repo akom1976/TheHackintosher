@@ -1,0 +1,300 @@
+300| (da | （boot-arg alcid による）
+301|layout|=
+302|layout|DeviceProperties で layout-id を設定済み
+303|Nessun|layout-id がありません：AppleALC は既定値を使いますが、多くの場合コーデックと一致しません。
+304|Layout|layout-id が設定されています。
+305|Il lay|layout-id はコーデックのピン配線（出力、マイク、ジャック）を表します。
+306|Impost|HDEF コントローラの DeviceProperties に layout-id を設定してください。
+307|Asserz|スリープを妨げるアサーション
+308|1 asse|有効なアサーション 1 件
+309|%@ ass|有効なアサーション %@ 件
+310|Nessun|ブロックしているアサーションなし
+311|Nessun|システムのアイドル時に持続するアサーションはありません
+312|Al mom|スキャン時点で、次のプロセスがスリープを妨げています：
+313|Nessun|スリープを妨げているプロセスはありません。
+314|Un Mac|Mac は設定した時間が経つとスリープします。持続的なアサーション（オーディオサービス、共有、App）はシステムを起動状態に保ち、消費電力を増やします。
+315|Identi|`ps -p <pid>` で PID からプロセスを特定し、その App を終了するか設定を変更してください。
+316|Se il |オーディオを再生していないのに coreaudiod が原因の場合は、AppleALC と GPU の HDMI/DisplayPort 出力を確認してください。
+317|Disatt|不要であれば画面共有／ファイル共有と「ネットワークアクセスによってスリープを解除」をオフにしてください。
+318|Cause |復帰の理由
+319|Nessun|復帰の記録なし
+320|Risveg|キーボード／マウス／電源ボタンによる復帰（UserActivity、PWRB、EC.LidOpen）
+321|I risv|記録された復帰の原因は正常です。
+322|%@ ris|異常な原因（USB/XHC、GPE、不明）による復帰：%@ 件（全 %@ 件中）。不完全な USB マップや ACPI イベントを発生させるデバイスに典型的です。
+323|pmset |pmset -g log（Wake/DarkWake の行）
+324|(nessu|（行なし）
+325|Un Mac|Mac はユーザが起こすまでスリープし続けます。自然な復帰はエネルギーを無駄にし、再開時にカーネルパニックを引き起こすことがあります。
+326|Comple|USB マップを完成させ（USB ポートのセクションを参照）、Bluetooth ポートを Internal としてマークしてください。
+327|Disatt|BIOS で Wake on LAN と Wake on USB/PS2 を無効にし、必要に応じて ErP を無効から有効に切り替えてください。
+328|Se il |原因が GPRW/UPRW（即時復帰）の場合は、SSDT-GPRW または _PRW→XPRW パッチを適用してください。
+329|Esegui|変更のたびに `pmset -g log | grep -i \"wake reason\"` を実行してください。
+330|hibern|hibernatemode %@（デスクトップ Mac の既定値は 0）
+331|proxim|proximitywake 1（近くの Apple デバイスによる復帰の原因になります）
+332|standb|standby 1（ディープスタンバイは Hackintosh ではうまく動かないことが多いです）
+333|tcpkee|tcpkeepalive 1（定期的な DarkWake）
+334|Impost|スリープ設定（pmset）
+335|hibern|hibernatemode 3（ノートブック）
+336|hibern|hibernatemode 0、standby 0（デスクトップ）
+337|portat|ノートブック
+338|deskto|デスクトップ
+339|Impost|%@ Mac に適したスリープ設定です。
+340|Ibern|ハイバネーションとスタンバイには RTC/NVRAM のサポートが必要ですが、多くの Hackintosh では信頼性が低く、復帰ではなく再起動になることがあります。
+341|Impost|表示されたコマンドでデスクトップ Mac の標準値を設定してください（管理者パスワードが必要です）。
+342|L'app |この App は何も変更しません：適切だと判断した場合にのみ、コマンドをコピーしてターミナルに貼り付けてください。
+343|Con tc|tcpkeepalive 0 にすると、スリープ中は「Mac を探す」や一部の通知が機能しません。
+344|Scansi|スキャンを中止しました
+345|ioreg |ioreg -l -r -c IOPCIDevice（PCI デバイス）
+346|(nessu|（Metal デバイスなし）
+347|Accele|Metal アクセラレーション
+348|Dispos|デフォルトのデバイス：%@
+349|Nessun|Metal デバイスなし
+350|GPU co|Metal 対応 GPU
+351|La GPU|GPU が Metal アクセラレーションを提供しています：滑らかな画面、高速化されたエフェクト、プロ向け App。
+352|Nessun|グラフィックスアクセラレーションがありません：画面は CPU で描画され、カクつき、消費電力が増えます。多くの App が起動しません。
+353|Ogni M|最新の Mac はすべて WindowServer、Safari、ビデオ、クリエイティブ App で Metal に依存しています。Metal がないと本物の Mac とは大きくかけ離れた体験になります。
+354|Verifi|GPU がお使いの macOS バージョンでサポートされていることを確認してください（「検出された GPU」チェックを参照）。
+355|Per iG|Intel iGPU の場合は DeviceProperties に正しい AAPL,ig-platform-id を設定し、WhateverGreen を読み込んでください。
+356|Per GP|AMD GPU の場合は -wegnoegpu や SSDT で無効化されていないこと、BIOS が誤って iGPU をプライマリに強制していないことを確認してください。
+357|Le GPU|最新の NVIDIA GPU にはドライバがありません：対応する AMD GPU が必要です。
+358|Un fra|誤ったフレームバッファは画面が真っ暗になる原因になります：テスト用 EFI を入れた USB メモリで変更を試してください。
+359|Memori|ビデオメモリ（VRAM）
+360|≥ 1536|≥ 1536 MB（iGPU）またはカード本来の VRAM
+361|Quanti|妥当な VRAM 容量です。
+362|VRAM d|VRAM が数 MB しかありません：フレームバッファが初期化されていない（アクセラレーションなし）場合に典型的です。
+363|Una VR|VRAM が 3〜7 MB の場合、macOS はアクセラレーションのない代替ドライバを使用しています。
+364|Config|Metal のチェックに記載のとおり、フレームバッファ（ig-platform-id）または dGPU のパラメータを設定してください。
+365|Per iG|BIOS の DVMT が少ない iGPU では framebuffer-stolenmem/fbmem を使うか、DVMT Pre-Allocated を 64 MB に設定してください。
+366|nessun|なし
+367|Decodi|ハードウェアビデオデコード（H.264 / HEVC）
+368|H.264 |H.264 と HEVC をアクセラレーション
+369|La rip|本物の Mac と同様に、ビデオ再生はハードウェアでアクセラレーションされています。
+370|La dec|ビデオデコードが（完全には）アクセラレーションされていません：再生がカクつき、CPU 負荷が高く、DRM（Apple TV+、Safari の Netflix）が利用できません。
+371|Su un |Mac ではビデオデコードがハードウェアで行われます：4K HDR でも低消費電力で滑らかに再生できます。
+372|Con iM|iMac19,1/20,x では iGPU をヘッドレスモードで有効にしたままにしてください（Quick Sync）。
+373|Con iM|iMacPro1,1/MacPro7,1 ではデコードを AMD GPU が担当します：有効でサポートされていることを確認してください。
+374|Contro|変更後に VideoProc または `VDADecoderChecker` で確認してください。
+375|Codifi|ハードウェアビデオエンコード
+376|Encode|H.264 と HEVC のハードウェアエンコーダ
+377|Encode|ハードウェアエンコーダを利用できます（ビデオ書き出し、AirPlay、Sidecar、FaceTime）。
+378|Encode|ハードウェアエンコーダがありません：ビデオの書き出しが遅く、Sidecar や Mac への AirPlay などの機能が動作しないことがあります。
+379|Sideca|Sidecar、AirPlay、Final Cut/iMovie での書き出しは GPU のハードウェアエンコーダを使用します。
+380|Assicu|iGPU（Quick Sync）または AMD GPU が正しい SMBIOS で有効になっていることを確認してください。
+381|Verifi|Quick Sync を利用する場合は、SMBIOS が iGPU のないモデルになっていないことを確認してください。
+382|Carica|読み込み済み（%@）
+383|Non ca|未読み込み
+384|Whatev|WhateverGreen が読み込まれていません：フレームバッファ、DRM、コネクタのパッチが適用されません。
+385|Whatev|WhateverGreen はフレームバッファ、コネクタ、DRM を管理します。
+386|Whatev|WhateverGreen は Intel/AMD GPU での黒い画面、コネクタ、DRM、起動の問題を修正します。
+387|Aggiun|WhateverGreen.kext を（Lilu の後に）EFI/OC/Kexts と config.plist ▸ Kernel ▸ Add に追加してください。
+388|GPU ri|検出された GPU
+389|Nessun|GPU なし
+390|Dati G|GPU データを利用できません
+391|Almeno|対応する GPU が 1 つ以上
+392|Nessun|system_profiler と IORegistry のどちらでも GPU が検出されません。
+393|%@: ne|%@：macOS %@ 用の NVIDIA ドライバはありません（サポートは High Sierra/Big Sur で終了）。
+394|%@: %@|%@：%@ には macOS のドライバがありません。
+395|%@: ne|%@：Metal のサポートが報告されていません。
+396|%@: le|%@：第 11 世代以降の iGPU はサポートされていません（無効にするか無視してください）。
+397|%@: Sk|%@：Skylake は macOS 13 以降でサポートされていません。Kaby Lake として偽装する必要があります（device-id 0x591B）。
+398|%@: ne|%@：Metal のサポートがありません（フレームバッファが未設定？）。
+399|GPU ri|検出された GPU と macOS の対応状況
+400|GPU In|macOS %@ がネイティブに対応する Intel/AMD GPU
+401|Tutte |検出されたすべての GPU にネイティブドライバと Metal のサポートがあります。
+402|Una GP|ドライバのない GPU は何もアクセラレーションせず、無効にしないとスリープを妨げたりカーネルパニックを起こしたりします。
+403|Disatt|サポートされていない GPU を無効にしてください：boot-arg -wegnoegpu（すべての dGPU）または特定の GPU には SSDT/DeviceProperties の disable-gpu-control。
+404|Per Sk|macOS 13 以降の Skylake では：DeviceProperties ▸ IGPU ▸ device-id = <1B590000> と Kaby Lake の AAPL,ig-platform-id。
+405|Valuta|完全な互換性のため、AMD Polaris、Vega、Navi 10、Navi 21/22/23 の GPU を検討してください。
+406|Frameb|Intel iGPU のフレームバッファ
+407|Nessun|Intel iGPU なし
+408|Nessun|PCI バス上に有効な Intel iGPU がありません。
+409| (head| （ヘッドレス：計算処理と Quick Sync に iGPU を使用）
+410| (con | （コネクタあり）
+411|Frameb|ig-platform-id %@%@ で Intel フレームバッファが読み込まれています。
+412| I dis| ディスプレイは iGPU に接続されているため、コネクタ付きのフレームバッファが正しい選択です。
+413|iGPU n|この世代の iGPU は macOS でサポートされていません。
+414|Nessun|Intel フレームバッファの kext が読み込まれていません：iGPU はアクセラレーションされていません。
+415|ig-pla|ig-platform-id が未設定です：macOS は既定のフレームバッファを使いますが、コネクタや VRAM に最適でないことが多いです。
+416|Frameb|ヘッドレスのフレームバッファですが、ディスプレイが iGPU に接続されています：マザーボードの映像出力が正しく動作しません。
+417|Con un|dGPU がディスプレイを駆動する場合、iMac では競合と電力の無駄を避けるため、iGPU はヘッドレス（コネクタなし）のフレームバッファを使うべきです。
+418|ig-pla|=
+419|Frameb|ヘッドレスのフレームバッファ（ディスプレイは dGPU）
+420|Frameb|コネクタ付きのフレームバッファ（ディスプレイは iGPU）
+421|Il fra|フレームバッファはコネクタ、VRAM、iGPU の役割を決めます。本物の iMac では iGPU は有効ですがディスプレイを持たず（ヘッドレス）、Quick Sync を提供します。
+422|Scegli|Dortania ガイドからお使いの世代の ig-platform-id を選んでください：ディスプレイが dGPU ならヘッドレス、マザーボードの出力を使うならコネクタ付き。
+423|Impost|DeviceProperties ▸ Add ▸ PciRoot(0x0)/Pci(0x2,0x0) に値を設定してください。
+424|Se un |動作しないコネクタがある場合は、WhateverGreen のコネクタパッチ（framebuffer-conX-*）を使用してください。
+425|Un ig-|誤った ig-platform-id は画面が真っ暗になる原因になります：バックアップ EFI を用意してください。
+426|Displa|ディスプレイとコネクタ
+427|Nessun|ディスプレイの報告なし
+428|Nessun|GPU にディスプレイが接続されていません（ヘッドレスシステムまたはリモートアクセス）。
+429|Risolu|ネイティブ解像度とリフレッシュレート ≥ 60 Hz
+430|I disp|ディスプレイは想定どおりの解像度とリフレッシュレートで動作しています。
+431|Un dis|4K/5K ディスプレイが 30 Hz で動作しています：パッチされていない HDMI 1.4 コネクタや不適切なケーブル／ポートに典型的です。
+432|Un Mac|本物の Mac は 4K/5K ディスプレイを 60 Hz で駆動します。30 Hz では画面の動きが鈍く感じられます。
+433|Usa Di|できるだけ DisplayPort を使用してください。
+434|Per HD|iGPU で HDMI 2.0 を使うには：enable-hdmi20 = <01000000> と HDMI タイプのコネクタ（00080000）。
+435|Verifi|ケーブルとポートを確認してください（マザーボードの出力には HDMI 1.4 のものがあります）。
+436|GPU sc|不明な GPU
+437|%@ GPU|%@ GPU %@（ドライバなし）
+438|Kext d|サードパーティ kext（インデックス · バンドル ID · バージョン）
+439|Firmwa|Apple ファームウェア
+440|Nessun|サードパーティのブートローダは検出されません。
+441|Non id|特定できません
+442|OpenCo|最新の OpenCore
+443|Il boo|ブートローダが NVRAM にバージョンを公開していません（OpenCore では Misc ▸ Boot ▸ ExposeSensitiveData のビット 0x2 を有効にしてください）。
+444|Clover|Clover もまだ使えますが、現在の標準は OpenCore です：よりクリーンなインジェクション、Apple Secure Boot、新しい macOS バージョンへの対応。
+445|Firma |Clover の署名を検出
+446|Le nuo|新しい macOS バージョンは、ほぼ OpenCore でのみテストと文書化が行われています。
+447|Pianif|Dortania ガイドに従い、テスト用 USB メモリから始めて OpenCore への移行を計画してください。
+448|La mig|移行には構成の作り直しが必要です：新しい EFI の動作が確認できるまで、動作中の EFI を上書きしないでください。
+449|OpenCo|OpenCore は NVRAM にバージョンを公開しています。
+450|La bui|OpenCore のビルドは %@ か月前のものです：新しい macOS バージョンでは OpenCore と kext の更新が必要になる場合があります。
+451|Build |比較的新しい OpenCore ビルド（%@ か月）。
+452| Stai | DEBUG ビルドを使用しています：診断には便利ですが、日常使用では遅く、出力も冗長です。
+453|OpenCo|最新の OpenCore RELEASE
+454|OpenCo|OpenCore と acidanthera の kext は、新しい macOS への対応とバグ修正のため毎月更新されます。
+455|Scaric|OpenCore と kext（Lilu、VirtualSMC、WhateverGreen、AppleALC）の最新リリースをダウンロードしてください。
+456|Sostit|BOOTx64.efi、OpenCore.efi、ドライバ、kext を置き換え、その後 config.plist に対して `ocvalidate` を実行してください。
+457|Prova |まず USB メモリから新しい EFI を試してください。
+458|Aggior|OpenCore を更新すると config.plist に新しいキーが必要になる場合があります：必ず ocvalidate を使い、以前の EFI を残してください。
+459|(vuoti|（空）
+460|Nessun|標準の Mac と同様に、boot-args は設定されていません。
+461|aggira|互換性チェックを回避します：OTA アップデートが表示されない場合があります
+462|forza |まだサポートされていない macOS バージョンで Lilu プラグインを強制します
+463|forza |サポートされていないバージョンで Lilu を強制します
+464|forza |サポートされていないバージョンで WhateverGreen を強制します
+465|forza |サポートされていないバージョンで AppleALC を強制します
+466|disatt|iGPU の GuC ファームウェアを無効にします（回避策）
+467|disatt|NVIDIA ドライバを無効にします
+468|disatt|ディスクリート GPU を無効にします
+469|-v: av|-v：詳細起動（診断時のみ有用）
+470|debug=|debug=…：カーネルのデバッグオプションが有効
+471|Solo a|ハードウェアに必要な引数のみ（例：alcid=、agdpmod=）
+472|Nessun|危険な boot-args やデバッグ用の boot-args はありません。
+473|I flag|ベータ版や互換性のフラグは実際の非互換を隠し、アップデート後にカーネルパニックを起こすことがあります。
+474|Aggior|-lilubetaall を使う代わりに Lilu とそのプラグインを更新してください。
+475|Rimuov|システムが安定したら -v と debug= を削除してください。
+476|Modifi|boot-args は NVRAM ▸ Add ▸ 7C436110-AB2A-4BBB-A880-FE41995C9F82 ▸ boot-args で編集してください。
+477|Kext c|読み込まれている kext
+478|Elenco|一覧を利用できません
+479|Imposs|kext の一覧を読み取れません（kmutil/kextstat を利用できません）。
+480|%@ %@ |%@ %@（推奨 ≥ %@）
+481|Kext d|サードパーティ kext
+482|%@ kex|%@ 個の kext を読み込み済み、うちサードパーティ %@ 個
+483|Kext e|必須の kext が最新
+484|Nessun|既知のサードパーティ kext はありません。
+485|Kext n|既知の kext：
+486|Kext d|古い kext：
+487|Kext v|古い kext は macOS アップデート後のカーネルパニックの最も一般的な原因です。
+488|Aggior|GitHub の acidanthera 公式リリースから kext を更新してください。
+489|Mantie|Lilu は常にプラグインと一緒に最新に保ってください。
+490|Kext e|必須の kext
+491|Lilu e|Lilu と VirtualSMC あり
+492|Mancan|不足：%@
+493|Lilu +|=
+494|La bas|acidanthera の基盤（Lilu + VirtualSMC）が読み込まれています。
+495|Mancan|最新の Hackintosh に必須の kext が不足しています。
+496|Virtua|VirtualSMC は Apple の SMC コントローラ（センサー、電源管理、システムキー）をエミュレートします。Lilu はパッチ用プラグインの基盤です。
+497|Aggiun|config.plist ▸ Kernel ▸ Add の最初の kext として Lilu.kext と VirtualSMC.kext を追加してください。
+498|FakeSM|FakeSMC と VirtualSMC が同時に読み込まれています：競合する 2 つの SMC エミュレータです。
+499|Airpor|AirportItlwm と itlwm が同時に読み込まれています：どちらか一方だけを使用してください。
+500|VoodooH|VoodooHDA と AppleALC が同時に読み込まれています：オーディオコントローラで競合します。
+501|USBInj|USBInjectAll は廃止されています：専用の USB マップ（USBToolBox/USBMap）に置き換えてください。
+502|NullCP|NullCPUPowerManagement は CPU の電源管理を無効にします。
+503|%@ ris|%@ が複数回読み込まれています。
+504|Confli|競合と重複
+505|Nessun|既知の競合なし
+506|Nessun|競合なし
+507|Non so|競合する kext は見つかりませんでした。
+508|Sono p|競合する kext があります：カーネルパニックや機能不全のリスクがあります。
+509|Due dr|同じハードウェア用の 2 つのドライバがリソースを奪い合います：カーネルパニック、音が出ない、Wi-Fi が不安定。
+510|Rimuov|重複した kext を EFI/OC/Kexts と config.plist の Kernel ▸ Add セクションから削除してください。
+511|Contro|/Library/Extensions にコピーがないことを確認してください。
+512|Esegui|変更後に ocvalidate を実行してください。
+513|Rimuov|誤った kext を削除すると起動できなくなる場合があります：EFI をバックアップしてください。
+514|Ordine|読み込み順序（Lilu）
+515|Lilu n|Lilu が読み込まれていません
+516|Contro|このチェックは Lilu がある場合のみ該当します。
+517|Lilu i|Lilu インデックス %@
+518|; prim|；Lilu より前：
+519|Lilu c|Lilu がプラグインより先に読み込み済み
+520|Lilu è|必要どおり、Lilu はプラグインより先に読み込まれています。
+521|Alcuni|一部のプラグインが Lilu より先に読み込まれています：パッチが適用されない場合があります。
+522|I plug|Lilu のプラグインは Lilu の起動時にパッチを登録します：先に読み込まれると動作しない場合があります。
+523|In con|config.plist ▸ Kernel ▸ Add で Lilu.kext を先頭に置き、その後に VirtualSMC と他のプラグインを置いてください。
+524|(tabel|（テーブルは公開されていません）
+525|Tabell|テーブル：%@\nSSDT の OEM Table ID：%@
+526|Tabell|読み込まれている ACPI テーブル
+527|Non di|利用できません
+528|%@ tab|%@ 個のテーブル、%@ 個の SSDT
+529|SSDT n|必要な SSDT、重複なし
+530|Nessun|重複した SSDT はありません（OEM Table ID の基本的な分析）。
+531|SSDT c|同じ OEM Table ID の SSDT が複数回読み込まれています：%@。
+532|Una SS|2 回挿入された SSDT は同じ ACPI オブジェクトを定義します：ACPI エラー、カーネルパニック、不安定なスリープの原因になります。
+533|Contro|config.plist ▸ ACPI ▸ Add を確認してください：各 SSDT は 1 回だけ記載する必要があります。
+534|Rimuov|お使いのマザーボード用ではない汎用の SSDT（例：他のガイドのもの）を削除してください。
+535|Dispos|主要な ACPI デバイス
+536|Piano |IOACPIPlane を読み取れません
+537|Sistem|Hackintosh ではありません
+538|Analis|ACPI デバイスの分析は該当しません。
+539|EC (em|EC（デスクトップで macOS 10.15 以降が必要とする偽の組み込みコントローラ）
+540|EC/EC0|EC/EC0（組み込みコントローラ）
+541|USBX (|USBX（USB 電源プロパティ）
+542|PMCR (|PMCR（300 シリーズチップセットの NVRAM。Z390/400 シリーズでは無視可）
+543|RTC (p|RTC（AWAC のみ存在：SSDT-AWAC/RTC0 が必要）
+544|PNLF (|PNLF（輝度調整）
+545|EC, US|EC、USBX、必要なデバイスあり
+546|Mancan|不足：
+547|I disp|macOS が想定する ACPI デバイスが存在します。
+548|Alcuni|Mac に典型的な ACPI デバイスの一部がありません：USB、スリープ、時計、NVRAM で問題が起こる可能性があります。
+549|ioreg |ioreg -p IOACPIPlane（デバイス名）
+550|macOS |macOS は Mac に存在する特定の ACPI デバイスを前提としています：それらがないと USB、スリープ、システムクロックが動作しないことがあります。
+551|Genera|SSDTTime で SSDT を生成してください（SSDT-EC-USBX、SSDT-AWAC、SSDT-PMC、SSDT-PNLF）。
+552|Copial|EFI/OC/ACPI にコピーし、config.plist ▸ ACPI ▸ Add に追加してください。
+553|Le SSD|SSDT はお使いの DSDT 用に生成する必要があります：他のシステムからコピーした SSDT は ACPI エラーの原因になります。
+554|Samsun|Samsung PM981/PM981a：macOS で頻繁にカーネルパニックが発生します。交換するか無効にしてください
+555|Samsun|Samsung PM991：macOS で安定してサポートされていません
+556|Micron|Micron 2200S：既知の互換性の問題があります
+557|Samsun|Samsung 970 EVO Plus：起動が遅くならないようファームウェア（2B2QEXM7 以降）を更新してください
+558|(nessu|（ディスクなし）
+559|Nessun|NVMe/SATA ディスクの報告なし
+560|system|system_profiler は NVMe または SATA ディスクを返しませんでした（USB/Thunderbolt ディスクの可能性があります）。
+561|Stato |健康状態（SMART）
+562|Verifi|すべてのディスクで確認済み
+563|Stato |すべてのディスクの SMART 状態は確認できません。
+564|SMART |すべてのディスクで SMART を確認しました。
+565|Uno o |1 台以上のディスクで故障が差し迫っています：直ちにバックアップしてください。
+566|Un dis|SMART エラーのあるディスクはいつでもデータを失う可能性があります。
+567|Esegui|今すぐ完全なバックアップ（Time Machine）を作成してください。
+568|Sostit|警告の出たディスクを交換してください。
+569|attivo|有効
+570|non at|無効
+571|Nessun|SSD なし
+572|TRIM a|すべての SSD で TRIM 有効
+573|Nessun|SSD がないか TRIM データが不完全です。
+574|TRIM a|すべての SSD で TRIM が有効です。
+575|TRIM d|少なくとも 1 台の SSD で TRIM が無効です。
+576|Su un |Mac では Apple の SSD は常に TRIM が有効です。TRIM がないと書き込みが遅くなり、消耗が増えます。
+577|Per SS|サードパーティの SATA SSD では `sudo trimforce enable` を実行して再起動してください。
+578|Per NV|NVMe では TRIM はネイティブです。ない場合はディスクのファームウェアを確認してください。
+579|Apple |Apple は一部の SSD が TRIM を正しく扱えないと警告しています：最新のバックアップがある場合のみ有効にしてください。
+580|Compat|モデルの互換性
+581|Nessun|問題のあるモデルなし
+582|SSD co|macOS 互換の SSD
+583|Nessun|macOS で既知の問題がある SSD はありません。
+584|Sono p|macOS で既知の問題がある SSD があります。
+585|Alcuni|一部の SSD コントローラは macOS でカーネルパニック、フリーズ、非常に遅い起動を引き起こします。
+586|Sostit|サポートされていないモデルを交換するか、macOS で使わない場合は無効にしてください（SSDT/DeviceProperties）。
+587|Aggior|Samsung Magician で Samsung SSD のファームウェアを更新してください。
+588|Power |NVMe の電源管理（NVMeFix）
+589|NVMeFi|NVMeFix 未読み込み
+590|NVMeFi|サードパーティ NVMe SSD に NVMeFix
+591|Gestio|NVMe の電源管理は最適化されています。
+592|Gli SS|NVMeFix のないサードパーティ NVMe SSD は低電力状態（APST）を使いません：消費電力と温度が上がります。
+593|Gli SS|Apple の SSD は省電力状態をネイティブに管理します。NVMeFix はサードパーティ SSD に同様の動作をもたらします。
+594|Aggiun|NVMeFix.kext を（Lilu の後に）EFI/OC/Kexts と Kernel ▸ Add に追加してください。
+595|Presta|シーケンシャル性能（システムディスク）
+596|Scritt|書き込み %.0f MB/s · 読み出し %.0f MB/s · 4K レイテンシ %.2f ms
+597|Presta|SSD として妥当な性能です。
+598|Presta|性能が低い：HDD、TRIM の欠如、または PCIe リンクの縮小が考えられます。
+599|Benchm|内蔵ベンチマーク（256 MB の一時ファイル、キャッシュ無効）

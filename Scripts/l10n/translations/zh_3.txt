@@ -1,0 +1,311 @@
+600|Il dis|启动磁盘会影响整个系统的响应速度。
+601|Verifi|检查 NVMe 的 PCIe 链路（x4 宽度）和 TRIM。
+602|Usa un|系统宗卷请使用 NVMe SSD。
+603|Presta|顺序读写性能
+604|Misura|无法测量
+605|Test c|测试完成
+606|Imposs|无法在临时文件上完成测试。
+607|Lo SMB|SMBIOS 决定电源管理配置（频率、C 状态）、加载的图形驱动、USB 管理方式以及更新兼容性。与硬件不一致的机型会导致功耗升高以及睡眠和 DRM 问题。
+608|Esegui|编辑 config.plist 之前，先将 EFI 分区备份到 U 盘。
+609|In con|在 config.plist ▸ PlatformInfo ▸ Generic 中，将 SystemProductName 设为推荐机型之一：%@。
+610|Genera|生成与新机型一致的新 SystemSerialNumber、MLB 和 SystemUUID（例如使用 GenSMBIOS），并确认该序列号在 checkcoverage.apple.com 上“无效”。
+611|Se cam|如果在设置 Apple 服务后更换机型，请在重新启动前退出 iCloud/iMessage。
+612|Cambia|更改 SMBIOS 会改变本机在 Apple 服务中的身份：请准备一份可用的备份 EFI。
+613|Il mod|声明的机型属于 Apple 芯片，但 CPU 是 x86：更新、驱动和电源管理都无法正常工作。
+614|Il sis|系统没有黑苹果的迹象：SMBIOS 是 Mac 原装的。
+615|questa|此 CPU
+616|(porta|（笔记本电脑）
+617|(deskt|（台式机）
+618|Il mod|该 SMBIOS 机型属于为 %@ %@ 推荐的机型。
+619|Lo SMB|SMBIOS 是%@的，但硬件是%@：电池、背光和电源管理将无法像在 Mac 上那样处理。
+620|Il mod|该机型不在与检测到的硬件最匹配的机型之列（%@）。可以使用，但电源和图形配置并不理想。
+621|Suppor|macOS 对该机型的官方支持
+622|%@ su |%@（macOS %@）
+623|Modell|官方支持的机型
+624|Tabell|此 macOS 版本没有可用的兼容性表。
+625|Modell|macOS %@ 官方支持的机型
+626|Apple |Apple 在已安装的版本上官方支持此机型：可定期获得 OTA 更新。
+627|Questo|macOS %@ 未官方支持此机型：需要变通方法（RestrictEvents、-no_compat_check），更新可能不会出现或需要完整安装器。
+628|Un Mac|真实 Mac 通过“软件更新”获得增量更新。对于不受支持的机型，更新可能失败或以完整安装器的形式提供。
+629|Valuta|请考虑选择受支持且与你的 CPU 一致的 SMBIOS（参见“SMBIOS 机型”检查项）。
+630|In alt|或者，使用 RestrictEvents 配合 revpatch=sbvm，在保留当前机型的同时接收更新。
+631|Coeren|SMBIOS ↔ GPU 一致性
+632|Contro|此检查适用于使用 Intel CPU 的黑苹果。
+633|La com|已启用 GPU 的组合与机型 %@ 一致。
+634|GPU at|已启用的 GPU 与真实 Mac 一致
+635|Solo G|仅 AMD 独立 GPU（真实的 %@ 没有 iGPU）
+636|%@ ric|%@ 需要一块可正常工作的 AMD 独立 GPU：没有它就无法使用图形加速。
+637|Con %@|使用 %@ 时不应启用 Intel iGPU：真实 Mac 没有 iGPU，它可能导致 DRM 和睡眠冲突。
+638|iGPU I|Intel iGPU 作为主 GPU
+639|%@ è u|%@ 是仅有 iGPU 的机型，但系统中存在独立 GPU：dGPU 的电源管理和视频解码都不理想。
+640|dGPU A|AMD dGPU 驱动显示器 + 无头 Intel iGPU（Quick Sync）
+641|%@ non|%@ 在此 macOS 版本中既没有驱动也不支持 Metal：真实的 %@ 使用 AMD dGPU。该显卡会持续通电却不被使用，显示器必须连接到 iGPU。
+642|%@ su |在真实 Mac 上，%@ 使用 iGPU 处理 Quick Sync/DRM。如果没有 iGPU（F 系列 CPU 或已禁用 iGPU），请考虑 iMacPro1,1 或 MacPro7,1。
+643|Nessun|未检测到 GPU
+644| (senz| （不支持 Metal）
+645|macOS |macOS 根据机型选择驱动、视频解码（VideoToolbox）、DRM 和电源管理。GPU 与 SMBIOS 组合不一致会导致视频无法播放（Netflix/Apple TV+）、功耗高和睡眠不稳定。
+646|Allinea|使 SMBIOS 与实际的 GPU 配置保持一致（参见“SMBIOS 机型”检查项中推荐的 SMBIOS）。
+647|Con dG|使用 AMD dGPU + iMac19,1/20,x 时，请为 iGPU 使用无头 ig-platform-id（例如 Coffee Lake 使用 0x3E980003）。
+648|Con iM|使用 iMacPro1,1/MacPro7,1 时，请在 BIOS 中禁用 iGPU 或不要注入帧缓冲。
+649|GPU NV|Pascal 及更新的 NVIDIA GPU 没有驱动：请更换为受支持的 AMD 显卡或将其禁用（boot-arg -wegnoegpu 或 DeviceProperties 中的 disable-gpu），并使用带接口帧缓冲的 iGPU。
+650|Un ig-|错误的 ig-platform-id 可能导致黑屏：请保留一份备份 EFI。
+651|Numero|序列号
+652|Assent|缺失
+653|12 car|12 位大写字母和数字，与机型一致
+654|Il ser|序列号为空或是占位值：iCloud、iMessage、FaceTime 和 App Store 将无法可靠工作。
+655|Il for|序列号格式有效（仅格式检查，未经 Apple 验证）。
+656|Il for|序列号格式与真实 Mac 不符。
+657|I serv|Apple 服务（iCloud、iMessage、FaceTime、App Store）通过序列号、MLB、ROM 和 UUID 识别本机。
+658|Genera|使用 GenSMBIOS 为所用机型生成一套完整的 SMBIOS。
+659|Inseri|在 PlatformInfo ▸ Generic 中填入 SystemSerialNumber、MLB 和 SystemUUID。
+660|Verifi|在 checkcoverage.apple.com 上确认序列号“无效”（以免使用真实 Mac 的序列号）。
+661|Non us|切勿使用现有 Mac 的序列号：可能导致 Apple 账户被封锁。
+662|MLB (M|MLB（主逻辑板）
+663|Non es|未在 NVRAM 中公开
+664|13 o 1|13 或 17 个字符，与序列号一致
+665|La var|无法从 NVRAM 读取 MLB 变量：iMessage/FaceTime 可能无法激活。
+666|La MLB|MLB 长度有效。
+667|La MLB|MLB 长度异常。
+668|La MLB|MLB 是 Apple 用于激活 iMessage 和 FaceTime 的标识符之一。
+669|Impost|将 PlatformInfo ▸ Generic ▸ MLB 设为与序列号一同生成的值（GenSMBIOS）。
+670|Assicu|确认已启用 PlatformInfo ▸ UpdateNVRAM。
+671|La ROM|无法从 NVRAM 读取 ROM。
+672|La ROM|ROM 为空或长度异常（应为 6 字节）。
+673|La ROM|ROM 有效，但与 en0 的 MAC 地址不一致，而在真实 Mac 上二者应一致。
+674|La ROM|ROM 与 en0 接口的 MAC 地址一致，与真实 Mac 相同。
+675|ROM ↔ |ROM ↔ en0 MAC 地址
+676|6 byte|6 字节，与 en0 的 MAC 地址相同
+677|ROM (N|ROM（NVRAM）与 ifconfig en0
+678|Apple |Apple 使用 ROM 识别 Mac。与内置网卡 MAC 一致的 ROM 可减少服务激活问题。
+679|Impost|将 PlatformInfo ▸ Generic ▸ ROM 设为 en0 MAC 地址的 6 个字节（不含冒号）。
+680|UUID d|系统 UUID
+681|UUID u|已生成唯一 UUID
+682|L'UUID|UUID 是固件默认值：可能有多台机器共用。
+683|UUID u|存在唯一 UUID。
+684|Un UUI|重复或占位的 UUID 可能会干扰 iCloud 和同步服务。
+685|Genera|使用 `uuidgen` 生成 SystemUUID，并填入 PlatformInfo ▸ Generic ▸ SystemUUID。
+686|System|系统完整性保护（SIP）
+687|%@ (cs|=
+688|attivo|已启用（csr-active-config 00000000）
+689|SIP è |SIP 已启用，与原装 Mac 相同。
+690|SIP è |SIP 已停用或部分停用：系统更容易受到攻击，部分更新可能失败或以完整安装器的形式提供。
+691|Su un |在真实 Mac 上，SIP 保护系统文件和 kext。只有特定补丁（例如用于旧 GPU 的 OCLP）才需要停用它。
+692|Se non|如果不使用根补丁（OCLP），请在 NVRAM ▸ Add ▸ 7C436110-… 中将 csr-active-config 设为 00000000
+693|Aggiun|同时将 csr-active-config 添加到 NVRAM ▸ Delete 以强制使用新值，然后重新启动。
+694|Se usi|如果你使用 OpenCore Legacy Patcher 的根补丁，重新启用 SIP 可能会使其失效。
+695|AppleM|=
+696|Disatt|已通过 boot-args 停用/绕过
+697|Attiva|已启用
+698|AMFI è|AMFI 已停用：部分 App（例如带有 entitlements 或使用相机/麦克风的）可能出现异常。
+699|AMFI a|AMFI 已启用，与真实 Mac 相同。
+700|(vuoto|（空）
+701|AMFI v|AMFI 负责验证代码签名；停用它会降低安全性，并破坏部分 App 的权限。
+702|Rimuov|从 boot-args 中移除 amfi_get_out_of_my_way / amfi=0x80，除非根补丁（OCLP）需要它。
+703|Apple |Apple 安全启动（仅供参考）
+704|Secure|SecureBootModel 为 Default 或一致的机型
+705|Lo sta|在黑苹果上无法可靠获取 Apple 安全启动的状态：请检查 config.plist ▸ Misc ▸ Security ▸ SecureBootModel（推荐 Default）。
+706|Variab|安全启动变量
+707|(nessu|（未发布变量）
+708|Attivo|开
+709|Disatt|关
+710|Il dis|系统磁盘已加密，与现代 Mac 相同。
+711|FileVa|文件保险箱未开启：静态数据未加密。
+712|Su un |在真实 Mac 上推荐使用文件保险箱，且完全受支持。在黑苹果上需要在 OpenCore 中配置一些驱动/quirk。
+713|Verifi|在 OpenCore 中检查：UEFI ▸ ProtocolOverrides ▸ FirmwareVolume = true，UEFI ▸ Output ▸ ProvideConsoleGop = true。
+714|Attiva|在“系统设置 ▸ 隐私与安全性”中开启文件保险箱。
+715|Prima |开启文件保险箱之前，请确认可以用备份 EFI 启动，并妥善保管恢复密钥。
+716|nessun|无
+717|%@ var|%@ 个变量；典型的持久变量：%@
+718|Non le|无法读取
+719|NVRAM |具有持久系统变量的原生 NVRAM
+720|La NVR|NVRAM 可读，且包含 macOS 在使用中写入的变量：说明 NVRAM 工作正常。
+721|La NVR|NVRAM 中没有 macOS 通常会保存的变量：可能是模拟的或不持久（音量、启动磁盘和语言不会被记住）。
+722|Chiavi|存在的典型键：
+723|Su un |在 Mac 上，NVRAM 保存启动磁盘、音量、语言和安全设置。没有持久 NVRAM，启动行为将变得不可预测。
+724|Verifi|执行 Dortania 指南中的 NVRAM 测试：设置 `sudo nvram myvar=test`，重新启动后用 `nvram myvar` 检查。
+725|Su chi|300 系列芯片组通常需要 SSDT-PMC；或者考虑使用模拟 NVRAM。
+726|USB 2 |USB 2（A 型）
+727|USB 3 |USB 3（A 型）
+728|Type-C|C 型，仅 USB2
+729|Type-C|C 型，带切换器
+730|Type-C|C 型，无切换器
+731|Intern|内部
+732|Tipo %|类型 %@
+733|Non di|未声明
+734|ioreg |=
+735|Contro|XHCI 控制器与端口
+736|(nessu|（无 XHCI 控制器）
+737|Contro|USB 控制器
+738|Nessun|未检测到 XHCI 控制器
+739|Almeno|至少一个 XHCI 控制器
+740|Imposs|无法从 IORegistry 读取 USB 控制器。
+741|Contro|USB 控制器与端口
+742|%@ con|%@ 个控制器，公开 %@ 个端口，使用中 %@ 个
+743|Solo l|仅物理存在的端口
+744|Invent|每个控制器向 macOS 公开的端口清单。
+745|Limite|每个控制器 15 个端口的限制
+746|≤ 15 p|每个控制器 ≤ 15 个端口
+747|Nessun|没有控制器超出 macOS 规定的 15 个端口限制。
+748|Uno o |一个或多个控制器公开了超过 15 个端口：端口限制补丁（XhciPortLimit）处于启用状态，它在 macOS 11.3+ 上不稳定，会导致端口丢失以及睡眠和唤醒异常。
+749|USBInj|USBInjectAll 注入了所有可能的端口而非真实端口：没有专用映射。
+750|%@ por|%@ 个端口未声明 UsbConnector：可能没有 USB 映射（或 ACPI 映射不完整）。
+751|Tutte |所有端口都已声明接口类型
+752| (mapp| （映射 %@）。
+753| (mapp| （无代码或 ACPI 映射：仅注入型 kext 不会出现在已加载 kext 列表中）。
+754|USBInj|已加载 USBInjectAll
+755|Porte |已声明的端口
+756|Porte |未声明的端口：
+757|Mappa |专用 USB 映射（USBToolBox + UTBMap 或 USBMap）
+758|Tipi d|接口类型
+759|Coeren|一致
+760|Porte |被标记为 USB2 的 SuperSpeed 端口：
+761|SSxx =|SSxx = USB3（3）或 C 型（9/10）；对应的 HSxx = 与 SS 类型相同
+762|Il tip|声明的接口类型与端口速度一致。
+763|Alcune|部分 USB3 端口被声明为 USB2：速度降低且供电不正确。
+764|macOS |macOS 根据接口类型处理端口速度、供电和睡眠。
+765|Rigene|使用 USBToolBox 重新生成映射，并为每个端口指定正确的类型。
+766|Le por|同一物理接口的 HSxx 和 SSxx 端口必须为相同类型。
+767|Alimen|USB 供电（USBX）
+768|USBX p|USBX 存在
+769|USBX a|缺少 USBX
+770|Dispos|带电流限制的 USBX 设备
+771|Le pro|USB 供电属性的定义与 Mac 相同。
+772|Senza |没有 USBX，iPhone/iPad 和部分高功耗设备可能无法快速充电。
+773|USBX t|已找到 USBX
+774|USBX n|未找到 USBX
+775|USBX f|USBX 向 macOS 提供每个端口用于充电和睡眠的电流限制。
+776|Genera|使用 SSDTTime 生成 SSDT-EC-USBX，并添加到 ACPI ▸ Add。
+777|Un Mac|真实 Mac 只公开类型正确的物理端口。未映射或超出限制的端口会导致睡眠后立即唤醒、端口失效以及内部蓝牙问题。
+778|Avvia |使用 USBToolBox.kext 和 USBToolBox 工具启动 Windows 或 macOS，以识别物理端口。
+779|Selezi|只选择正在使用的端口（每个控制器最多 15 个）并指定正确的类型，将蓝牙端口标记为 Internal。
+780|Genera|生成 UTBMap.kext，并与 USBToolBox.kext 一起添加到 EFI/OC/Kexts。
+781|Disatt|停用 Kernel ▸ Quirks ▸ XhciPortLimit 并移除 USBInjectAll。
+782|Se esc|如果误排除了键盘/鼠标端口，可能无法操作系统：请保留一份备份 EFI。
+783|Intel |Intel 第 %@ 代
+784|Piatta|acidanthera 插件的补丁平台
+785|Emulaz|Apple SMC 模拟
+786|Patch |图形补丁（iGPU/AMD、DRM、帧缓冲）
+787|Audio |通过 AppleHDA 的原生音频
+788|Sensor|用于 VirtualSMC 的 CPU 传感器
+789|Sensor|用于 VirtualSMC 的风扇传感器
+790|Correz|系统事件/服务修复
+791|Profil|自定义 CPU 电源配置
+792|Power |NVMe 电源管理与兼容性
+793|Wi-Fi |Intel Wi-Fi 作为原生 AirPort
+794|Wi-Fi |Intel Wi-Fi 作为以太网（需要 HeliPort）
+795|Firmwa|Intel 蓝牙固件
+796|Blueto|macOS 12+ 上的第三方蓝牙
+797|Ethern|Intel 以太网
+798|Ethern|Realtek 1 GbE 以太网
+799|Ethern|Realtek 2.5 GbE 以太网
+800|Iniezi|USB 端口注入（已过时）
+801|Emulaz|旧式 SMC 模拟
+802|Audio |非原生音频（AppleALC 的替代方案）
+803|Power |AMD CPU 电源管理
+804|Sblocc|功能解锁（随航、隔空播放到 Mac…）
+805|Suppor|在不支持 AVX2 的 CPU 上支持 Cryptex
+806|4D1EDE|=
+807|Coffee|配置良好的 Coffee Lake
+808|i9-990|i9-9900K，RX 580 + 无头 UHD 630，iMac19,1，较新的 OpenCore，USB 已映射，Broadcom Wi-Fi。
+809|AMD Ry|=
+810|Ryzen |Ryzen 9 5900X，使用 AMD Vanilla 补丁，SMBIOS MacPro7,1，无 iGPU。
+811|Config|有问题的配置
+812|i7-970|i7-9700K 搭配 GTX 1080，FakeSMC + VirtualSMC，USBInjectAll 含 26 个端口，en0 非内置，序列号为占位值。
+813|Portat|Whiskey Lake 笔记本电脑
+814|i7-856|i7-8565U，UHD 620，MacBookPro15,4，Intel Wi-Fi 和蓝牙，macOS 14。
+815|iMac 2|原装 2019 款 iMac
+816|iMac19|搭载 Radeon Pro 580X 的真实 iMac19,1：用于验证正品 Mac 不会被扣分的参照。
+817|Nessun|没有可用数据
+818|Tutti |所有命令都失败，原生 API 也无响应：App 必须仍然可用。
+819|Scenar|未知的演示场景。请从“诊断”菜单中选择一个场景。
+820|Esport|导出失败：%@
+821|Nessun|此模块中没有问题。
+822|Nessun|未执行任何检查。
+823|Questo|此模块尚未运行。
+824|Esegui|运行此模块
+825|Solo p|仅显示问题
+826|Rieseg|重新运行模块
+827|Impatt|影响：%@
+828|Atteso|Mac 上的预期值
+829|Come r|如何修复
+830|Dettag|技术细节
+831|Perché|为何在 Mac 上很重要
+832|Come r|修复方法
+833|Log gr|模块原始日志（%@）
+834|Apple |=
+835|non di|不可用
+836|Apple |Apple Parity Index：%@ / 100
+837|Copiat|已拷贝
+838|Copia|拷贝
+839|Copia |拷贝到剪贴板
+840|Scansi|正在扫描
+841|Esegui|运行完整扫描（⌘R）
+842|Esport|导出报告
+843|Esport|导出诊断报告
+844|Demo ·|演示 ·
+845|Proble|问题与优化
+846|macOS |=
+847|Modali|演示模式：%@
+848| I ris| 结果为模拟数据，与这台电脑无关。
+849|Torna |返回真实系统
+850|The Ha|=
+851|Misura|衡量你的系统在多大程度上表现得像一台真实的 Mac。
+852|La sca|扫描会读取 SMBIOS、电源管理、GPU、kext、ACPI、USB、网络、音频、睡眠和存储。扫描为只读操作：不会对系统或 EFI 分区做任何更改。
+853|Includ|包括磁盘基准测试（256 MB）
+854|Scansi|正在扫描…
+855|Apple |=
+856|Mostra|仅显示：%@
+857|Ultima|上次扫描：%@
+858|Dimens|分数维度
+859|Media |各领域检查项的加权平均（正常 = 100，警告 = 50，严重 = 0）。
+860|Fasi d|扫描阶段
+861|Raccol|正在收集硬件配置…
+862|Ogni m|每个模块都可以单独重新运行。
+863|Priori|首要事项
+864|Vedi t|查看全部（%@）
+865|Sistem|检测到的系统
+866|%@ · %|%@ · %@ 核 / %@ 线程%@
+867|Form f|外形
+868|Portat|笔记本电脑
+869|Deskto|台式机
+870|Rieseg|仅重新运行此模块
+871|Apri d|打开详情
+872|Esport|导出诊断报告
+873|Masche|隐藏敏感数据（序列号、MLB、ROM、UUID、MAC）
+874|Includ|包括检查项的技术依据
+875|Log gr|已排除原始日志。技术依据中可能包含名称和 Wi-Fi 网络。
+876|Includ|包括命令的原始日志
+877|Il rep|报告将包含本机的唯一标识符：请勿公开分享。
+878|Ordina|按严重程度排序（严重优先），再按影响排序，并优先显示关联多个信号的问题。
+879|Esegui|运行扫描以查看检测到的问题。
+880|Dati i|数据不足，无法诊断。
+881|Nessun|未检测到问题：系统表现与 Mac 相同。
+882|Nessun|当前筛选条件下没有问题。
+883|Cerca |搜索问题
+884|Mostra|显示全部
+885|Correl|多个信号的关联
+886|Apri i|打开模块
+887|Cosa n|问题所在
+888|Nascon|隐藏说明
+889|Perché|为何重要以及如何修复
+890|Rileva|检测值
+891|Esempi|示例
+892|Panora|概览
+893|Moduli|模块
+894|Interr|停止
+895|Antepr|预览
+896|Annull|取消
+897|Esport|导出…
+898|Bootlo|引导器
+899|person|自定义
+900|Diagno|诊断
+901|Dashbo|仪表板
+902|Format|格式
+903|connes|连接未知
+904|condiv|共享/未知
+905|Errore|错误
+906|Proces|处理器
+907|Dischi|磁盘
+908|Carica|已加载
+909|No|否
+910|Misura|此检查没有可用的测量数据。

@@ -1,0 +1,300 @@
+300| (da | （通过 boot-arg alcid）
+301|layout|=
+302|layout|已在 DeviceProperties 中设置 layout-id
+303|Nessun|没有 layout-id：AppleALC 使用默认值，而默认值往往与声卡芯片不匹配。
+304|Layout|已设置 layout-id。
+305|Il lay|layout-id 描述声卡芯片引脚的连接方式（输出、麦克风、插孔）。
+306|Impost|在 DeviceProperties 中为 HDEF 控制器设置 layout-id。
+307|Asserz|阻止睡眠的断言
+308|1 asse|1 个活动断言
+309|%@ ass|%@ 个活动断言
+310|Nessun|无阻止性断言
+311|Nessun|系统空闲时没有持续的断言
+312|Al mom|扫描时，以下进程正在阻止睡眠：
+313|Nessun|没有进程阻止睡眠。
+314|Un Mac|Mac 会在设定的时间后进入睡眠。持续的断言（音频服务、共享、App）会让系统保持唤醒并增加功耗。
+315|Identi|使用 `ps -p <pid>` 根据 PID 找到进程，然后关闭或配置相应的 App。
+316|Se il |如果在没有播放音频时 coreaudiod 阻止睡眠，请检查 AppleALC 以及 GPU 的 HDMI/DisplayPort 输出。
+317|Disatt|如果不需要，请关闭屏幕共享/文件共享和“唤醒以供网络访问”。
+318|Cause |唤醒原因
+319|Nessun|无唤醒记录
+320|Risveg|由键盘/鼠标/电源按钮唤醒（UserActivity、PWRB、EC.LidOpen）
+321|I risv|记录的唤醒原因正常。
+322|%@ ris|%@ 次唤醒（共 %@ 次）原因异常（USB/XHC、GPE、未知）：常见于 USB 映射不完整或设备产生 ACPI 事件。
+323|pmset |pmset -g log（Wake/DarkWake 行）
+324|(nessu|（无记录）
+325|Un Mac|Mac 会一直保持睡眠，直到用户将其唤醒。自发唤醒会浪费电能，并可能在恢复时导致内核崩溃。
+326|Comple|完善 USB 映射（参见 USB 端口部分），并将蓝牙端口标记为 Internal。
+327|Disatt|在 BIOS 中禁用 Wake on LAN 和 Wake on USB/PS2，并在需要时将 ErP 从禁用改为启用。
+328|Se il |如果原因是 GPRW/UPRW（立即唤醒），请应用 SSDT-GPRW 或 _PRW→XPRW 补丁。
+329|Esegui|每次更改后运行 `pmset -g log | grep -i \"wake reason\"`。
+330|hibern|hibernatemode %@（台式 Mac 的默认值为 0）
+331|proxim|proximitywake 1（可能因附近的 Apple 设备而唤醒）
+332|standb|standby 1（深度待机在黑苹果上经常无法正常工作）
+333|tcpkee|tcpkeepalive 1（定期 DarkWake）
+334|Impost|睡眠设置（pmset）
+335|hibern|hibernatemode 3（笔记本电脑）
+336|hibern|hibernatemode 0、standby 0（台式机）
+337|portat|笔记本电脑
+338|deskto|台式机
+339|Impost|睡眠设置与%@ Mac 一致。
+340|Ibern|休眠和待机需要 RTC/NVRAM 支持，而这在许多黑苹果上并不可靠：可能导致重新启动而不是唤醒。
+341|Impost|使用显示的命令设置台式 Mac 的典型值（需要管理员密码）。
+342|L'app |本 App 不会做任何更改：只有在你认为合适时，才将命令复制粘贴到“终端”中。
+343|Con tc|设为 tcpkeepalive 0 时，“查找我的 Mac”和部分通知在睡眠期间无法工作。
+344|Scansi|扫描已取消
+345|ioreg |ioreg -l -r -c IOPCIDevice（PCI 设备）
+346|(nessu|（无 Metal 设备）
+347|Accele|Metal 加速
+348|Dispos|默认设备：%@
+349|Nessun|无 Metal 设备
+350|GPU co|支持 Metal 的 GPU
+351|La GPU|GPU 提供 Metal 加速：界面流畅，特效加速，专业 App 可用。
+352|Nessun|没有图形加速：界面由 CPU 绘制，卡顿且功耗上升。许多 App 无法打开。
+353|Ogni M|每台现代 Mac 的 WindowServer、Safari、视频和创意类 App 都依赖 Metal。没有 Metal，体验与真实 Mac 相去甚远。
+354|Verifi|确认你的 macOS 版本支持该 GPU（参见“检测到的 GPU”检查项）。
+355|Per iG|对于 Intel iGPU，请在 DeviceProperties 中设置正确的 AAPL,ig-platform-id 并加载 WhateverGreen。
+356|Per GP|对于 AMD GPU，请确认它未被 -wegnoegpu 或 SSDT 禁用，且 BIOS 没有错误地将 iGPU 强制设为主显卡。
+357|Le GPU|现代 NVIDIA GPU 没有驱动：你需要一块受支持的 AMD GPU。
+358|Un fra|错误的帧缓冲可能导致黑屏：请用带测试 EFI 的 U 盘测试更改。
+359|Memori|显存（VRAM）
+360|≥ 1536|≥ 1536 MB（iGPU）或显卡的实际显存
+361|Quanti|显存容量合理。
+362|VRAM d|显存只有几 MB：常见于帧缓冲未初始化（无加速）。
+363|Una VR|3–7 MB 的显存表示 macOS 正在使用无加速的后备驱动。
+364|Config|按照 Metal 检查项中的说明配置帧缓冲（ig-platform-id）或 dGPU 参数。
+365|Per iG|如果 BIOS 中 iGPU 的 DVMT 较少，请使用 framebuffer-stolenmem/fbmem，或将 DVMT Pre-Allocated 设为 64 MB。
+366|nessun|无
+367|Decodi|硬件视频解码（H.264 / HEVC）
+368|H.264 |H.264 和 HEVC 已加速
+369|La rip|视频播放与真实 Mac 一样由硬件加速。
+370|La dec|视频解码未（完全）加速：播放卡顿、CPU 占用高、DRM（Apple TV+、Safari 中的 Netflix）不可用。
+371|Su un |在 Mac 上视频解码由硬件完成：即使是 4K HDR 也能低功耗流畅播放。
+372|Con iM|使用 iMac19,1/20,x 时，请让 iGPU 以无头模式保持启用（Quick Sync）。
+373|Con iM|使用 iMacPro1,1/MacPro7,1 时，解码由 AMD GPU 负责：请确认它已启用且受支持。
+374|Contro|更改后使用 VideoProc 或 `VDADecoderChecker` 进行检查。
+375|Codifi|硬件视频编码
+376|Encode|H.264 和 HEVC 硬件编码器
+377|Encode|硬件编码器可用（视频导出、隔空播放、随航、FaceTime）。
+378|Encode|缺少硬件编码器：视频导出很慢，随航/隔空播放到 Mac 等功能可能无法使用。
+379|Sideca|随航、隔空播放以及 Final Cut/iMovie 中的导出都使用 GPU 的硬件编码器。
+380|Assicu|确认 iGPU（Quick Sync）或 AMD GPU 已在正确的 SMBIOS 下启用。
+381|Verifi|如果依赖 Quick Sync，请确认 SMBIOS 不是没有 iGPU 的机型。
+382|Carica|已加载（%@）
+383|Non ca|未加载
+384|Whatev|WhateverGreen 未加载：帧缓冲、DRM 和接口补丁未应用。
+385|Whatev|WhateverGreen 负责帧缓冲、接口和 DRM。
+386|Whatev|WhateverGreen 可修复 Intel/AMD GPU 的黑屏、接口、DRM 和启动问题。
+387|Aggiun|将 WhateverGreen.kext（在 Lilu 之后）添加到 EFI/OC/Kexts 和 config.plist ▸ Kernel ▸ Add。
+388|GPU ri|检测到的 GPU
+389|Nessun|无 GPU
+390|Dati G|GPU 数据不可用
+391|Almeno|至少一个受支持的 GPU
+392|Nessun|system_profiler 和 IORegistry 均未检测到 GPU。
+393|%@: ne|%@：没有适用于 macOS %@ 的 NVIDIA 驱动（支持已随 High Sierra/Big Sur 结束）。
+394|%@: %@|%@：%@ 在 macOS 中没有驱动。
+395|%@: ne|%@：未报告 Metal 支持。
+396|%@: le|%@：第 11 代及以后的 iGPU 不受支持（请禁用或忽略）。
+397|%@: Sk|%@：macOS 13+ 不支持 Skylake，必须仿冒为 Kaby Lake（device-id 0x591B）。
+398|%@: ne|%@：不支持 Metal（帧缓冲未配置？）。
+399|GPU ri|检测到的 GPU 及 macOS 支持情况
+400|GPU In|macOS %@ 原生支持的 Intel/AMD GPU
+401|Tutte |所有检测到的 GPU 都有原生驱动并支持 Metal。
+402|Una GP|没有驱动的 GPU 不会提供任何加速，如不禁用还可能阻止睡眠或导致内核崩溃。
+403|Disatt|禁用不受支持的 GPU：使用 boot-arg -wegnoegpu（所有 dGPU），或对单个 GPU 使用 SSDT/DeviceProperties 的 disable-gpu-control。
+404|Per Sk|macOS 13+ 上的 Skylake：DeviceProperties ▸ IGPU ▸ device-id = <1B590000>，并使用 Kaby Lake 的 AAPL,ig-platform-id。
+405|Valuta|如需完全兼容，可考虑 AMD Polaris、Vega、Navi 10 或 Navi 21/22/23 GPU。
+406|Frameb|Intel iGPU 帧缓冲
+407|Nessun|无 Intel iGPU
+408|Nessun|PCI 总线上没有启用的 Intel iGPU。
+409| (head| （无头：iGPU 用于计算和 Quick Sync）
+410| (con | （带接口）
+411|Frameb|已加载 Intel 帧缓冲，ig-platform-id 为 %@%@。
+412| I dis| 显示器连接在 iGPU 上，因此带接口的帧缓冲是正确选择。
+413|iGPU n|macOS 不支持这一代的 iGPU。
+414|Nessun|未加载 Intel 帧缓冲 kext：iGPU 没有加速。
+415|ig-pla|未设置 ig-platform-id：macOS 使用默认帧缓冲，其接口和显存设置往往不理想。
+416|Frameb|帧缓冲为无头模式，但显示器连接在 iGPU 上：主板视频输出将无法正常工作。
+417|Con un|当由 dGPU 驱动显示器时，iMac 上的 iGPU 应使用无头（无接口）帧缓冲，以避免冲突和浪费电能。
+418|ig-pla|=
+419|Frameb|无头帧缓冲（显示器接 dGPU）
+420|Frameb|带接口的帧缓冲（显示器接 iGPU）
+421|Il fra|帧缓冲决定接口、显存和 iGPU 的角色。在真实 iMac 上，iGPU 处于启用状态但不连接显示器（无头），负责提供 Quick Sync。
+422|Scegli|从 Dortania 指南中选择适合你这一代的 ig-platform-id：显示器接 dGPU 时用无头型，使用主板输出时用带接口型。
+423|Impost|在 DeviceProperties ▸ Add ▸ PciRoot(0x0)/Pci(0x2,0x0) 中设置该值。
+424|Se un |如果某个接口无法工作，请使用 WhateverGreen 的接口补丁（framebuffer-conX-*）。
+425|Un ig-|错误的 ig-platform-id 可能导致黑屏：请保留一份备份 EFI。
+426|Displa|显示器与接口
+427|Nessun|未报告显示器
+428|Nessun|GPU 上没有连接显示器（无头系统或远程访问）。
+429|Risolu|原生分辨率且刷新率 ≥ 60 Hz
+430|I disp|显示器以预期的分辨率和刷新率运行。
+431|Un dis|一台 4K/5K 显示器以 30 Hz 运行：常见于未打补丁的 HDMI 1.4 接口或不合适的线缆/端口。
+432|Un Mac|真实 Mac 以 60 Hz 驱动 4K/5K 显示器；30 Hz 会让界面显得迟钝。
+433|Usa Di|尽可能使用 DisplayPort。
+434|Per HD|在 iGPU 上使用 HDMI 2.0：enable-hdmi20 = <01000000>，并使用 HDMI 类型的接口（00080000）。
+435|Verifi|检查线缆和端口（部分主板输出为 HDMI 1.4）。
+436|GPU sc|未知 GPU
+437|%@ GPU|%@ GPU %@（无驱动）
+438|Kext d|第三方 kext（索引 · bundle id · 版本）
+439|Firmwa|Apple 固件
+440|Nessun|未检测到第三方引导器。
+441|Non id|无法识别
+442|OpenCo|较新的 OpenCore
+443|Il boo|引导器未在 NVRAM 中公开其版本（在 OpenCore 中启用 Misc ▸ Boot ▸ ExposeSensitiveData 的 0x2 位）。
+444|Clover|Clover 仍可使用，但 OpenCore 是当前的标准：注入更干净，支持 Apple 安全启动和新版 macOS。
+445|Firma |检测到 Clover 签名
+446|Le nuo|新版 macOS 几乎只在 OpenCore 下进行测试和记录。
+447|Pianif|按照 Dortania 指南规划迁移到 OpenCore，从测试用 U 盘开始。
+448|La mig|迁移需要重新创建配置：在新 EFI 经过验证之前，不要覆盖正常工作的 EFI。
+449|OpenCo|OpenCore 在 NVRAM 中公开其版本。
+450|La bui|OpenCore 版本已有 %@ 个月：较新的 macOS 版本可能需要更新 OpenCore 和 kext。
+451|Build |OpenCore 版本相对较新（%@ 个月）。
+452| Stai | 你正在使用 DEBUG 版本：便于诊断，但日常使用会更慢、输出更多。
+453|OpenCo|最新的 OpenCore RELEASE
+454|OpenCo|OpenCore 和 acidanthera 的 kext 每月更新，以支持新版 macOS 并修复错误。
+455|Scaric|下载最新版本的 OpenCore 和 kext（Lilu、VirtualSMC、WhateverGreen、AppleALC）。
+456|Sostit|替换 BOOTx64.efi、OpenCore.efi、驱动和 kext，然后对 config.plist 运行 `ocvalidate`。
+457|Prova |先用 U 盘测试新的 EFI。
+458|Aggior|更新 OpenCore 可能需要在 config.plist 中添加新键：务必使用 ocvalidate，并保留之前的 EFI。
+459|(vuoti|（空）
+460|Nessun|未设置 boot-args，与标准 Mac 相同。
+461|aggira|绕过兼容性检查：OTA 更新可能不会出现
+462|forza |在尚未支持的 macOS 版本上强制加载 Lilu 插件
+463|forza |在不受支持的版本上强制加载 Lilu
+464|forza |在不受支持的版本上强制加载 WhateverGreen
+465|forza |在不受支持的版本上强制加载 AppleALC
+466|disatt|禁用 iGPU 的 GuC 固件（变通方法）
+467|disatt|禁用 NVIDIA 驱动
+468|disatt|禁用独立 GPU
+469|-v: av|-v：啰嗦模式启动（仅用于诊断）
+470|debug=|debug=…：已启用内核调试选项
+471|Solo a|仅包含硬件所需的参数（如 alcid=、agdpmod=）
+472|Nessun|没有有风险或调试用的 boot-args。
+473|I flag|测试版和兼容性标志会掩盖真正的不兼容问题，并可能在更新后导致内核崩溃。
+474|Aggior|请更新 Lilu 及其插件，而不是使用 -lilubetaall。
+475|Rimuov|系统稳定后，移除 -v 和 debug=。
+476|Modifi|在 NVRAM ▸ Add ▸ 7C436110-AB2A-4BBB-A880-FE41995C9F82 ▸ boot-args 中编辑 boot-args。
+477|Kext c|已加载的 kext
+478|Elenco|列表不可用
+479|Imposs|无法读取 kext 列表（kmutil/kextstat 不可用）。
+480|%@ %@ |%@ %@（建议 ≥ %@）
+481|Kext d|第三方 kext
+482|%@ kex|已加载 %@ 个 kext，其中第三方 %@ 个
+483|Kext e|必需的 kext 均为最新
+484|Nessun|没有已知的第三方 kext。
+485|Kext n|已知的 kext：
+486|Kext d|过时的 kext：
+487|Kext v|旧版 kext 是 macOS 更新后内核崩溃最常见的原因。
+488|Aggior|从 GitHub 上 acidanthera 的官方发布更新 kext。
+489|Mantie|始终让 Lilu 与其插件一起保持最新。
+490|Kext e|必需的 kext
+491|Lilu e|Lilu 和 VirtualSMC 已存在
+492|Mancan|缺失：%@
+493|Lilu +|=
+494|La bas|已加载 acidanthera 基础组件（Lilu + VirtualSMC）。
+495|Mancan|缺少现代黑苹果必需的 kext。
+496|Virtua|VirtualSMC 模拟 Apple 的 SMC 控制器（传感器、电源管理、系统键）；Lilu 是各类补丁插件的基础。
+497|Aggiun|在 config.plist ▸ Kernel ▸ Add 中将 Lilu.kext 和 VirtualSMC.kext 添加为最前面的 kext。
+498|FakeSM|FakeSMC 和 VirtualSMC 同时加载：两个 SMC 模拟器相互冲突。
+499|Airpor|AirportItlwm 和 itlwm 同时加载：只能使用其中一个。
+500|VoodooH|VoodooHDA 和 AppleALC 同时加载：争用音频控制器。
+501|USBInj|USBInjectAll 已过时：请用专用的 USB 映射（USBToolBox/USBMap）替代。
+502|NullCP|NullCPUPowerManagement 会禁用 CPU 电源管理。
+503|%@ ris|%@ 被加载了多次。
+504|Confli|冲突与重复
+505|Nessun|无已知冲突
+506|Nessun|无冲突
+507|Non so|未发现冲突的 kext。
+508|Sono p|存在冲突的 kext：有内核崩溃或功能失效的风险。
+509|Due dr|同一硬件的两个驱动会争用资源：内核崩溃、没有声音、Wi-Fi 不稳定。
+510|Rimuov|从 EFI/OC/Kexts 以及 config.plist 的 Kernel ▸ Add 部分中移除多余的 kext。
+511|Contro|确认 /Library/Extensions 中没有副本。
+512|Esegui|更改后运行 ocvalidate。
+513|Rimuov|移除错误的 kext 可能导致无法启动：请备份 EFI。
+514|Ordine|加载顺序（Lilu）
+515|Lilu n|Lilu 未加载
+516|Contro|此检查仅在使用 Lilu 时适用。
+517|Lilu i|Lilu 索引 %@
+518|; prim|；在 Lilu 之前：
+519|Lilu c|Lilu 在其插件之前加载
+520|Lilu è|Lilu 按要求在插件之前加载。
+521|Alcuni|部分插件在 Lilu 之前加载：补丁可能不会被应用。
+522|I plug|Lilu 插件在 Lilu 启动时注册补丁：如果更早加载，可能无法工作。
+523|In con|在 config.plist ▸ Kernel ▸ Add 中把 Lilu.kext 放在最前面，然后是 VirtualSMC 和其他插件。
+524|(tabel|（表未公开）
+525|Tabell|表：%@\nSSDT 的 OEM Table ID：%@
+526|Tabell|已加载的 ACPI 表
+527|Non di|不可用
+528|%@ tab|%@ 个表，%@ 个 SSDT
+529|SSDT n|必需的 SSDT，无重复
+530|Nessun|没有重复的 SSDT（基于 OEM Table ID 的基本分析）。
+531|SSDT c|相同 OEM Table ID 的 SSDT 被加载多次：%@。
+532|Una SS|被注入两次的 SSDT 会重复定义相同的 ACPI 对象：可能导致 ACPI 错误、内核崩溃或睡眠不稳定。
+533|Contro|检查 config.plist ▸ ACPI ▸ Add：每个 SSDT 只能出现一次。
+534|Rimuov|移除并非为你的主板设计的通用 SSDT（例如来自其他指南的）。
+535|Dispos|关键 ACPI 设备
+536|Piano |无法读取 IOACPIPlane
+537|Sistem|不是黑苹果
+538|Analis|ACPI 设备分析不适用。
+539|EC (em|EC（macOS 10.15+ 在台式机上需要的伪嵌入式控制器）
+540|EC/EC0|EC/EC0（嵌入式控制器）
+541|USBX (|USBX（USB 供电属性）
+542|PMCR (|PMCR（300 系列芯片组上的 NVRAM；Z390/400 系列可忽略）
+543|RTC (p|RTC（仅存在 AWAC：需要 SSDT-AWAC/RTC0）
+544|PNLF (|PNLF（亮度控制）
+545|EC, US|EC、USBX 及所需设备均存在
+546|Mancan|缺失：
+547|I disp|macOS 预期的 ACPI 设备均已存在。
+548|Alcuni|缺少部分 Mac 典型的 ACPI 设备：USB、睡眠、时钟或 NVRAM 可能出现问题。
+549|ioreg |ioreg -p IOACPIPlane（设备名称）
+550|macOS |macOS 预期存在 Mac 上的某些 ACPI 设备：缺少它们时，USB、睡眠或系统时钟可能无法工作。
+551|Genera|使用 SSDTTime 生成 SSDT（SSDT-EC-USBX、SSDT-AWAC、SSDT-PMC、SSDT-PNLF）。
+552|Copial|将它们复制到 EFI/OC/ACPI，并添加到 config.plist ▸ ACPI ▸ Add。
+553|Le SSD|SSDT 必须根据你的 DSDT 生成：从其他系统复制的 SSDT 可能导致 ACPI 错误。
+554|Samsun|Samsung PM981/PM981a：在 macOS 中经常导致内核崩溃，建议更换或禁用
+555|Samsun|Samsung PM991：macOS 无法可靠支持
+556|Micron|Micron 2200S：存在已知的兼容性问题
+557|Samsun|Samsung 970 EVO Plus：请更新固件（2B2QEXM7 或更高版本）以避免启动缓慢
+558|(nessu|（无磁盘）
+559|Nessun|未报告 NVMe/SATA 磁盘
+560|system|system_profiler 未返回 NVMe 或 SATA 磁盘（可能是 USB/雷雳磁盘）。
+561|Stato |健康状态（SMART）
+562|Verifi|所有磁盘均已验证
+563|Stato |无法验证所有磁盘的 SMART 状态。
+564|SMART |所有磁盘的 SMART 均已验证。
+565|Uno o |一个或多个磁盘报告即将发生故障：请立即备份。
+566|Un dis|存在 SMART 错误的磁盘随时可能丢失数据。
+567|Esegui|立即进行完整备份（时间机器）。
+568|Sostit|更换报告问题的磁盘。
+569|attivo|已启用
+570|non at|未启用
+571|Nessun|无 SSD
+572|TRIM a|所有 SSD 均已启用 TRIM
+573|Nessun|没有 SSD 或 TRIM 数据不完整。
+574|TRIM a|所有 SSD 均已启用 TRIM。
+575|TRIM d|至少有一个 SSD 未启用 TRIM。
+576|Su un |在 Mac 上，Apple SSD 始终启用 TRIM；没有 TRIM，写入会变慢，磨损会增加。
+577|Per SS|对于第三方 SATA SSD，请运行 `sudo trimforce enable` 并重新启动。
+578|Per NV|NVMe 原生支持 TRIM；如果缺失，请检查磁盘固件。
+579|Apple |Apple 提醒部分 SSD 无法正确处理 TRIM：请仅在有最近备份的情况下启用。
+580|Compat|机型兼容性
+581|Nessun|没有问题机型
+582|SSD co|与 macOS 兼容的 SSD
+583|Nessun|没有在 macOS 中存在已知问题的 SSD。
+584|Sono p|存在在 macOS 中有已知问题的 SSD。
+585|Alcuni|某些 SSD 主控会在 macOS 中导致内核崩溃、卡死或启动极慢。
+586|Sostit|更换不受支持的型号，或在 macOS 不使用它们时将其禁用（SSDT/DeviceProperties）。
+587|Aggior|使用 Samsung Magician 更新 Samsung SSD 的固件。
+588|Power |NVMe 电源管理（NVMeFix）
+589|NVMeFi|NVMeFix 未加载
+590|NVMeFi|第三方 NVMe SSD 配合 NVMeFix
+591|Gestio|NVMe 电源管理已优化。
+592|Gli SS|没有 NVMeFix 的第三方 NVMe SSD 不会使用低功耗状态（APST）：功耗和温度更高。
+593|Gli SS|Apple SSD 原生管理节能状态；NVMeFix 可为第三方 SSD 带来类似的行为。
+594|Aggiun|将 NVMeFix.kext（在 Lilu 之后）添加到 EFI/OC/Kexts 和 Kernel ▸ Add。
+595|Presta|顺序读写性能（系统磁盘）
+596|Scritt|写入 %.0f MB/s · 读取 %.0f MB/s · 4K 延迟 %.2f ms
+597|Presta|性能符合 SSD 水平。
+598|Presta|性能偏低：可能是机械硬盘、缺少 TRIM 或 PCIe 链路降速。
+599|Benchm|内置基准测试（256 MB 临时文件，禁用缓存）

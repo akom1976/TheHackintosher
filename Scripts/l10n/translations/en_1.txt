@@ -1,0 +1,300 @@
+0|Esegui|Run full scan
+1|Interr|Stop scan
+2|Scenar|Simulated scenario
+3|Sistem|Real system (no simulation)
+4|Dati n|Data not available
+5|Nessun|No response
+6|Dati d|Diagnostic data
+7|Imposs|The module cannot be evaluated without measurements.
+8|Nessun|No Metal acceleration
+9|Power |Native power management not active
+10|Contro|USB controller over the 15-port limit
+11|en0 no|en0 not built-in: Apple services compromised
+12|SMBIOS|SMBIOS incompatible with the hardware
+13|Kext i|Conflicting kexts
+14|Disco |Disk with SMART errors
+15|%@: pu|%@: score capped at %@
+16|JSON (|=
+17|Testo |Text (.txt)
+18|Genera|Generated
+19|Versio|App version
+20|Modell|SMBIOS model
+21|Memori|Memory
+22|Hackin|=
+23|Sì|Yes
+24|No (ne|No (no indication)
+25|Serial|Serial
+26|UUID h|Hardware UUID
+27|# The |# The Hackintosher — Diagnostic report\n\n
+28|> **SI|> **SIMULATION** — scenario %@\n\n
+29||| Dimension | Score | OK | Warning | Critical |\n|---|---|---|---|---|\n
+30|n/d|n/a
+31|\n## S|\n## System\n\n| Field | Value |\n|---|---|\n
+32|\n## P|\n## Issues and optimizations (%@)\n\n
+33|**Cosa|**What's wrong:** %@\n\n**Why it matters on a Mac:** %@\n\n**How to fix it:**\n
+34|\n> Ri|\n> Risk: %@\n
+35|## Det|## Check details\n\n
+36|### %@|### %@\n\n| Status | Check | Detected | Expected | Impact |\n|---|---|---|---|---|\n
+37|<detai|<details><summary>Technical evidence — %@</summary>\n\n
+38|## Log|## Raw logs\n\n
+39|THE HA|THE HACKINTOSHER — DIAGNOSTIC REPORT\n%@\n
+40|SIMULA|SIMULATION — scenario %@\n
+41|\nSIST|\nSYSTEM\n%@\n
+42|\nPROB|\nISSUES AND OPTIMIZATIONS\n%@\n
+43|   Cos|   What's wrong: %@\n   Why it matters: %@\n   How to fix it:\n
+44|   Ese|   Example:\n
+45|   Ris|   Risk: %@\n
+46|\nCONT|\nCHECKS\n%@\n
+47|      |      detected: %@\n
+48|      |      expected: %@\n
+49|      |      evidence (%@) %@:\n
+50|\nLOG |\nRAW LOGS\n%@\n
+51|SMBIOS|SMBIOS incompatible with the GPU configuration
+52|Il mod|Model %@ does not match the active GPUs and hardware video decoding does not work: both problems have the same cause.
+53|macOS |macOS picks the video engine (Quick Sync on the iGPU or UVD/VCN on the AMD GPU) based on the SMBIOS. With the wrong combination videos are decoded by the CPU, power draw rises and protected content (Apple TV+, Netflix in Safari) does not play.
+54|Scegli|Choose the SMBIOS based on your GPUs: iMac19,1/20,x with a headless iGPU + AMD dGPU; iMacPro1,1/MacPro7,1 if there is no iGPU.
+55|Impost|Set a headless framebuffer for the iGPU if the displays are connected to the dGPU.
+56|Riavvi|Reboot and check decoding in the Graphics section of this app.
+57|Cambia|Changing the SMBIOS changes the machine's identity for iCloud: keep a backup EFI.
+58| In pi| In addition, CPU power management is not native, so the CPU runs at high frequencies to draw the interface.
+59|Nessun|No Metal acceleration: choppy interface and high power draw
+60|La GPU|The GPU does not provide Metal acceleration, so WindowServer draws everything with the CPU.
+61|Su un |On a Mac every animation, video and window goes through Metal. Without it the interface is slow, the fans spin more and many apps (Final Cut, Logic, Safari with WebGL) do not work or crash.
+62|Verifi|Check in the Graphics section which GPU is in use and whether it is supported.
+63|iGPU I|Intel iGPU: set the correct AAPL,ig-platform-id in DeviceProperties and make sure WhateverGreen is loaded.
+64|GPU AM|AMD GPU: make sure it is not disabled by -wegnoegpu and that the BIOS has Above 4G Decoding and CSM set as the guide says.
+65|GPU NV|Recent NVIDIA GPUs have no drivers: you need a supported AMD GPU.
+66|Un fra|A wrong framebuffer can cause a black screen: test from a USB stick.
+67|Lo sle|Sleep is blocked or unstable
+68|Ci son|Some processes prevent sleep and the log shows wakes or unusual settings: the system is unlikely to behave like a Mac during sleep.
+69|Uno sl|Reliable sleep reduces power draw and wear; persistent assertions and spontaneous wakes keep the system always on.
+70|Esamin|Review the assertions listed in the «Assertions preventing sleep» check and close the apps responsible.
+71|Contro|Check the wake reasons and the USB map.
+72|Applic|Apply the recommended pmset settings for a desktop.
+73|Porte |Unmapped USB ports cause immediate wakes
+74|La map|The USB map is incomplete or exceeds the 15-port limit, and the log shows wakes caused by the USB controller (XHC).
+75|Su un |On a Mac the USB controller only knows the real ports. Phantom or undeclared ports generate events that wake the system right after sleep.
+76|Crea u|Create a USB map with USBToolBox (max 15 ports per controller, correct types, Bluetooth as Internal).
+77|Disatt|Disable XhciPortLimit and remove USBInjectAll.
+78|Dopo i|After rebooting, put the system to sleep and check with `pmset -g log` that «due to XHC» no longer appears.
+79|Esclud|Excluding the keyboard/mouse port by mistake can make the system unusable: keep a backup EFI.
+80|Power |CPU power management not native and unsuitable SMBIOS
+81|XCPM n|XCPM is not active and the SMBIOS does not match the CPU: macOS has no correct power profile for the processor.
+82|XCPM u|XCPM uses the frequency profiles of the SMBIOS model. With both problems the CPU stays at high frequencies or does not boost: power draw, temperatures and performance get worse.
+83|Impost|Set an SMBIOS recommended for your generation (see «SMBIOS model»).
+84|Abilit|Enable XCPM: SSDT-PLUG if needed, CFG Lock disabled in the BIOS or AppleXcpmCfgLock.
+85|Rieseg|Run the scan again and check that machdep.xcpm.mode is 1.
+86|Modifi|Changing the SMBIOS changes the machine's identity for iCloud.
+87|Identi|Identity for iCloud, iMessage and FaceTime incomplete
+88|Più id|Several identifiers used by Apple services are missing or inconsistent: %@.
+89|Apple |Apple checks serial, MLB, ROM, UUID and built-in en0 together. Inconsistent values lead to activation errors or iMessage being blocked.
+90|Genera|Generate a complete SMBIOS set (serial, MLB, UUID) for the model in use.
+91|Impost|Set ROM = MAC address of en0 and make sure en0 is built-in.
+92|Esegui|Sign in to iCloud before iMessage/FaceTime and, if a customer code appears, contact Apple Support.
+93|Non us|Do not use serials of real Macs.
+94|Temper|High temperatures linked to power management
+95|La CPU|The CPU is hot and power management is not native or there is throttling: the CPU probably does not enter power-saving states.
+96|Su un |On a Mac the idle CPU stays cool thanks to P-states and C-states managed by XCPM.
+97|Risolv|Fix the XCPM check first.
+98|Abilit|Enable C-states in the BIOS.
+99|Verifi|Check the heatsink and fan curves.
+100|Dati i|Not enough data to calculate
+101|Eccell|Excellent — practically indistinguishable from a Mac
+102|Buono |Good — small deviations from a real Mac
+103|Discre|Fair — some areas need work
+104|Scarso|Poor — clear parity problems
+105|Critic|Critical — configuration far from a real Mac
+106|Attenz|Warning
+107|Critic|Critical
+108|Non ap|Not applicable
+109|Basso|Low
+110|Medio|Medium
+111|Alto|High
+112|Identi|Identity and SMBIOS
+113|CPU e |CPU and Power Management
+114|Grafic|Graphics and Acceleration
+115|Kext, |Kexts, Bootloader and ACPI
+116|Porte |USB Ports and Mapping
+117|Rete, |Network, Audio and Sleep
+118|Storag|Storage and I/O
+119|Lettur|Reading SMBIOS, SIP, FileVault and NVRAM
+120|Analis|Analyzing CPU, XCPM, temperatures and throttling
+121|Verifi|Checking GPU, Metal, VideoToolbox and displays
+122|Elenco|Listing kexts, bootloader and ACPI tables
+123|Ispezi|Inspecting USB controllers and ports (IORegistry)
+124|Wi-Fi,|Wi-Fi, Bluetooth, audio, sleep and wake
+125|Dischi|Disks, TRIM and SMART status
+126|Coeren|SMBIOS consistency
+127|Accele|Graphics acceleration
+128|Power |=
+129|Mappat|USB mapping
+130|Stabil|Stability
+131|Serviz|System services
+132|Comand|Command
+133|API di|System API
+134|Nota|Note
+135|Sugger|Suggestion
+136|Sconos|Unknown
+137|Profil|Power profile (CPUFriend)
+138|Non in|Not in use: SMBIOS profile %@
+139| senza| without CPUFriendDataProvider
+140|Profil|SMBIOS profile or CPUFriend with a DataProvider generated for your CPU
+141|CPUFri|CPUFriend is loaded but without a DataProvider: the kext applies no profile and can be removed or completed.
+142|dallo |from the SMBIOS (standard Mac behavior)
+143|da CPU|from CPUFriend with a dedicated DataProvider
+144|Il pro|The power profile comes %@.
+145|(nessu|(none)
+146|CPUFri|CPUFriend lets you tune the minimum frequency and Energy Performance Preference: a wrong profile increases idle power draw or reduces performance.
+147|Genera|Generate CPUFriendDataProvider.kext with the one-key-cpufriend tool or CPUFriendFriend.
+148|Aggiun|Add it to EFI/OC/Kexts after CPUFriend and enable it in config.plist ▸ Kernel ▸ Add.
+149|Consum|CPU power (instantaneous)
+150|%.1f W|%.1f W (SMC key %@)
+151|≤ 6 W |≤ 6 W at idle
+152|≤ 15 W|≤ 15 W at idle
+153|Il con|The CPU package power is consistent with reaching deep C-states.
+154|Il con|Power draw is high for an idle system. If the computer was idle during the scan, deep C-states may not be reached.
+155|Un Mac|An idle real Mac puts the package into deep C-states (C8/C10): low power draw, lower temperatures and less noise.
+156|Ripeti|Repeat the scan after leaving the system idle for a few minutes.
+157|Verifi|Check XCPM and the SMBIOS (see related checks).
+158|Abilit|Enable C-states in the BIOS (C-States, Package C-State Limit on Auto/C10) and disable automatic overclocking options.
+159|Per un|For a precise measurement: `sudo powermetrics --samplers cpu_power -i 1000 -n 5`.
+160|Consum|CPU power at idle
+161|Non mi|Not measurable without privileges
+162|Packag|CPU package in deep C-states at idle
+163|La pot|Package power is not exposed via SMC (SMCProcessor is needed) and powermetrics requires administrator privileges. You can measure it manually with the command shown.
+164|Misura|Manual measurement
+165|sudo p|=
+166|CPU In|Intel CPU (as in real x86 Macs)
+167|Le CPU|AMD CPUs work through kernel patches (AMD Vanilla): no native power management, and Hypervisor.framework and some apps (e.g. Adobe, Docker) need workarounds.
+168|Nessun|No x86 Mac ever used an AMD CPU: some features depend on Intel-specific instructions or drivers.
+169|Mantie|Keep the AMD Vanilla patches up to date for the correct core count.
+170|Usa AM|Use AMDRyzenCPUPowerManagement for sensors and power management.
+171|Intel |Intel Core of a generation used in Macs (4th–10th)
+172|I proc|Core Ultra processors are not supported by macOS.
+173|Archit|Hybrid architecture (P-cores + E-cores): macOS does not know it, quirks such as ProvideCurrentCpuInfo are needed and scheduling may be less efficient.
+174|CPU de|CPU from the same family used in Intel Macs.
+175|Lo sch|The macOS scheduler is optimized for homogeneous CPUs: with hybrid cores performance per watt may be lower.
+176|Verifi|Make sure Kernel ▸ Quirks ▸ ProvideCurrentCpuInfo is enabled.
+177|Valuta|Consider disabling the E-cores in the BIOS if you see instability.
+178|Apple |Apple Silicon: original Apple system.
+179|Produt|CPU vendor not recognized.
+180|La fre|The base frequency reported by the kernel matches the processor specifications.
+181|Il ker|The kernel reports %.2f GHz but the specification is %.2f GHz: possibly unsynchronized TSC/FSB or wrong SMBIOS.
+182|hw.cpu|hw.cpufrequency is not exposed (normal on some recent CPUs and on AMD).
+183|Freque|Base and boost frequency
+184|Base %|Base %@ · Max %@
+185|Base %|Base %@ (from specification)
+186| La fr| The instantaneous frequency requires `sudo powermetrics` and is not read automatically.
+187|Un TSC|An unsynchronized TSC causes slowdowns, crackling audio and hangs on wake.
+188|Se usi|If you use an HEDT/X99/X299 CPU add CpuTscSync or TSCAdjustReset.
+189|Verifi|Make sure the SMBIOS is consistent with the CPU.
+190|Power |CPU power management
+191|Nessun|No AMD power management driver
+192|AMDRyz|AMDRyzenCPUPowerManagement loaded
+193|Senza |Without a PM driver the AMD CPU stays at fixed frequencies or is managed only by the firmware.
+194|Power |AMD power management through a third-party kext.
+195|(assen|(missing)
+196|Il pow|Power management determines power draw, temperatures and boost.
+197|Aggiun|Add AMDRyzenCPUPowerManagement.kext and SMCAMDProcessor.kext to EFI/OC/Kexts.
+198|XCPM (|XCPM (native power management)
+199|Non ap|Not applicable to this CPU.
+200|XCPM a|XCPM active (machdep.xcpm.mode=1, X86PlatformPlugin loaded)
+201|Power |Legacy power management (ACPI_SMC_PlatformPlugin)
+202|presen|present
+203|assent|missing
+204|XCPM n|XCPM not active (mode=%@, X86PlatformPlugin %@)
+205|XCPM a|XCPM active with X86PlatformPlugin
+206|La CPU|The CPU is managed by XCPM as on a real Intel Mac: native P-states and C-states.
+207|La CPU|The CPU does not use Apple's native power management: sluggish frequencies, higher power draw and temperatures, less reliable sleep.
+208|(non e|(not exposed)
+209|XCPM r|XCPM dynamically adjusts frequency and power-saving states based on the SMBIOS profile: it is the foundation of real-Mac power draw and performance.
+210|Aggiun|Add SSDT-PLUG (plugin-type = 1 on the first CPU object) if you use macOS 11 or earlier or a CPU without automatic X86PlatformPlugin.
+211|Per Ha|For Haswell-E/Broadwell-E/Ivy Bridge-E enable the XCPM patches from the Dortania guide.
+212|Nel BI|Disable CFG Lock in the BIOS or enable Kernel ▸ Quirks ▸ AppleXcpmCfgLock.
+213|Verifi|Make sure the SMBIOS matches the CPU generation.
+214|Il per|The processor path (PR00, CPU0, SCK0…) depends on the motherboard: check it in the DSDT.
+215|Temper|CPU temperature
+216|%.0f °|%.0f °C (key %@)
+217| · ven| · fans:
+218|< 85 °|< 85 °C (ideally < 50 °C at idle)
+219|Temper|Temperature within normal range.
+220|Temper|High temperature: risk of thermal throttling and instability.
+221|Su un |On a Mac temperatures stay low thanks to power management and fan curves; high temperatures reduce performance and component lifespan.
+222|Verifi|Check XCPM and C-states (see related checks).
+223|Contro|Check the heatsink, thermal paste and fan curves in the BIOS.
+224|Disatt|Disable unstable overclocking/undervolting.
+225|Nessun|No CPU sensor exposed via SMC
+226|Serviz|AppleSMC service not available
+227|Sensor|Readable CPU sensors (SMCProcessor)
+228|Per le|To read temperatures add SMCProcessor.kext (a VirtualSMC plugin).
+229|Chiavi|Keys TC0P/TC0D/TC0E/TC0F/TCXC not readable
+230|IOServ|IOServiceOpen(AppleSMC) failed
+231|Thrott|Thermal throttling
+232|Nessun|No limitation recorded
+233|Nessun|No limit (100%)
+234|macOS |macOS is not limiting the CPU speed.
+235|macOS |macOS is limiting the CPU speed for thermal or power reasons.
+236|Il thr|Throttling reduces performance and points to temperatures or power limits out of control.
+237|Contro|Check temperatures and cooling.
+238|Verifi|Make sure the power limits (PL1/PL2) in the BIOS suit the heatsink.
+239|pmset |pmset -g log (last lines)
+240|(nessu|(no interface)
+241|Interf|Built-in en0 interface (Apple services)
+242|en0 pr|en0 present, IOBuiltin = %@
+243|en0 as|en0 missing
+244|en0 pr|en0 present and marked as built-in (IOBuiltin = Yes)
+245|en0 è |en0 is a built-in interface: requirement for App Store, iCloud and iMessage met.
+246|en0 ma|en0 is missing or not marked as built-in: App Store, iCloud, iMessage and FaceTime may refuse to sign in.
+247|I serv|Apple services check that en0 is a built-in network card, as on every Mac.
+248|Assicu|Make sure the main Ethernet or Wi-Fi card has its own kext and is en0.
+249|Se en0|If en0 is not built-in, add the built-in property to the card in DeviceProperties or use SSDT-RMNE as a last resort.
+250|Se le |If the interfaces are numbered wrongly: delete /Library/Preferences/SystemConfiguration/NetworkInterfaces.plist and reboot.
+251|Elimin|Deleting NetworkInterfaces.plist resets the network configuration: write down any manual settings first.
+252|Wi-Fi |Intel Wi-Fi through itlwm (seen as Ethernet)
+253|Nessun|No Wi-Fi card
+254|Scheda|Native Wi-Fi card (Broadcom/Apple)
+255|itlwm |itlwm works through HeliPort: no system Wi-Fi, AirDrop or Handoff.
+256|Nessun|No Wi-Fi card detected.
+257|Le fun|Continuity features need a Wi-Fi card that macOS manages as AirPort.
+258|Passa |Switch to AirportItlwm (basic native support) or to a compatible Broadcom card (e.g. BCM94360NG).
+259|Sconos|Unknown
+260|%@ · f|%@ · firmware %@ · %@
+261|Scheda|Native Broadcom/Apple card
+262|Scheda|Native Wi-Fi card: features equivalent to a real Mac.
+263|Scheda|Non-native card: Wi-Fi works through a kext, but AirDrop, Handoff and wireless Sidecar are limited or missing.
+264|Su un |On a Mac, Broadcom Wi-Fi and Bluetooth enable AirDrop, Handoff, Universal Clipboard, Sidecar and Apple Watch Unlock.
+265|Valuta|Consider a supported Broadcom card (e.g. BCM94360NG M.2 or BCM94360CD with a PCIe adapter).
+266|Con sc|With Intel cards use an AirportItlwm build matching your macOS version.
+267|Nessun|No Bluetooth controller
+268|Contro|Bluetooth controller active
+269|Nessun|No Bluetooth controller detected.
+270|%@ · v|=
+271|Contro|Broadcom/Apple controller active
+272|Il con|The Bluetooth controller is off or not initialized.
+273|Contro|Native Bluetooth controller active.
+274|Contro|Non-native Bluetooth controller: works for peripherals, but Continuity is limited.
+275|Il Blu|Native Bluetooth is required for Handoff, AirDrop and Apple Watch Unlock.
+276|Con Bl|With Intel Bluetooth use up-to-date IntelBluetoothFirmware + BlueToolFixup.
+277|Verifi|Make sure the internal Bluetooth USB port is included and marked Internal in the USB map.
+278|Contin|=
+279|Wi-Fi:|=
+280|Wi-Fi |Broadcom/Apple Wi-Fi and Bluetooth
+281|L'hard|The hardware supports Continuity like a real Mac (estimate based on the chips).
+282|Con qu|With this hardware AirDrop, Handoff and Universal Clipboard are limited or unavailable (estimate based on the chips).
+283|Contin|Continuity requires Broadcom/Apple Wi-Fi and Bluetooth managed natively.
+284|Contin|Continuity is one of the signature experiences of the Mac ecosystem.
+285|Usa un|Use a Broadcom combo card (Wi-Fi + Bluetooth) supported natively.
+286|Audio |Built-in audio
+287|nessun|no audio kext
+288|Uscite|Built-in outputs: %@ · Built-in inputs: %@ · driver: %@
+289|Uscite|Built-in outputs and inputs through AppleHDA + AppleALC
+290|L'audi|Built-in audio works through AppleHDA, as on a real Mac.
+291|Nessun|No built-in audio output: AppleALC is not loaded or the layout-id is wrong.
+292|VoodooH|VoodooHDA is a non-native driver: lower quality and higher power draw than AppleHDA.
+293|Dispos|Audio devices
+294|Con Ap|With AppleHDA audio behaves as on a Mac: jack detection, power management, low latency.
+295|Aggiun|Add AppleALC.kext (after Lilu).
+296|Trova |Find the layout-ids supported by your codec on AppleALC's Supported Codecs page and try them one at a time with alcid=N.
+297|Quando|When you find the right one, set layout-id in DeviceProperties and remove alcid from the boot-args.
+298|non im|not set
+299|Layout|Audio layout-id
